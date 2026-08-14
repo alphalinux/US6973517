@@ -1,0 +1,108 @@
+% Sheet 98 (FIG. 84B), page 99 of the scan.
+%
+% The volatile half of the replicated database, in RAM: the partition table
+% with its cable connections, the routing info, the base time and the EV7
+% status. The circled L and T mark what is local to an MBM and what is
+% temporary.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \def\cmark#1#2#3{%
+    \node[draw,circle,line width=0.7pt,inner sep=1.2pt,font=\pfont\small]
+      at (#1,#2) {#3};}
+
+  \node[pref,anchor=west] at (0.0,11.9) {\underline{84,000}};
+  \node[ptext] at (7.0,11.9) {IN RAM};
+
+  % ------------------------------------------------- volatile partition DB
+  \draw[line width=1.6pt] (1.6,6.6) rectangle (13.0,11.5);
+  \node[ptext,anchor=west] at (1.9,11.1) {VOLATILE PARTITION DB};
+  \node[ptext] at (9.2,10.6) {CABLE CONNECTION};
+  \node[ptext] at (2.2,10.1) {\underline{N/S}};
+  \node[ptext] at (3.1,10.1) {\underline{E/W}};
+  \node[ptext] at (4.2,10.1) {\underline{HARD}};
+  \node[ptext] at (5.4,10.1) {\underline{SUB}};
+  \node[ptext] at (6.8,10.1) {\underline{PRIMARY}};
+  \node[ptext] at (8.3,10.1) {\underline{N}};
+  \node[ptext] at (9.0,10.1) {\underline{S}};
+  \node[ptext] at (9.7,10.1) {\underline{E}};
+  \node[ptext] at (10.4,10.1) {\underline{W}};
+  \node[ptext] at (11.1,10.1) {\underline{I}};
+  \node[ptext] at (11.9,10.1) {\underline{PID}};
+  \node[ptext] at (2.2,9.6) {0};
+  \node[ptext] at (3.1,9.6) {0};
+  \node[ptext] at (4.2,9.6) {7};
+  \node[ptext] at (5.4,9.6) {1};
+  \node[ptext] at (6.8,9.6) {N};
+  \node[ptext] at (8.3,9.6) {x,y};
+  \node[ptext] at (9.0,9.6) {x,y};
+  \node[ptext] at (9.7,9.6) {x,y};
+  \node[ptext] at (10.4,9.6) {x,y};
+  \node[ptext] at (11.1,9.6) {tt};
+  \node[ptext] at (11.9,9.6) {2i};
+  \node[ptext] at (6.8,9.1) {Y};
+  \node[ptext] at (6.8,8.6) {N};
+  \node[ptext] at (6.8,8.1) {.\,.\,.};
+  \foreach \x in {2.2,3.1,4.2,5.4,8.3,9.0,9.7,10.4,11.1,11.9}
+    \node[ptext] at (\x,8.6) {.\\.\\.};
+  \node[ptext] at (2.2,7.6) {x};
+  \node[ptext] at (3.1,7.6) {y};
+  \node[ptext] at (4.2,7.6) {z};
+  \node[ptext] at (5.4,7.6) {s};
+  \node[ptext] at (6.8,7.6) {p};
+  \node[ptext] at (11.9,7.6) {i};
+  \node[ptext,anchor=west,align=left] at (1.9,7.0)
+    {x : 0-15\ \ y : 0-15\ \ z : 0-255\ \ s : 0-255\ \ tt = THUMBWHEEL\ \
+     i : 0-255\\
+     CABLE CONNECTION:\ \ -i MEANS DISCONNECTED\\VARIABLE SIZE; DENSE;};
+
+  % ---------------------------------------------------------- routing info
+  \draw[line width=1.6pt] (1.9,0.2) rectangle (6.7,6.4);
+  \node[ptext] at (4.3,6.0) {ROUTING INFO};
+  \node[ptext,anchor=west,align=left] at (2.1,4.6)
+    {NUMBER OF ENTRIES\\(x,y)\\LOGICAL PID\\\#1 RBOX\_ROUTE\\
+     \#2 RBOX\_ROUTE\\.\,.\,.};
+  \node[ptext,anchor=west,align=left] at (2.1,2.6)
+    {(x,y)\\LOGICAL PID\\\#1 RBOX\_ROUTE\\\#2 RBOX\_ROUTE\\.\,.\,.};
+  \node[ptext,anchor=west,align=left] at (2.1,1.0)
+    {PER HARD PARTITION\\VOLATILE\\VARIABLE LENGTH\\MAX SIZE : 256 ENTRIES};
+  \cmark{6.0}{2.6}{T}
+
+  % ------------------------------------------------------------- base time
+  \draw[line width=1.6pt] (7.4,4.4) rectangle (12.0,6.4);
+  \node[ptext] at (9.7,6.0) {BASE TIME};
+  \node[ptext,anchor=west,align=left] at (7.6,5.1)
+    {NON-VOLATILE\\FIXED:};
+
+  % ------------------------------------------------------------ EV7 status
+  \draw[line width=1.6pt] (7.4,0.2) rectangle (12.0,3.9);
+  \node[ptext] at (9.7,3.5) {EV7 STATUS};
+  \node[ptext] at (8.5,3.0) {\underline{CPU}};
+  \node[ptext] at (10.2,3.0) {\underline{STATUS}};
+  \node[ptext] at (8.5,2.5) {0};
+  \node[ptext] at (10.2,2.5) {GOOD};
+  \node[ptext] at (8.5,2.1) {.};
+  \node[ptext] at (10.4,2.1) {NOT PRESENT};
+  \node[ptext] at (8.5,1.7) {.};
+  \node[ptext] at (10.0,1.7) {BAD};
+  \node[ptext] at (8.5,1.3) {x};
+  \node[ptext] at (10.0,1.3) {.\,.\,.};
+  \node[ptext,anchor=west,align=left] at (7.6,0.7)
+    {x : 0-7\\PER MBM\\LOCAL TO MBM};
+  \cmark{11.3}{0.7}{L}
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=east] at (1.5,6.1) {84,030};
+  \draw[pleader] (1.55,6.1) to[out=0,in=180] (1.9,6.0);
+  \node[pref,anchor=west] at (12.6,6.1) {84,020};
+  \draw[pleader] (12.55,6.2) to[out=150,in=280] (12.4,6.6);
+  \node[pref,anchor=west] at (12.6,5.3) {84,050};
+  \draw[pleader] (12.55,5.3) to[out=180,in=0] (12.0,5.3);
+  \node[pref,anchor=west] at (12.6,3.2) {84,040};
+  \draw[pleader] (12.55,3.2) to[out=180,in=0] (12.0,3.2);
+  \cmark{14.0}{2.6}{L}
+  \node[ptext,anchor=west,align=left] at (14.3,2.5) {LOCAL\\TO MBM};
+  \cmark{14.0}{1.6}{T}
+  \node[ptext,anchor=west,align=left] at (14.3,1.4)
+    {TEMPORARY/\\SHORT LIVED};
+
+  \node[ptext] at (5.6,-0.6) {REPLICATED DATABASE};
+\end{tikzpicture}

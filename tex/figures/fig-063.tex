@@ -1,0 +1,77 @@
+% Sheet 63 (FIG. 53), page 64 of the scan.
+%
+% The 40P cabling example: the PMU server and the partition coordinator on the
+% left, the four MBMs, and the EV7s with the cables that make the torus. The
+% cables are drawn as the sheet draws them: a link between every pair of
+% neighbours, and a loop round the outside where the mesh wraps.
+% "PARTITON COORDINATOR" is the sheet's own spelling.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=16pt] (0.4,0.6) rectangle (21.4,14.6);
+  \draw[pline] (0.4,13.5) -- (21.4,13.5);
+  \node[ptext] at (10.9,14.05) {IP CABLE CONFIGURATION 40P EXAMPLE};
+
+  % ---------------------------------------------------- who drives the test
+  \node[pboxs,minimum width=2.8cm,minimum height=1.2cm,anchor=south west]
+    (pmu) at (0.9,11.6) {PMU};
+  \node[pboxs,minimum width=2.6cm,minimum height=2.6cm,anchor=south west]
+    (srv) at (0.9,7.4) {PMU\\SERVER};
+  \node[pboxs,minimum width=2.8cm,minimum height=1.3cm,anchor=south west]
+    (pc) at (0.8,2.6) {PARTITON\\COORDINATOR};
+  \node[psinglearrow,minimum height=1.4cm,minimum width=0.55cm,rotate=45]
+    at (3.6,10.6) {};
+  \node[ptext,anchor=east,align=right] at (3.2,10.9)
+    {GET MBM IP\\CABLING};
+  \node[psinglearrow,minimum height=1.3cm,minimum width=0.55cm,rotate=90]
+    at (1.7,5.6) {};
+  \node[ptext,anchor=west,align=left] at (2.1,5.6)
+    {RECONFIGURE\\CABLING};
+  \node[ptext,anchor=west] at (3.9,13.0) {SEND CABLE ID};
+  \node[ptext,align=center] at (5.2,3.0)
+    {RECEIVE\\CABLE\\ID};
+  \node[ptext] at (16.5,3.4) {RECEIVE CABLE ID};
+
+  % ------------------------------------------------------------- the MBMs
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm] at (5.2,11.9) {MBM 00};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm] at (5.2,8.5) {MBM 01};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm] at (5.2,5.5) {MBM 10};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm] at (13.6,11.9) {MBM 02};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm] at (13.6,8.5) {MBM 03};
+
+  % ------------------------------------------------------------- the EV7s
+  % Two blocks: columns 0 to 3 with six rows, columns 4 to 7 with four.
+  \foreach \c/\x in {0/7.4, 1/8.9, 2/10.4, 3/11.9} {
+    \foreach \r/\y in {0/12.3, 1/10.9, 2/8.9, 3/7.5, 4/5.5, 5/4.1} {
+      \node[pbox,rounded corners=4pt,minimum width=1.2cm,minimum height=0.9cm]
+        (e\c\r) at (\x,\y) {EV7\\\c,\r};}}
+  \foreach \c/\x in {4/15.4, 5/16.9, 6/18.4, 7/19.9} {
+    \foreach \r/\y in {0/12.3, 1/10.9, 2/8.9, 3/7.5} {
+      \node[pbox,rounded corners=4pt,minimum width=1.2cm,minimum height=0.9cm]
+        (e\c\r) at (\x,\y) {EV7\\\c,\r};}}
+
+  % ------------------------------------------------------------ the cables
+  % East and west, between neighbours and round the ends.
+  \foreach \r in {0,1,2,3} {
+    \foreach \c/\d in {0/1, 1/2, 2/3, 4/5, 5/6, 6/7}
+      \draw[pline] (e\c\r.east) -- (e\d\r.west);
+    \draw[pline] (e3\r.east) -- (e4\r.west);
+    \draw[pline] (e0\r.west) -- ++(-0.6,0) -- ++(0,0.35);
+    \draw[pline] (e7\r.east) -- ++(0.5,0) -- ++(0,0.35);}
+  \foreach \r in {4,5} {
+    \foreach \c/\d in {0/1, 1/2, 2/3}
+      \draw[pline] (e\c\r.east) -- (e\d\r.west);
+    \draw[pline] (e0\r.west) -- ++(-0.6,0) -- ++(0,0.35);
+    \draw[pline] (e3\r.east) -- ++(0.5,0) -- ++(0,0.35);}
+  % North and south, down each column.
+  \foreach \c in {0,1,2,3} {
+    \foreach \r/\s in {0/1, 1/2, 2/3, 3/4, 4/5}
+      \draw[pline] (e\c\r.south) -- (e\c\s.north);
+    \draw[pline] (e\c0.north) -- ++(0,0.45) -- ++(0.35,0);
+    \draw[pline] (e\c5.south) -- ++(0,-0.45) -- ++(0.35,0);}
+  \foreach \c in {4,5,6,7} {
+    \foreach \r/\s in {0/1, 1/2, 2/3}
+      \draw[pline] (e\c\r.south) -- (e\c\s.north);
+    \draw[pline] (e\c0.north) -- ++(0,0.45) -- ++(0.35,0);
+    \draw[pline] (e\c3.south) -- ++(0,-0.45) -- ++(0.35,0);}
+
+  \node[ptext] at (10.9,-0.5) {IP CABLE CONFIGURATION BLOCK DIAGRAM};
+\end{tikzpicture}

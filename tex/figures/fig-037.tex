@@ -1,0 +1,54 @@
+% Sheet 37 (FIG. 34), page 38 of the scan.
+%
+% The partition state diagram: states in ellipses, the events that move
+% between them in boxes. "EVs OPERATIONAL" is as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \tikzset{
+    pstate/.style={draw,line width=0.9pt,ellipse,align=center,inner sep=3pt,
+                   font=\pfont\small,pshadow},
+    pevent/.style={pboxs,align=center},
+  }
+  \node[pstate,minimum width=4.4cm,minimum height=2.0cm] (off)
+    at (6.6,11.4) {PARTITION OFF};
+  \node[pstate,minimum width=4.0cm,minimum height=1.6cm] (diag)
+    at (13.0,7.0) {DIAGNOSTIC};
+  \node[pstate,minimum width=4.0cm,minimum height=1.8cm] (active)
+    at (2.0,7.0) {PARTITION ACTIVE};
+  \node[pstate,minimum width=4.4cm,minimum height=1.9cm] (config)
+    at (7.0,2.2) {CONFIG ROUTING\\EVs OPERATIONAL\\RBOX INACTIVE};
+
+  \node[pevent,minimum width=2.4cm] (poweroff) at (2.9,11.0)
+    {POWER OFF\\PARTITION};
+  \node[pevent,minimum width=5.6cm] (obtain) at (13.3,10.8)
+    {OBTAIN POPULATION FROM CMMs\\OBTAIN CABLING INFO\\POWER ON};
+  \node[pevent,minimum width=5.4cm] (dcomplete) at (13.3,3.4)
+    {DIAGNOSTIC COMPLETE\\FOR ALL EV7s IN PARTITION\\ADJUST POPULATION};
+  \node[pevent,minimum width=3.6cm] (quiesce) at (7.3,7.1)
+    {QUIESCE FOR\\CONFIGURATION\\CHANGE};
+  \node[pevent,minimum width=2.2cm] (rfail) at (4.4,5.2)
+    {ROUTING\\FAILURE};
+  \node[pevent,minimum width=2.2cm] (rsucc) at (1.6,3.7)
+    {ROUTING\\SUCCESS};
+
+  % Round the cycle, each transition through the box that names its event.
+  % Active, powered off, off.
+  \draw[pline] (2.0,7.9) to[out=100,in=250] (2.6,10.1);
+  \draw[parrow] (4.1,10.6) to[out=20,in=200] (4.5,11.2);
+  % Off, populated and powered on, diagnostic.
+  \draw[pline] (8.8,11.6) to[out=0,in=175] (10.5,11.2);
+  \draw[parrow] (13.3,9.8) to[out=270,in=95] (13.1,7.8);
+  % Diagnostic complete, config routing.
+  \draw[pline] (13.0,6.2) to[out=265,in=90] (13.3,4.4);
+  \draw[parrow] (10.6,2.9) to[out=190,in=10] (9.3,2.4);
+  % Routing success, active again.
+  \draw[pline] (4.8,2.6) to[out=175,in=310] (2.7,3.2);
+  \draw[parrow] (2.2,4.6) to[out=80,in=275] (2.0,6.1);
+  % Routing failure, back into config routing.
+  \draw[pline] (4.4,4.5) to[out=270,in=170] (5.3,3.0);
+  \draw[parrow] (5.3,3.0) to[out=350,in=150] (6.3,2.9);
+  % Quiesce for a configuration change, out of active.
+  \draw[pline] (4.0,7.0) to[out=0,in=180] (5.5,7.1);
+  \draw[parrow] (7.9,6.2) to[out=280,in=70] (8.0,3.1);
+
+  \node[ptext] at (7.0,0.2) {PARTITION STATE DIAGRAM};
+\end{tikzpicture}

@@ -1,0 +1,86 @@
+% Sheet 1 (FIG. 1), page 2 of the scan.
+%
+% The 16-processor SMP: eight 2P modules, each holding two CPUs, wired north,
+% south, east and west into a torus, with an I/O port on every CPU. The lower
+% eight are lettered "CPU OA" to "CPU OF" with a letter O, as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % ------------------------------------------------------------ the modules
+  % #1 x, #2 y of the module's foot, #3 upper CPU, #4 lower CPU
+  \def\module#1#2#3#4{%
+    \draw[line width=1.6pt] (#1-0.9,#2) rectangle (#1+0.9,#2+3.8);
+    \draw[pline] (#1-0.9,#2+2.5) -- (#1+0.9,#2+2.5);
+    \draw[pline] (#1-0.9,#2+1.3) -- (#1+0.9,#2+1.3);
+    \node[ptext] at (#1,#2+3.15) {CPU\\#3};
+    \node[ptext] at (#1,#2+0.65) {CPU\\#4};}
+
+  \module{2.6}{6.0}{00}{01}
+  \module{5.8}{6.0}{02}{03}
+  \module{9.0}{6.0}{04}{05}
+  \module{12.2}{6.0}{06}{07}
+  \module{2.6}{1.0}{08}{09}
+  \module{5.8}{1.0}{OA}{OB}
+  \module{9.0}{1.0}{OC}{OD}
+  \module{12.2}{1.0}{OE}{OF}
+
+  % ------------------------------------------------------------- the ports
+  % Every CPU has a west and an east port; the top of each module has a north
+  % port and the foot a south port.
+  \foreach \x/\w/\e/\n/\s in {2.6/W\O/E\O/N\O/S1, 5.8/W2/E2/N2/S3,
+                              9.0/W4/E4/N4/S5, 12.2/W6/E6/N6/S7} {
+    \node[ptext,anchor=east] at (\x-1.0,9.3) {\w};
+    \node[ptext,anchor=west] at (\x+1.0,9.3) {\e};
+    \node[ptext,anchor=south] at (\x+0.2,10.0) {\n};
+    \node[ptext,anchor=north] at (\x-0.2,5.9) {\s};}
+  \foreach \x/\w/\e in {2.6/W1/E1, 5.8/W3/E3, 9.0/W5/E5, 12.2/W7/E7} {
+    \node[ptext,anchor=east] at (\x-1.0,6.8) {\w};
+    \node[ptext,anchor=west] at (\x+1.0,6.8) {\e};}
+  \foreach \x/\w/\e/\n/\s in {2.6/W8/E8/N8/S9, 5.8/WA/EA/NA/SB,
+                              9.0/WC/EC/NC/SD, 12.2/WE/EE/NE/SF} {
+    \node[ptext,anchor=east] at (\x-1.0,4.3) {\w};
+    \node[ptext,anchor=west] at (\x+1.0,4.3) {\e};
+    \node[ptext,anchor=south] at (\x+0.2,5.0) {\n};
+    \node[ptext,anchor=north] at (\x-0.2,0.9) {\s};}
+  \foreach \x/\w/\e in {2.6/W9/E9, 5.8/WB/EB, 9.0/WD/ED, 12.2/WF/EF} {
+    \node[ptext,anchor=east] at (\x-1.0,1.8) {\w};
+    \node[ptext,anchor=west] at (\x+1.0,1.8) {\e};}
+
+  % ------------------------------------------------------- east west, wrapped
+  \foreach \y in {8.6,6.15,3.6,1.15} {
+    \draw[pline] (2.6,\y) -- (12.2,\y);
+    \draw[pline,rounded corners=22pt] (2.6,\y) -- (0.4,\y) -- (0.4,\y-0.9)
+      -- (2.6,\y-0.9);
+    \draw[pline,rounded corners=22pt] (12.2,\y) -- (14.4,\y) -- (14.4,\y-0.9)
+      -- (12.2,\y-0.9);}
+
+  % ---------------------------------------------------- north south, wrapped
+  \foreach \x in {2.6,5.8,9.0,12.2} {
+    \draw[pline] (\x+0.45,9.8) to[out=90,in=90] (\x-0.45,9.8);
+    \draw[pline] (\x+0.45,4.8) to[out=90,in=90] (\x-0.45,4.8);
+    \draw[pline] (\x-0.45,6.0) -- (\x-0.45,4.8);
+    \draw[pline] (\x-0.45,1.0) to[out=270,in=270] (\x+0.45,1.0);}
+
+  % --------------------------------------------------------- the I/O ports
+  \foreach \x in {1.7,3.5,4.9,6.7,8.1,9.9,11.3,13.1} {
+    \node[pboxs,minimum width=1.5cm,minimum height=0.7cm] at (\x,11.4)
+      {I/O\ \ 150};
+    \node[pboxs,minimum width=1.5cm,minimum height=0.7cm] at (\x,-0.8)
+      {I/O\ \ 150};}
+  \foreach \x/\a/\b in {2.6/1.7/3.5, 5.8/4.9/6.7, 9.0/8.1/9.9, 12.2/11.3/13.1} {
+    \draw[parrow] (\a,9.3) -- (\a,11.05);
+    \draw[parrow] (\b,6.7) -- (\b,11.05);
+    \draw[parrow] (\a,4.3) -- (\a,-0.45);
+    \draw[parrow] (\b,1.7) -- (\b,-0.45);}
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref] at (0.2,11.6) {100};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (0.35,11.3) to[out=290,in=120] (0.75,10.7);
+  \node[pref,anchor=east] at (1.5,7.5) {200};
+  \draw[pleader] (1.55,7.5) to[out=0,in=180] (1.7,7.4);
+  \node[pref,anchor=west] at (13.3,7.5) {200};
+  \draw[pleader] (13.25,7.5) to[out=180,in=0] (13.1,7.4);
+  \node[pref,anchor=east] at (8.3,10.4) {200};
+  \draw[pleader] (8.35,10.4) to[out=0,in=150] (8.75,10.0);
+  \node[pref,anchor=east] at (8.3,5.4) {200};
+  \draw[pleader] (8.35,5.4) to[out=0,in=150] (8.75,5.0);
+\end{tikzpicture}

@@ -50,6 +50,7 @@ electronic full text and are reproduced as published.
 | 30 | 32 | `PCI slot 5 - ... deviced=0e00` | deviceid | `tex/figures/fig-032.tex` |
 | 54 | 64 | `(RACK NUMBer>>2)` | NUMBER | `tex/figures/fig-064.tex` |
 | 59 | 68 | `PROXY ART LIST` | PROXY ARP LIST | `tex/figures/fig-068.tex` |
+| 53 | 63 | `PARTITON COORDINATOR` | PARTITION | `tex/figures/fig-063.tex` |
 | 76 | 85 | `OCP BUTTON LABLE EXAMPLE` | LABEL | `tex/figures/fig-085.tex` |
 | 85 | 99 | `2P PMU/DEBUG TEMTINAL` | TERMINAL | `tex/figures/fig-099.tex` |
 | 85 | 99 | `ETHERNET CONTROLL` | CONTROLLER | `tex/figures/fig-099.tex` |
@@ -74,6 +75,7 @@ so these are the sheet's own, not a reading of ours.
 | 30 | 32 | `RIMMO`, `RIMMI` | RIMM0, RIMM1 | `tex/figures/fig-032.tex` |
 | 30 | 32 | `Revision=O7`, `Serial No=IO2345` | 07, 102345 | `tex/figures/fig-032.tex` |
 | 85 | 99 | `8584 12C INTERFACE`, `12C BUS` | I2C | `tex/figures/fig-099.tex` |
+| 1 | 1 | `CPU OA` to `CPU OF` for the lower eight processors | 0A to 0F | `tex/figures/fig-001.tex` |
 
 ## Doubled and dropped words
 
@@ -95,6 +97,7 @@ so these are the sheet's own, not a reading of ours.
 | 72 | 82 | `AN ERROR ALERT TO ALL THE A PMUs` | `tex/figures/fig-082.tex` |
 | 14 | 14 | `CSB_WRIT E`, spaced that way | `tex/tables/tab-014.tex` |
 | 23 | 24 | `PMU REQUEST PROCESSING CONSISTS THAT ARE SERVICED BY THE PMU SERVER ITSELF` | `tex/figures/fig-024.tex` |
+| 39A | 42 | `DEFAULTS ALL THE RESOURCES INTO ONE OPERATION.` | `tex/figures/fig-042.tex` |
 | 85 | 99 | `BOX D` | `tex/figures/fig-099.tex` |
 
 ## Left in by the word processor

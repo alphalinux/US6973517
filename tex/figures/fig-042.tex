@@ -1,0 +1,65 @@
+% Sheet 42 (FIG. 39A), page 43 of the scan.
+%
+% Creating a subpartition, part 1: three steps, each the whole Marvel system
+% with a note beside it. Row 1's note reads "INTO ONE OPERATION", as printed.
+\providecommand{\spnote}[1]{}\renewcommand{\spnote}[1]{\begin{minipage}[c]{6.4cm}\pfont\small
+  \setlength{\parindent}{0pt}\raggedright #1\end{minipage}}
+\begin{tabular}{@{}c@{\hspace{6mm}}l@{}}
+% ------------------------------------------------------------------ step 1
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.2,0.2) rectangle (10.4,4.6);
+  \node[ptext,fill=white,inner sep=3pt] at (4.0,4.6) {MARVEL SYSTEM};
+  \pedgebox{0.6}{1.1}{8.0}{4.2}{HP 0}
+  \pedgebox{1.0}{1.9}{5.6}{4.0}{SP 0}
+  \node[ptext] at (3.3,3.1) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7\\
+    EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7};
+  \pedgebox{6.2}{2.1}{7.6}{4.0}{SP}
+  \node[ptext] at (6.9,1.7) {255};
+  \pedgebox{8.4}{1.0}{10.0}{4.2}{HP}
+  \node[ptext] at (9.2,0.6) {255};
+\end{tikzpicture}
+&
+\spnote{THE INITIAL SYSTEM DEFAULTS ALL THE RESOURCES INTO ONE OPERATION.}
+\\[10pt]
+% ------------------------------------------------------------------ step 2
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.2,0.2) rectangle (10.4,6.8);
+  \node[ptext,fill=white,inner sep=3pt] at (4.0,6.8) {MARVEL SYSTEM};
+  \pedgebox{0.6}{0.9}{8.0}{6.4}{HP 0}
+  \pedgebox{1.0}{4.1}{5.6}{6.2}{SP 0}
+  \node[ptext] at (3.3,5.3) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7\\
+    EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7};
+  \pedgebox{1.0}{1.7}{5.6}{3.7}{SP 1}
+  \pedgebox{6.2}{1.9}{7.6}{6.2}{SP}
+  \node[ptext] at (6.9,1.5) {255};
+  \pedgebox{8.4}{1.0}{10.0}{6.4}{HP}
+  \node[ptext] at (9.2,0.6) {255};
+\end{tikzpicture}
+&
+\spnote{THE USER CREATED A 2nd SUBPARTITION (SP 1) WITHIN THE EXISTING HARD
+  PARTITION (HP 0).}
+\\[10pt]
+% ------------------------------------------------------------------ step 3
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.2,0.2) rectangle (10.4,6.8);
+  \node[ptext,fill=white,inner sep=3pt] at (4.0,6.8) {MARVEL SYSTEM};
+  \pedgebox{0.6}{0.9}{8.0}{6.4}{HP 0}
+  \pedgebox{1.0}{4.1}{5.6}{6.2}{SP 0}
+  \node[ptext] at (3.3,5.4) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7\\
+    IO7\ \ \ IO7};
+  \pedgebox{1.0}{1.7}{5.6}{3.7}{SP 1}
+  \pedgebox{6.2}{1.9}{7.6}{6.2}{SP}
+  \node[ptext] at (6.9,1.5) {255};
+  \node[ptext] at (6.9,4.6) {EV7\\IO7\\EV7\\IO7\\EV7\\[2pt]EV7};
+  \pedgebox{8.4}{1.0}{10.0}{6.4}{HP}
+  \node[ptext] at (9.2,0.6) {255};
+\end{tikzpicture}
+&
+\spnote{THE USER DELETES EV7s FROM SP 0, MIGRATING THEM INTO THE PARTITION
+  FREE POOL (SP 255). UNLIKE MOVING THEM OUT OF THE HARD PARTITION, THE IO7s
+  DO NOT STICK TO THEIR EV7s. THE USER ISSUES SEPARATE DELETE IO7 COMMANDS,
+  AND IN THIS EXAMPLE, ONLY MIGRATES 2 IO7s.}
+\\[8pt]
+\multicolumn{2}{@{}c@{}}{\pfont\small
+  CREATING A SUBPARTITION BLOCK FLOW (PART 1)}
+\end{tabular}

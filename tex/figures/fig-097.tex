@@ -1,0 +1,82 @@
+% Sheet 97 (FIG. 84A), page 98 of the scan.
+%
+% The replicated database in flash, in four blocks. The circled R marks the
+% blocks that are replicated system wide.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \def\rmark#1#2{%
+    \node[draw,circle,line width=0.7pt,inner sep=1.2pt,font=\pfont\small]
+      at (#1,#2) {R};}
+
+  \node[pref] at (3.6,16.6) {\underline{84,000}};
+  \node[ptext] at (4.4,15.8) {IN FLASH};
+
+  % ---------------------------------------------- non-volatile partition DB
+  \draw[line width=1.6pt] (0.6,11.0) rectangle (9.2,15.4);
+  \node[ptext] at (4.9,14.9) {NON-VOLATILE PARTITION DB};
+  \node[ptext] at (1.6,14.2) {\underline{N/S}};
+  \node[ptext] at (3.2,14.2) {\underline{E/W}};
+  \node[ptext] at (5.2,14.2) {\underline{HARD}};
+  \node[ptext] at (6.9,14.2) {\underline{SUB}};
+  \node[ptext] at (1.6,13.6) {0};
+  \node[ptext] at (3.2,13.6) {0};
+  \node[ptext] at (5.2,13.6) {7};
+  \foreach \x in {1.6,3.2,5.2} \node[ptext] at (\x,12.9) {.\\.\\.};
+  \node[ptext] at (1.6,12.2) {x};
+  \node[ptext] at (3.2,12.2) {y};
+  \node[ptext] at (5.2,12.2) {z};
+  \node[ptext,anchor=west,align=left] at (0.9,11.5)
+    {x : 0-15\ \ y : 0-15\ \ z : 0-255\\VARIABLE SIZE; DENSE;};
+  \rmark{8.3}{11.9}
+
+  % ------------------------------------------------------ microprocessor set
+  \draw[line width=1.6pt] (0.9,5.4) rectangle (7.4,11.0);
+  \node[ptext] at (4.1,10.6) {MICROPROCESSOR SET};
+  \node[ptext] at (2.1,9.9) {\underline{RACK}};
+  \node[ptext] at (4.1,9.9) {\underline{BOX}};
+  \node[ptext] at (2.1,9.3) {1};
+  \node[ptext] at (4.1,9.3) {P 1};
+  \node[ptext] at (2.1,8.7) {2};
+  \node[ptext] at (4.1,8.7) {I 7};
+  \node[ptext] at (2.1,8.2) {.\,.\,.};
+  \node[ptext] at (4.1,8.2) {.\,.\,.};
+  \node[ptext,anchor=west,align=left] at (1.2,6.9)
+    {P - PROCESSOR\\I - I/O\\NON-VOLATILE};
+  \node[ptext,anchor=west,align=left] at (1.2,6.1)
+    {RANGE:\hspace{1.2em}RACK:\hspace{1.2em}0-32\\
+     \hspace*{4.6em}BOX:\hspace{1.6em}0-32};
+  \node[ptext,anchor=west,align=left] at (1.2,5.6)
+    {VARIABLE LENGTH\\MAX SIZE:};
+  \rmark{6.6}{5.7}
+
+  % ------------------------------------------------------------ SRM env vars
+  \draw[line width=1.6pt] (0.9,1.9) rectangle (7.4,5.4);
+  \node[ptext] at (4.1,5.0) {SRM ENV VARs};
+  \node[ptext,anchor=west,align=left] at (1.2,4.0)
+    {HARD 0\ \ SUB 0\\\hspace*{1.2em}bootdef\_dev\\\hspace*{1.2em}ewa0\_mode\\
+     \hspace*{2.0em}.\,.\,.\,.\,.};
+  \node[ptext,anchor=west,align=left] at (1.2,2.5)
+    {PER SUB PARTITION\\NON-VOLATILE\\FIXED 2KB};
+  \rmark{6.6}{2.3}
+
+  % ------------------------------------------------------------- delta time
+  \draw[line width=1.6pt] (0.9,0.0) rectangle (7.4,1.9);
+  \node[ptext] at (3.6,1.5) {DELTA TIME};
+  \rmark{6.6}{1.5}
+  \node[ptext,anchor=west,align=left] at (1.2,0.7)
+    {PER SUB PARTITION\\NON-VOLATILE\\FIXED: 6 BYTES x 256};
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=east] at (1.9,15.9) {84,002};
+  \draw[pleader] (1.95,15.85) to[out=0,in=150] (2.5,15.5);
+  \node[pref,anchor=west] at (8.4,10.5) {84,004};
+  \draw[pleader] (8.35,10.5) to[out=180,in=20] (7.5,10.2);
+  \node[pref,anchor=west] at (8.4,4.4) {84,006};
+  \draw[pleader] (8.35,4.4) to[out=180,in=20] (7.5,4.1);
+  \node[pref,anchor=west] at (8.4,2.1) {84,008};
+  \draw[pleader] (8.35,2.1) to[out=180,in=20] (7.5,1.9);
+  \rmark{9.6}{7.6}
+  \node[ptext,anchor=west,align=left] at (10.0,7.4)
+    {REPLICATED\\SYSTEM\\WIDE};
+
+  \node[ptext] at (4.4,-1.2) {REPLICATED DATABASE};
+\end{tikzpicture}

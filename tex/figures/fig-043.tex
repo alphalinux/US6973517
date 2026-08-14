@@ -1,0 +1,49 @@
+% Sheet 43 (FIG. 39B), page 44 of the scan.
+%
+% Creating a subpartition, part 2: the EV7s move into SP 1, and the IO7s
+% follow only when they are assigned.
+\providecommand{\spnote}[1]{}\renewcommand{\spnote}[1]{\begin{minipage}[c]{6.4cm}\pfont\small
+  \setlength{\parindent}{0pt}\raggedright #1\end{minipage}}
+\begin{tabular}{@{}c@{\hspace{6mm}}l@{}}
+% ------------------------------------------------------------------ step 1
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.2,0.2) rectangle (10.4,6.6);
+  \node[ptext,fill=white,inner sep=3pt] at (4.0,6.6) {MARVEL SYSTEM};
+  \pedgebox{0.6}{0.9}{8.0}{6.2}{HP 0}
+  \pedgebox{1.0}{3.9}{5.6}{6.0}{SP 0}
+  \node[ptext] at (3.3,5.2) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7\\
+    IO7\ \ \ IO7};
+  \pedgebox{1.0}{1.7}{5.6}{3.5}{SP 1}
+  \node[ptext] at (3.3,2.7) {EV7\ \ EV7\ \ EV7\ \ EV7};
+  \pedgebox{6.2}{1.9}{7.6}{6.0}{SP}
+  \node[ptext] at (6.9,1.5) {255};
+  \node[ptext] at (6.9,4.7) {IO7\\[2pt]IO7};
+  \pedgebox{8.4}{1.0}{10.0}{6.2}{HP}
+  \node[ptext] at (9.2,0.6) {255};
+\end{tikzpicture}
+&
+\spnote{IN CONFIGURATION THE NEW SUBPARTITION (SP 1), EV7s ARE MOVED INTO THE
+  PARTITION. AGAIN NOTE THE IO7s ARE ACTED UPON INDEPENDENT OF THE EV7.}
+\\[10pt]
+% ------------------------------------------------------------------ step 2
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.2,0.2) rectangle (10.4,6.6);
+  \node[ptext,fill=white,inner sep=3pt] at (4.0,6.6) {MARVEL SYSTEM};
+  \pedgebox{0.6}{0.9}{8.0}{6.2}{HP 0}
+  \pedgebox{1.0}{3.9}{5.6}{6.0}{SP 0}
+  \node[ptext] at (3.3,5.2) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7\ \ \ IO7\ \ \ IO7\\
+    IO7\ \ \ IO7};
+  \pedgebox{1.0}{1.7}{5.6}{3.5}{SP 1}
+  \node[ptext] at (3.3,2.8) {EV7\ \ EV7\ \ EV7\ \ EV7\\IO7\ \ \ IO7};
+  \pedgebox{6.2}{1.9}{7.6}{6.0}{SP}
+  \node[ptext] at (6.9,1.5) {255};
+  \pedgebox{8.4}{1.0}{10.0}{6.2}{HP}
+  \node[ptext] at (9.2,0.6) {255};
+\end{tikzpicture}
+&
+\spnote{TO GET THE IO7s INTO THE NEW SUBPARTITION, AN ASSIGN COMMAND IS
+  USED.}
+\\[8pt]
+\multicolumn{2}{@{}c@{}}{\pfont\small
+  CREATING A SUBPARTITION BLOCK FLOW (PART 2)}
+\end{tabular}

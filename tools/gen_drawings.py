@@ -60,6 +60,20 @@ def escape(text):
     return text.replace("&", "\\&").replace("%", "\\%").replace("_", "\\_")
 
 
+def labels(fig):
+    """Every figure a sheet carries: "26 and 27" -> ["26", "27"]."""
+    out = []
+    prefix = ""
+    for token in re.findall(r"\d+[A-Z]?|(?<![A-Za-z])[A-Z](?![A-Za-z])", fig):
+        n = re.match(r"(\d+)", token)
+        if n:
+            prefix = n.group(1)
+            out.append(token)
+        else:
+            out.append(prefix + token)
+    return out
+
+
 def main():
     sheets = json.load(open(SHEETS))
     caps = captions()
@@ -81,7 +95,9 @@ def main():
             lines.append("\\input{tex/tables/tab-%03d}" % int(key))
         else:
             lines.append(
-                "\\drawing{%s}{%s}{figures/fig-%03d}" % (fig, escape(cap), int(key))
+                "\\drawing{%s}{%s}{%s}{figures/fig-%03d}"
+                % (",".join(labels(fig) + ([info["alias"]] if info.get("alias") else [])),
+                   fig, escape(cap), int(key))
             )
         lines.append("")
     with open(OUT, "w") as f:

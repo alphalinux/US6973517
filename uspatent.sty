@@ -51,18 +51,22 @@
   \par}
 
 % ------------------------------------------------------------- references
-% Figure references in the body text.
-\newcommand{\figref}[1]{\hyperref[fig:#1]{FIG.~#1}}
-\newcommand{\figrefraw}[1]{#1}
+% \figlink{label}{text}: hyperlink text to figure `label'.
+\newcommand{\figlink}[2]{\hyperref[fig:#1]{#2}}
+% \figref{7}: the common case, a reference to one whole figure.
+\newcommand{\figref}[1]{\figlink{#1}{FIG.~#1}}
 
 % ------------------------------------------------------------- drawings
-% \drawing{number}{caption}{file}: one traced drawing sheet, on its own page.
-\newcommand{\drawing}[3]{%
+% \drawing{labels}{number}{caption}{file}: one traced drawing sheet, on its
+% own page. `labels' is the comma separated list of figures the sheet carries,
+% so that a sheet holding FIG. 26 and FIG. 27 can be reached under either.
+\newcommand{\figlabels}[1]{\@for\@figlbl:=#1\do{\label{fig:\@figlbl}}}
+\newcommand{\drawing}[4]{%
   \begin{figure}[p]
     \centering
-    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{#3}
-    \caption{\textbf{FIG.~#1}\ifx\relax#2\relax\else\\#2\fi}
-    \label{fig:#1}
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{#4}
+    \caption{\textbf{FIG.~#2}\ifx\relax#3\relax\else\\#3\fi}
+    \figlabels{#1}
   \end{figure}}
 
 % \drawingtablehead{number}{caption}: header for a drawing sheet that is really

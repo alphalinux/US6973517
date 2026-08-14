@@ -81,14 +81,39 @@ def escape(text):
 
 
 def figref(text):
-    """FIG. 1 -> a cross reference; anything more complex stays plain text."""
+    r"""Turn one <figref> into cross references.
+
+    Simple references ("FIG. 1") become one link. Compound ones are linked
+    piece by piece, so that every figure named in "FIGS. 21A and B",
+    "FIG. 46B-D" or "FIGS. 88-110" is reachable:
+
+        FIGS. 21A and B  ->  FIGS.~\figlink{21A}{21A} and \figlink{21B}{B}
+
+    A bare letter takes the number of the figure before it, which is how the
+    patent writes the second half of a split figure.
+    """
     text = re.sub(r"\s+", " ", text).strip()
     m = re.fullmatch(r"FIG\. (\d+)", text)
     if m:
         return "\\figref{%s}" % m.group(1)
-    return "\\figrefraw{%s}" % escape(text).replace("FIG. ", "FIG.~").replace(
-        "FIGS. ", "FIGS.~"
-    )
+
+    out = []
+    pos = 0
+    prefix = ""
+    for m in re.finditer(r"\d+[A-Z]?|(?<![A-Za-z])[A-Z](?![A-Za-z])", text):
+        out.append(escape(text[pos : m.start()]))
+        token = m.group(0)
+        n = re.match(r"(\d+)", token)
+        if n:
+            prefix = n.group(1)
+            label = token
+        else:
+            label = prefix + token  # the B of "21A and B"
+        out.append("\\figlink{%s}{%s}" % (label, escape(token)))
+        pos = m.end()
+    out.append(escape(text[pos:]))
+    joined = "".join(out)
+    return joined.replace("FIG. ", "FIG.~").replace("FIGS. ", "FIGS.~")
 
 
 def has_toplevel_item(text):

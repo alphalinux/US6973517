@@ -98,13 +98,13 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{20} is a diagrammatic sketch showing group members electing a group leader;
 
-\figrefraw{FIGS.~21A and B} are a table giving Powerup Flow with group relationships;
+FIGS.~\figlink{21A}{21A} and \figlink{21B}{B} are a table giving Powerup Flow with group relationships;
 
 \figref{22} is a LAN versus field programmable gate array (FPGA) capability matrix;
 
 \figref{23} is a PMU Server Block Diagram;
 
-\figrefraw{FIGS.~24A and B} are a PMU Server Received Command Handling table;
+FIGS.~\figlink{24A}{24A} and \figlink{24B}{B} are a PMU Server Received Command Handling table;
 
 \figref{25} is a table giving PMU Server Originating Commands;
 
@@ -114,13 +114,13 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{28} is a table giving a Show Configuration Flow Diagram, Part 2;
 
-\figrefraw{FIGS.~29A and B} are a Show Configuration Flow Diagram, Part 3;
+FIGS.~\figlink{29A}{29A} and \figlink{29B}{B} are a Show Configuration Flow Diagram, Part 3;
 
 \figref{30} is a table giving a Show Configuration Sample Output;
 
 \figref{31} is a block diagram of a Partition Request Sources Process;
 
-\figrefraw{FIGS.~32A and B} are a table giving a method of Partition Coordinator for Handling Requests;
+FIGS.~\figlink{32A}{32A} and \figlink{32B}{B} are a table giving a method of Partition Coordinator for Handling Requests;
 
 \figref{33} is a table giving a Partition Coordinator Commands Issued Reference;
 
@@ -134,27 +134,27 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{38} is a block diagram of a process Creating a Hard Partition;
 
-\figrefraw{FIGS.~39A and B} are a block diagram of a process Creating a Sub-Partition;
+FIGS.~\figlink{39A}{39A} and \figlink{39B}{B} are a block diagram of a process Creating a Sub-Partition;
 
 \figref{40} is a block diagram of a process creating a new partition flow diagram, Part 1;
 
 \figref{41} is a table giving a process for creating a New Partition Flow Diagram, Part 2;
 
-\figrefraw{FIGS.~42A and B} are a partition Start Flow Diagram, Reset state;
+FIGS.~\figlink{42A}{42A} and \figlink{42B}{B} are a partition Start Flow Diagram, Reset state;
 
-\figrefraw{FIGS.~43A and B} are a partition Start Flow Diagram, Diagnostic State;
+FIGS.~\figlink{43A}{43A} and \figlink{43B}{B} are a partition Start Flow Diagram, Diagnostic State;
 
 \figref{44} is a partition Start Flow Diagram, Configure Router;
 
-\figrefraw{FIG.~45A and B} are a partition Start Flow Diagram, Running;
+FIG.~\figlink{45A}{45A} and \figlink{45B}{B} are a partition Start Flow Diagram, Running;
 
-\figrefraw{FIG.~46A} is a Flow Diagram, ``add EV7 Flow Diagram, Part 1'';
+FIG.~\figlink{46A}{46A} is a Flow Diagram, ``add EV7 Flow Diagram, Part 1'';
 
-\figrefraw{FIG.~46B} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 2'';
+FIG.~\figlink{46B}{46B} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 2'';
 
-\figrefraw{FIG.~46C} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 3'';
+FIG.~\figlink{46C}{46C} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 3'';
 
-\figrefraw{FIG.~46D} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 4'';
+FIG.~\figlink{46D}{46D} is a Flow Diagram, ``Add EV7 Flow Diagram, Part 4'';
 
 \figref{47} is a Flow Diagram for an Add versus Move;
 
@@ -186,7 +186,7 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{61} is a table giving a Virtual Terminal Telnet port numbers;
 
-\figrefraw{FIGS.~62 and B} are a table giving a Virtual Terminal Flow Diagram;
+FIGS.~\figlink{62}{62} and \figlink{62B}{B} are a table giving a Virtual Terminal Flow Diagram;
 
 \figref{63} is a table giving a set base Time Flow Diagram;
 
@@ -220,7 +220,7 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{78} is a table giving Handling of Miscellaneous Commands;
 
-\figrefraw{FIG.~79A}, \figrefraw{FIG.~79B}, \figrefraw{FIG.~79C}, and \figrefraw{FIG.~79D} is a table giving CLI commands;
+FIG.~\figlink{79A}{79A}, FIG.~\figlink{79B}{79B}, FIG.~\figlink{79C}{79C}, and FIG.~\figlink{79D}{79D} is a table giving CLI commands;
 
 \figref{80} is a table giving settings of Modem Knobs;
 
@@ -228,11 +228,11 @@ Referring now to the drawings, in which like numerals represent like parts in th
 
 \figref{82} is a table giving Operation Limitations in a degraded system;
 
-\figrefraw{FIGS.~83A and B} are a table giving Data Base Grouping;
+FIGS.~\figlink{83A}{83A} and \figlink{83B}{B} are a table giving Data Base Grouping;
 
-\figrefraw{FIG.~84A} is a first table giving Fields of a Partition Data Structure;
+FIG.~\figlink{84A}{84A} is a first table giving Fields of a Partition Data Structure;
 
-\figrefraw{FIG.~84B} is a second table giving Fields of a Partition Data Structure;
+FIG.~\figlink{84B}{84B} is a second table giving Fields of a Partition Data Structure;
 
 \figref{85} is a block diagram of PBM Hardware;
 
@@ -929,7 +929,7 @@ A group forms or reforms whenever an MBM/PBM connects to/disconnects from the SM
 
 The service shutdown and restart behavior at group formation time is consistent throughout the relocatable services in the system. The Partition Coordinators tasks are relocatable (see section 0, ``Partition Coordinator''). TELNET services are not relocatable because Telnet uses TCP, a connection oriented protocol.
 
-As shown in the table of \figrefraw{FIGS.~21A and B}, the power up flow is shown with emphasis on the role of the group. This flow can best be appreciated when we imagine an operator walking from one rack to the next and switching the breakers on each power supply to ON. MBMs/PBMs start serially, just moments apart. The MBMs/PBMs form groups, reform groups, and run system diagnostics until the system reaches the phase where the SRM is running on a partition. After that point, changes in group membership (MBMs/PBMs coming and going) are treated as hot adds.
+As shown in the table of FIGS.~\figlink{21A}{21A} and \figlink{21B}{B}, the power up flow is shown with emphasis on the role of the group. This flow can best be appreciated when we imagine an operator walking from one rack to the next and switching the breakers on each power supply to ON. MBMs/PBMs start serially, just moments apart. The MBMs/PBMs form groups, reform groups, and run system diagnostics until the system reaches the phase where the SRM is running on a partition. After that point, changes in group membership (MBMs/PBMs coming and going) are treated as hot adds.
 
 The Platform Management Utility (PMU)
 
@@ -976,7 +976,7 @@ Other times the Server acts as a command router just passing commands onto to th
 
 Sometimes, the PMU Server turns a single PMU command into a series of smaller tasks, masking the intricacies of the Multiprocessor computer system operations. These are ``complex'' commands.
 
-The table of \figrefraw{FIGS.~24A and B} lists the commands that the PMU Server services by group, class (forward, direct or complex) and a description of how the handling is done.
+The table of FIGS.~\figlink{24A}{24A} and \figlink{24B}{B} lists the commands that the PMU Server services by group, class (forward, direct or complex) and a description of how the handling is done.
 
 SM Commands Originating from the PMU Server
 
@@ -1009,7 +1009,7 @@ For an application program to display the Multiprocessor computer system Configu
 \end{itemize}
 \end{itemize}
 
-In \figref{26} there is shown an exemplary simple configuration of 1 MBM, 1 CPU, 1 PBM, and 1 PMU is shown. The flow tables of \figref{27}, \figref{28}, and \figrefraw{FIGS.~29A and B} reflect these hardware components. The MBM has the DHCP task, the PMU Server task, and the generic MBM protocol server task. These tasks are emphasized in capitals when they are involved in the flow. Note that, in this flow, the EV7s are not affected. Information about the EV7s and RIMMs was gathered at ``power on'' and saved.
+In \figref{26} there is shown an exemplary simple configuration of 1 MBM, 1 CPU, 1 PBM, and 1 PMU is shown. The flow tables of \figref{27}, \figref{28}, and FIGS.~\figlink{29A}{29A} and \figlink{29B}{B} reflect these hardware components. The MBM has the DHCP task, the PMU Server task, and the generic MBM protocol server task. These tasks are emphasized in capitals when they are involved in the flow. Note that, in this flow, the EV7s are not affected. Information about the EV7s and RIMMs was gathered at ``power on'' and saved.
 
 The MBM's CLI on the debug console replaces the PMU for the 2P Multiprocessor computer system Systems and is available on other configurations as well. It makes use of a set of commands to display the System configuration. A complete example for a simple Multiprocessor computer system configuration is shown in FIG. \textbf{30}.
 
@@ -1027,7 +1027,7 @@ Partition Coordinator Handling of SM Protocol Requests
 
 The Partition Coordinator receives most of its requests from the PMU Server as a result of a user action. Most requests can be categorized into either of two types: (i) partition configuration and state directives, and (ii) partition data assignments. The configuration directives are usually ``complex'' requests that the Partition Coordinator turns into a series of simpler ``direct'' requests to each member of the partition. The partition data assignments are usually just redistributed by the Partition Coordinator and do not require acting on CMMs or EV7s.
 
-The table of \figrefraw{FIGS.~32A and B} reflects the actions taken by the Partition Coordinator on each partition request depending upon the current state of the partition.
+The table of FIGS.~\figlink{32A}{32A} and \figlink{32B}{B} reflects the actions taken by the Partition Coordinator on each partition request depending upon the current state of the partition.
 
 Protocol Operations that Originate from the Partition Coordinator
 
@@ -1119,7 +1119,7 @@ In an alternative embodiment of the invention, memory can be shared by setting u
 
 As shown in \figref{38}, flows for creating hard partitions in response to operator action are shown.
 
-Turning now to \figrefraw{FIGS.~39A and B}, Flows for creating a sub partition in response to operator action are shown.
+Turning now to FIGS.~\figlink{39A}{39A} and \figlink{39B}{B}, Flows for creating a sub partition in response to operator action are shown.
 
 Turning now to \figref{40}, A first part of a flow diagram for creating a new partition is shown.
 
@@ -1129,17 +1129,17 @@ Starting a Partition
 
 This is an example showing the operation of starting a partition from an unknown state. The partition is already powered on. This flow is initiated by a user directive to reset the partition.
 
-The ``Reset State'' is shown in \figrefraw{FIGS.~42A and B}.
+The ``Reset State'' is shown in FIGS.~\figlink{42A}{42A} and \figlink{42B}{B}.
 
-The Diagnostic State is shown in \figrefraw{FIGS.~43A and B}.
+The Diagnostic State is shown in FIGS.~\figlink{43A}{43A} and \figlink{43B}{B}.
 
 A flow diagram showing the Configure Router State is shown in FIG. \textbf{44}.
 
-A flow diagram showing the Continue Partition State and Partition Running State is shown in \figrefraw{FIG.~45A and B}.
+A flow diagram showing the Continue Partition State and Partition Running State is shown in FIG.~\figlink{45A}{45A} and \figlink{45B}{B}.
 
 ADD vs. Move
 
-Note that the MOVE EV7 TO PARTITION packet is used in the flow ``Creating a New Partition Flow Diagram'' of \figref{40} because the partition is not actively running an operating system. In the flow shown in \figrefraw{FIG.~46A} ``Add EV7 (Part 1)'', an operating system is running in the partition and is the initiator of the configuration change.
+Note that the MOVE EV7 TO PARTITION packet is used in the flow ``Creating a New Partition Flow Diagram'' of \figref{40} because the partition is not actively running an operating system. In the flow shown in FIG.~\figlink{46A}{46A} ``Add EV7 (Part 1)'', an operating system is running in the partition and is the initiator of the configuration change.
 
 In the \figref{47}, the use of ``Add'' is contrasted with the use of ``Move''. Hard Partition 0/Sub Partition \textbf{0} is running an operating system. Therefore, any additions from the global free pool require the use of an Add. Within the partition, an Add is required to move an EV7 from the partition free pool into the running subpartition. However, a Move is used with the subpartition that is ``Not running''.
 
@@ -1147,7 +1147,7 @@ In contrast, a Move is used in all cases where the subpartitions are idle, and n
 
 Adding a CPU to a Partition
 
-Turning to \figrefraw{FIG.~46A}, there is shown an example of moving a CPU module (EV7\#\textbf{ } \textbf{4} and EV7\#\textbf{5}) from the free pool (hard partition \#\textbf{255} subpartition \#\textbf{255}) to hard partition \#\textbf{ } \textbf{2}, subpartition \#\textbf{ } \textbf{1}. This flow starts after the operating system has been directed to perform the partitioning change. The flow continues in \figrefraw{FIG.~46B-D}.
+Turning to FIG.~\figlink{46A}{46A}, there is shown an example of moving a CPU module (EV7\#\textbf{ } \textbf{4} and EV7\#\textbf{5}) from the free pool (hard partition \#\textbf{255} subpartition \#\textbf{255}) to hard partition \#\textbf{ } \textbf{2}, subpartition \#\textbf{ } \textbf{1}. This flow starts after the operating system has been directed to perform the partitioning change. The flow continues in FIG.~\figlink{46B}{46B}-\figlink{46D}{D}.
 
 Destroying a Partition
 
@@ -1184,7 +1184,7 @@ When receiving a POWER ON PARTITION request, the Partition Coordinator should:
 \item Continue bringing up the partition in the same form as reset. \\ Hot Swap of a CPU Module (EV7 Failure and Replacement)
 \end{enumerate}
 
-The flow shown in \figrefraw{FIGS.~50 and 51} is an example of SM protocol activity when a CPU module fails. The entire configuration is one partition, and the failing CPU module is not the primary.
+The flow shown in FIGS.~\figlink{50}{50} and \figlink{51}{51} is an example of SM protocol activity when a CPU module fails. The entire configuration is one partition, and the failing CPU module is not the primary.
 
 The operating system does crash, and is restarted. The failed CPU module is replaced and the original complete configuration is restored.
 
@@ -1315,7 +1315,7 @@ Note: PMU connects directly to Primary EV7 Telnet server (not through the PMU se
 
 Flow Diagram of a Virtual Console Session
 
-A Virtual Terminal Flow Diagram is shown in \figrefraw{FIG.~62A and B}.
+A Virtual Terminal Flow Diagram is shown in FIG.~\figlink{62A}{62A} and \figlink{62B}{B}.
 
 Telnet Server Technical Details
 
@@ -1370,7 +1370,7 @@ All EV7's must have direct access to a BB\_WATCH server. Therefore, there will b
 
 See the following paper for more details of synch wave synchronization of a group of processors such as the microprocessors of the MBMs and PBMs: ``Clock Synchronization in the Presence of Omission and Performance Failures, and Processor Joins'', Flaviu Cristian, Houtan Aghili, and Ray Strong, IBM Research, Almaden Research Center, 1986, all disclosures of which are incorporated herein by reference.
 
-The delta time for each partition is maintained in the replicated data base \textbf{84},\textbf{000} shown in FIG. \textbf{84}A and \figrefraw{FIG.~84B}, in block \textbf{84},\textbf{008}. Through the replicated database each MBM and PBM unit knows the delta time for each partition. Further, the base time is the same for all MBM and PBM units. Accordingly, any partition may be broken down and reassembled using any of the physical units of the entire multiprocessor computer system, and have the correct current time available for the new partition's EV7 processors. The correct current time for the new partition is taken from the common base time and the delta time for that partition which is read from block \textbf{84},\textbf{008} of the replicated database \textbf{84},\textbf{000}.
+The delta time for each partition is maintained in the replicated data base \textbf{84},\textbf{000} shown in FIG. \textbf{84}A and FIG.~\figlink{84B}{84B}, in block \textbf{84},\textbf{008}. Through the replicated database each MBM and PBM unit knows the delta time for each partition. Further, the base time is the same for all MBM and PBM units. Accordingly, any partition may be broken down and reassembled using any of the physical units of the entire multiprocessor computer system, and have the correct current time available for the new partition's EV7 processors. The correct current time for the new partition is taken from the common base time and the delta time for that partition which is read from block \textbf{84},\textbf{008} of the replicated database \textbf{84},\textbf{000}.
 
 DHCP Server
 
@@ -1646,7 +1646,7 @@ There is a group of commands that are bundled into ``miscellaneous,'' and also a
 
 CLI Commands
 
-A serial communications port is dedicated to the processing of a command line interface. Commands entered on this line are forwarded to the PMU Server and used to depict the configuration. This command line interface can only handle commands used to control the 2P Multiprocessor computer system Platform, which only has the ability to run a single hard partition. The commands available at this interface are shown in the table of \figrefraw{FIG.~79A-D}.
+A serial communications port is dedicated to the processing of a command line interface. Commands entered on this line are forwarded to the PMU Server and used to depict the configuration. This command line interface can only handle commands used to control the 2P Multiprocessor computer system Platform, which only has the ability to run a single hard partition. The commands available at this interface are shown in the table of FIG.~\figlink{79A}{79A}-\figlink{79D}{D}.
 
 MODEM Operations
 
@@ -1740,9 +1740,9 @@ Merge Algorithm
 \end{enumerate}
 \end{itemize}
 
-The database information is shared by all MBM/PBM participants and contains a set of structures required to indicate the current operational state of a subset or the entire Multiprocessor computer system. Some database entries are maintained in a volatile form, others non-volatile and most in both forms. The reliable train messages are often used to communicate changes to the database copies of all members. The table of \figrefraw{FIGS.~83A and B} indicates operations that cause modifications to databases maintained in RAM or NVRAM and the affected structures.
+The database information is shared by all MBM/PBM participants and contains a set of structures required to indicate the current operational state of a subset or the entire Multiprocessor computer system. Some database entries are maintained in a volatile form, others non-volatile and most in both forms. The reliable train messages are often used to communicate changes to the database copies of all members. The table of FIGS.~\figlink{83A}{83A} and \figlink{83B}{B} indicates operations that cause modifications to databases maintained in RAM or NVRAM and the affected structures.
 
-Turning to FIG. \textbf{84}A and \figrefraw{FIG.~84B}, tables showing the structure of the database \textbf{84},\textbf{000} is shown.
+Turning to FIG. \textbf{84}A and FIG.~\figlink{84B}{84B}, tables showing the structure of the database \textbf{84},\textbf{000} is shown.
 
 Components of the data base replicated system wide are maintained in flash memory, as shown in tables \textbf{84},\textbf{002}, \textbf{84},\textbf{004} and \textbf{84},\textbf{006}, and \textbf{84},\textbf{008}. Table \textbf{84},\textbf{002} gives the ``Non-Volatile Partition Database''. In table \textbf{84},\textbf{002} the column ``N/S'' (or North-South) and the columns ``E/W'' (East-West) contain the mesh coordinates of the EV7 processors. These coordinates are assigned to the EV7 processors by the thumbwheels on each rack. These N/S and E/W values are the coordinates of the EV7 processors, and are the ``key'' to the database. The column ``Hard'' gives the partition number to which the EV7 processor is assigned by the human operator, and the value ranges from 0 to 255. The column ``Sub'' gives the subpartition to which the EV7 processor is assigned by the human operator. Table \textbf{84},\textbf{002} is ``Dense'', or densely populated in that only entries for user defined EV7 processors are in the table.
 
@@ -1799,7 +1799,7 @@ Error Messages and Actions
 
 The table of \figref{87} gives an embodiment of the messages and actions to be taken in reporting failures. It includes a series of fields that define the actions and additional localizing data that is stored in the error log.
 
-Private LAN message routes and message formats are given in \figrefraw{FIGS.~88-110}.
+Private LAN message routes and message formats are given in FIGS.~\figlink{88}{88}-\figlink{110}{110}.
 
 As shown in \figref{88}, network packets are passed between the EV7 and CMM via data buffer rings stored in CMM RAM. This allows a CMM to obtain requests from an application running on an EV7 and transfer responses to an EV7 from the MBM. The operating system can use this method directly. SM LAN packets transferred via these command rings do not contain IP/UDP headers. The CMM firmware will add/remove IP headers if these packets need to traverse the LAN.
 
@@ -1855,7 +1855,7 @@ Any SM LAN message can be sent via the train. However, not all messages are sent
 
 SM LAN messages sent via train messages are not replied to. Successful travel around the ring of members twice implies success of the command/update. Messages that are not guaranteed to succeed should not be sent via this mechanism, but should be sent via a unicast method from the leader (or other originating node).
 
-Referring now to \figrefraw{FIGS.~97-110}, message type groups are given, along with the name of the messages in each group.
+Referring now to FIGS.~\figlink{97}{97}-\figlink{110}{110}, message type groups are given, along with the name of the messages in each group.
 
 \figref{97} gives the messages in the LAN Formation Group. The LAN formation group of messages is used to implement the group communications protocol. This set of messages is only implemented by the MBM and PBM microprocessors.
 

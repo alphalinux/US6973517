@@ -5,7 +5,9 @@
   "  fig     figure label(s) carried by the sheet",
   "  kind    diagram (traced to vector) or table (transcribed into LaTeX)",
   "  rotate  degrees counterclockwise needed to bring the sheet upright;",
-  "          270 is the usual value for a landscape drawing on a portrait page"
+  "          270 is the usual value for a landscape drawing on a portrait page",
+  "  alias   extra label, for a figure the specification miscites (the text",
+  "          says \"FIGS. 62 and B\" where it means FIGS. 62A and 62B)"
  ],
  "1":   {"fig": "1",        "kind": "diagram", "rotate": 270},
  "2":   {"fig": "2",        "kind": "diagram", "rotate": 270},
@@ -77,7 +79,7 @@
  "68":  {"fig": "59",       "kind": "diagram", "rotate": 0},
  "69":  {"fig": "60",       "kind": "diagram", "rotate": 270},
  "70":  {"fig": "61",       "kind": "table",   "rotate": 0},
- "71":  {"fig": "62A",      "kind": "diagram", "rotate": 270},
+ "71":  {"fig": "62A",      "kind": "diagram", "rotate": 270, "alias": "62"},
  "72":  {"fig": "62B",      "kind": "diagram", "rotate": 270},
  "73":  {"fig": "63",       "kind": "diagram", "rotate": 0},
  "74":  {"fig": "64",       "kind": "diagram", "rotate": 0},

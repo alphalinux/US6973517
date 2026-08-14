@@ -28,7 +28,8 @@
 
 % ---------------------------------------------------------------- headings
 \RequirePackage{titlesec}
-\titleformat{\section}{\centering\normalsize\bfseries\scshape}{}{0pt}{}
+% Bold small caps has no T1 Latin Modern shape; use medium small caps.
+\titleformat{\section}{\centering\large\scshape}{}{0pt}{}
 \titlespacing*{\section}{0pt}{1.6\baselineskip}{0.8\baselineskip}
 
 % ------------------------------------------------------------ running head

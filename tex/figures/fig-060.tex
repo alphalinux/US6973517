@@ -1,0 +1,112 @@
+% Sheet 60 (FIG. 50), page 61 of the scan.
+%
+% An EV7 failure and replacement, part 1. The sheet draws the whole machine
+% nine times, once per step: two MBM trees on the LAN with the PMU beside
+% them, the elements taking part filled in, and the step described underneath.
+% Row 2 reads "TIMEOOUT", as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % \pcell{x}{y}{n}{description} draws one step: the machine, its number, and the
+  % box of text under it. The trees are named a and b within the cell.
+  \def\pcell#1#2#3#4{%
+    \draw[pline] (#1+0.3,#2+2.05) -- (#1+6.9,#2+2.05);
+    \node at (#1+7.35,#2+2.45) {\pmuglyph};
+    \node[psmall,anchor=north west] at (#1+6.9,#2+2.1) {PMU};
+    \node[draw,circle,line width=0.7pt,inner sep=1.2pt,font=\pfont\small]
+      at (#1+0.6,#2+2.3) {#3};
+    \draw[pline] (#1+0.35,#2+0.0) rectangle (#1+6.8,#2+1.85);
+    \node[psmall] at (#1+3.6,#2+0.92) {#4};}
+
+  % ------------------------------------------------------------- the notes
+  \node[ptext,anchor=north west,align=left] at (0.0,20.4)
+    {THIS FLOW IS AN EXAMPLE\\OF SM PROTOCOL ACTIVITY\\
+     WHEN A CPU MODULE FAILS.\\THE ENTIRE CONFIGURATION\\
+     IS ONE PARTITION, AND THE\\FAILING CPU MODULE IS NOT\\THE PRIMARY.};
+  \node[ptext,anchor=north west,align=left] at (0.0,17.6)
+    {THE OPERATING SYSTEM\\DOES CRASH, AND IS\\RESTARTED. THE FAILED CPU\\
+     MODULE IS REPLACED AND\\THE ORIGINAL COMPLETE\\CONFIGURATION IS RESTORED.};
+
+  % ------------------------------------------------------------ the legend
+  \draw[line width=1.4pt,rounded corners=12pt] (8.0,15.2) rectangle (20.4,20.8);
+  \node[ptext] at (14.2,20.4) {LEGEND};
+  \pevtree{la}{(11.0,17.6)}
+  \pevtree{lb}{(14.6,17.6)}
+  \pevfill{la-e1,la-e2,la-c1}
+  \draw[pline] (9.6,17.05) -- (17.0,17.05);
+  \node[pbox,minimum width=1.5cm,minimum height=0.55cm] at (18.4,18.9) {EV7s};
+  \node[pbox,minimum width=1.6cm,minimum height=0.55cm] at (18.4,18.1) {CMMs};
+  \node[pbox,minimum width=1.3cm,minimum height=0.55cm] at (16.1,16.4) {LAN};
+  \node[ptext,anchor=north west,align=left] at (17.6,17.4)
+    {MBM,\\PARTITION\\COORDINATOR\\PMU SERVER};
+  \node[ptext,anchor=east] at (15.4,19.6) {PRIMARY};
+  \node[pbox,minimum width=1.2cm,minimum height=0.55cm] at (16.1,19.6) {EV7};
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (15.6,19.4) -- (16.2,18.95);
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (17.65,18.9) -- (16.1,18.9);
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (17.6,18.1) -- (16.2,18.25);
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (16.1,16.7) -- (15.6,17.05);
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (17.6,17.2) -- (14.7,17.6);
+  \draw[pleader,dashed,dash pattern=on 2pt off 2pt]
+    (11.0,17.6) -- (10.4,16.4);
+  \node[pbox,minimum width=2.0cm,minimum height=1.6cm,anchor=north]
+    at (10.4,16.4) {ELEMENTS\\INVOLVED\\ARE\\HIGHLIGHTED};
+  \node[pbox,minimum width=2.6cm,minimum height=1.3cm,anchor=north]
+    at (13.4,16.5) {DESCRIPTION\\OF ABOVE\\ACTIVITY};
+
+  % ------------------------------------------------------------ the 9 steps
+  \pcell{0.0}{9.8}{1}{CPU MODULE IS\\REMOVED EV7 AND\\CMM\ \ ARE\\UNAVAILABLE}
+  \pevtree{c1a}{(1.9,12.4)} \pevtree{c1b}{(5.0,12.4)}
+  \pevfill{c1a-e1,c1a-e2,c1a-c1}
+
+  \pcell{8.2}{9.8}{2}{MBM POLLS CMM WITH\\GET CMM STATE.\\
+    TIMEOOUT INDICATES\\THE PROBLEM TO\\THE MBM}
+  \pevtree{c2a}{(10.1,12.4)} \pevtree{c2b}{(13.2,12.4)}
+  \pevfill{c2a-c1,c2a-mbm}
+  \draw[parrow] (10.1,12.4) -- (9.0,12.95);
+
+  \pcell{16.4}{9.8}{3}{MBM SENDS A SYSEVENT\\TO PRIMARY EV7.\\
+    INFORMATION IS\\INCLUDED TO INDICATE A\\CONFIGURATION CHANGE}
+  \pevtree{c3a}{(18.3,12.4)} \pevtree{c3b}{(21.4,12.4)}
+  \pevfill{c3a-mbm,c3b-e8}
+  \draw[parrow] (18.3,12.4) -- (18.3,11.95);
+  \draw[parrow] (19.3,11.85) -- (21.6,11.85);
+  \draw[parrow] (22.8,12.95) -- (22.8,13.6);
+
+  \pcell{0.0}{4.9}{4}{MBM SENDS AN ERROR\\REPORT ALERT TO\\THE PMU SERVER}
+  \pevtree{c4a}{(1.9,7.5)} \pevtree{c4b}{(5.0,7.5)}
+  \pevfill{c4a-mbm,c4b-mbm}
+  \draw[parrow] (1.9,6.95) -- (5.0,6.95);
+
+  \pcell{8.2}{4.9}{5}{PMU SERVER\\REDISTRIBUTES THE\\ALERT TO ALL PMUs}
+  \pevtree{c5a}{(10.1,7.5)} \pevtree{c5b}{(13.2,7.5)}
+  \pevfill{c5b-mbm}
+  \draw[parrow] (13.2,6.95) -- (15.0,6.95);
+
+  \pcell{16.4}{4.9}{6}{THE OS IS LIKELY TO\\CRASH OR HANG IN THIS\\
+    SITUATION. CONSIDER\\THE HANG CASE. THE\\CMM OS WATCHDOG FAILS}
+  \pevtree{c6a}{(18.3,7.5)} \pevtree{c6b}{(21.4,7.5)}
+  \pevfill{c6b-e8,c6b-c4}
+  \draw[parrow] (22.82,8.8) -- (22.6,8.2);
+
+  \pcell{0.0}{0.0}{7}{CMM SEND AND ERROR\\REPORT TO PARENT\\MBM}
+  \pevtree{c7a}{(1.9,2.6)} \pevtree{c7b}{(5.0,2.6)}
+  \pevfill{c7b-e8,c7b-c4,c7b-mbm}
+  \draw[parrow] (6.4,3.22) -- (5.1,2.7);
+
+  \pcell{8.2}{0.0}{8}{THE PARENT MBM\\SENDS AN ERROR\\REPORT ALERT\\TO THE PMU}
+  \pevtree{c8a}{(10.1,2.6)} \pevtree{c8b}{(13.2,2.6)}
+  \pevfill{c8b-mbm,c8b-c4}
+  \draw[parrow] (13.2,2.05) -- (15.0,2.05);
+
+  \pcell{16.4}{0.0}{9}{THE PARENT MBM SENDS\\A SYSEVENT TO THE\\
+    PRIMARY EV7. IT HAS TIMED\\OUT SO THIS SYSEVENT\\GETS DROPPED}
+  \pevtree{c9a}{(18.3,2.6)} \pevtree{c9b}{(21.4,2.6)}
+  \pevfill{c9b-mbm,c9b-c4,c9b-e8}
+  \draw[parrow] (21.4,2.6) -- (22.6,3.15);
+  \draw[parrow] (22.82,3.3) -- (22.82,3.8);
+
+  \node[ptext] at (11.6,-1.4) {EV7 FAILYRE/REPLACE FLOW DIAGRAM (PART 1)};
+\end{tikzpicture}

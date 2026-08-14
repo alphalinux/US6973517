@@ -200,6 +200,35 @@
   \draw[pline] (#1,#2) rectangle (#3,#4);
   \node[ptext,fill=white,inner sep=2pt] at (#1/2+#3/2,#2) {#5};}
 
+% ------------------------------------------------------------ EV7 topologies
+% The flow sheets that follow a failure through the machine draw the whole
+% system as a little tree per MBM: the MBM at the foot, four CMMs above it,
+% and two EV7s above each CMM, with the LAN as a line under them all. The
+% elements taking part in a step are filled in.
+%
+%   \pevtree{a}{(0,0)}          one tree, its nodes named a-mbm, a-c1..a-c4,
+%                               a-e1..a-e8
+%   \pevfill{a-e1,a-c1}         fill the nodes that are highlighted
+\newlength{\pevr}
+\setlength{\pevr}{0.9mm}
+\newcommand{\pevtree}[2]{%
+  \begin{scope}[shift={#2}]
+    \coordinate (#1-mbm) at (0,0);
+    \foreach \usp@i/\usp@x in {1/-1.2, 2/-0.4, 3/0.4, 4/1.2} {
+      \coordinate (#1-c\usp@i) at (\usp@x,0.62);
+      \draw[pline] (0,0) -- (\usp@x,0.62);
+      \draw[pline] (\usp@x,0.62) -- (\usp@x-0.22,1.3);
+      \draw[pline] (\usp@x,0.62) -- (\usp@x+0.22,1.3);}
+    \foreach \usp@i/\usp@x in {1/-1.42, 2/-0.98, 3/-0.62, 4/-0.18,
+                               5/0.18, 6/0.62, 7/0.98, 8/1.42}
+      \coordinate (#1-e\usp@i) at (\usp@x,1.3);
+    \draw[pline] (0,0) -- (0,-0.55);
+    \foreach \usp@n in {mbm,c1,c2,c3,c4,e1,e2,e3,e4,e5,e6,e7,e8}
+      \draw[pline,fill=white] (#1-\usp@n) circle (\pevr);
+  \end{scope}}
+\newcommand{\pevfill}[1]{%
+  \foreach \usp@n in {#1} \fill (\usp@n) circle (\pevr);}
+
 % ------------------------------------------------------------------ icons
 % The workstation glyph that appears in every row of every flow sheet, drawn
 % once into a box and stamped out from there rather than redrawn per cell.

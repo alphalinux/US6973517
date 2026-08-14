@@ -50,11 +50,15 @@ electronic full text and are reproduced as published.
 | 30 | 32 | `PCI slot 5 - ... deviced=0e00` | deviceid | `tex/figures/fig-032.tex` |
 | 54 | 64 | `(RACK NUMBer>>2)` | NUMBER | `tex/figures/fig-064.tex` |
 | 59 | 68 | `PROXY ART LIST` | PROXY ARP LIST | `tex/figures/fig-068.tex` |
+| 50 | 60 | `TIMEOOUT INDICATES` | TIMEOUT | `tex/figures/fig-060.tex` |
+| 50, 51 | 60, 61 | `EV7 FAILYRE/REPLACE` in both captions | FAILURE | `tex/figures/fig-060.tex`, `tex/figures/fig-061.tex` |
+| 51 | 61 | `REOCHESTRATES` | REORCHESTRATES | `tex/figures/fig-061.tex` |
 | 53 | 63 | `PARTITON COORDINATOR` | PARTITION | `tex/figures/fig-063.tex` |
 | 76 | 85 | `OCP BUTTON LABLE EXAMPLE` | LABEL | `tex/figures/fig-085.tex` |
 | 85 | 99 | `2P PMU/DEBUG TEMTINAL` | TERMINAL | `tex/figures/fig-099.tex` |
 | 85 | 99 | `ETHERNET CONTROLL` | CONTROLLER | `tex/figures/fig-099.tex` |
 | 89 | 103 | `MBM TO CMM COMMUNIICATION` | COMMUNICATION | `tex/figures/fig-103.tex` |
+| 52 | 62 | lane labeled `PBMO` | PBM0 | `tex/figures/fig-062.tex` |
 
 ## Wrong characters for IO7, I2C and hex
 
@@ -98,6 +102,10 @@ so these are the sheet's own, not a reading of ours.
 | 14 | 14 | `CSB_WRIT E`, spaced that way | `tex/tables/tab-014.tex` |
 | 23 | 24 | `PMU REQUEST PROCESSING CONSISTS THAT ARE SERVICED BY THE PMU SERVER ITSELF` | `tex/figures/fig-024.tex` |
 | 39A | 42 | `DEFAULTS ALL THE RESOURCES INTO ONE OPERATION.` | `tex/figures/fig-042.tex` |
+| 51 | 61 | `WITHOUT THE FAILED EV.`, `WITH THE NEW EVs.` | `tex/figures/fig-061.tex` |
+| 52 | 62 | `JOINING A ALREADY FORMED GROUP OF PROCESSOR` | `tex/figures/fig-062.tex` |
+| 52 | 62 | `A DIFFERENT MEMBERSHIP LIST THAT THE GROUP IT HAS  JOINED` | `tex/figures/fig-062.tex` |
+| 52 | 62 | `MBM3 GOES ITS A PASSIVE LISTENING STATE` | `tex/figures/fig-062.tex` |
 | 85 | 99 | `BOX D` | `tex/figures/fig-099.tex` |
 
 ## Left in by the word processor

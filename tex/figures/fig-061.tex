@@ -1,0 +1,73 @@
+% Sheet 61 (FIG. 51), page 62 of the scan.
+%
+% An EV7 failure and replacement, part 2, steps 10 to 17. Kept as printed:
+% "REOCHESTRATES", "THE FAILED EV.", "THE NEW EVs", and the caption's
+% "FAILYRE".
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \def\pcell#1#2#3#4{%
+    \draw[pline] (#1+0.3,#2+2.05) -- (#1+6.9,#2+2.05);
+    \node at (#1+7.35,#2+2.45) {\pmuglyph};
+    \node[psmall,anchor=north west] at (#1+6.9,#2+2.1) {PMU};
+    \node[draw,circle,line width=0.7pt,inner sep=1.2pt,font=\pfont\small]
+      at (#1+0.6,#2+2.3) {#3};
+    \draw[pline] (#1+0.35,#2-1.15) rectangle (#1+6.8,#2+1.85);
+    \node[psmall] at (#1+3.6,#2+0.35) {#4};}
+
+  \pcell{0.0}{11.4}{10}{THE PARTITION\\COORDINATOR\\REOCHESTRATES\\
+    BRINGING UP THE\\PARTITION WITHOUT THE\\FAILED EV. THIS\\
+    MULTISTEP OPERATION\\IS NOT SHOWN}
+  \pevtree{ca}{(1.9,14.0)} \pevtree{cb}{(5.0,14.0)}
+  \pevfill{ca-e3,ca-e4,ca-e5,ca-e6,ca-e7,ca-e8,ca-c2,ca-c3,ca-c4,ca-mbm,
+           cb-e1,cb-e2,cb-e3,cb-e4,cb-e5,cb-e6,cb-e7,cb-e8,
+           cb-c1,cb-c2,cb-c3,cb-c4,cb-mbm}
+  \draw[parrow] (5.0,13.45) -- (1.9,13.45);
+
+  \pcell{8.2}{11.4}{11}{THE OS IS RUNNING\\AGAIN ON THE DEGRADED\\
+    SYSTEM. THE CPU\\MODULE IS REPLACED.\\THE MBM IS POLLING\\
+    WITH A REQUEST CMM\\STATE AND DISCOVERS\\THE NEW CMM}
+  \pevtree{da}{(10.1,14.0)} \pevtree{db}{(13.2,14.0)}
+  \pevfill{da-c1,da-mbm}
+  \draw[parrow] (10.1,14.0) -- (9.0,14.55);
+
+  \pcell{16.4}{11.4}{12}{MBM SENDS AN ALERT\\TO THE PMU SERVER}
+  \pevtree{ea}{(18.3,14.0)} \pevtree{eb}{(21.4,14.0)}
+  \pevfill{ea-mbm}
+  \draw[parrow] (18.3,13.45) -- (21.4,13.45);
+
+  \pcell{0.0}{5.6}{13}{PMU SERVER\\REDISTRIBUTES THE\\ALERT TO ALL PMUs}
+  \pevtree{fa}{(1.9,8.2)} \pevtree{fb}{(5.0,8.2)}
+  \pevfill{fb-mbm}
+  \draw[parrow] (5.0,7.65) -- (6.8,7.65);
+
+  \pcell{8.2}{5.6}{14}{MBM SENDS A SYSEVENT\\TO PRIMARY EV7.\\
+    INFORMATION IS INCLUDED\\TO INDICATE A\\CONFIGURATION CHANGE.}
+  \pevtree{ga}{(10.1,8.2)} \pevtree{gb}{(13.2,8.2)}
+  \pevfill{ga-mbm,gb-e8}
+  \draw[parrow] (10.1,8.2) -- (10.1,7.75);
+  \draw[parrow] (11.1,7.65) -- (13.4,7.65);
+  \draw[parrow] (14.6,8.75) -- (14.6,9.4);
+
+  \pcell{16.4}{5.6}{15}{THE OS DOES REQUEST\\COMPLETE LAN TOPOLOGY\\
+    REQUESTS, AND DISCOVERS\\THAT THREE ARE NEW\\EV7s AVAILABLE.}
+  \pevtree{ha}{(18.3,8.2)} \pevtree{hb}{(21.4,8.2)}
+  \pevfill{hb-e8,hb-c4}
+  \draw[parrow] (22.82,9.5) -- (22.6,8.9);
+
+  \pcell{0.0}{0.0}{16}{THE OS ISSUES AN ADD\\EV7 TO RUNNING\\
+    PARTITION TO THE PMU\\SERVER}
+  \pevtree{ia}{(1.9,2.6)} \pevtree{ib}{(5.0,2.6)}
+  \pevfill{ib-mbm}
+  \draw[parrow] (5.0,2.05) -- (6.8,2.05);
+
+  \pcell{8.2}{0.0}{17}{THE PARTITION\\COORDINATOR\\REOCHESTRATES\\
+    BRINGING UP THE\\PARTITION WITH THE\\NEW EVs. THIS\\
+    MULTISTEP OPERATION\\IS NOT SHOWN.}
+  \pevtree{ja}{(10.1,2.6)} \pevtree{jb}{(13.2,2.6)}
+  \pevfill{ja-e1,ja-e2,ja-e3,ja-e4,ja-e5,ja-e6,ja-e7,ja-e8,
+           ja-c1,ja-c2,ja-c3,ja-c4,ja-mbm,
+           jb-e1,jb-e2,jb-e3,jb-e4,jb-e5,jb-e6,jb-e7,jb-e8,
+           jb-c1,jb-c2,jb-c3,jb-c4,jb-mbm}
+  \draw[parrow] (13.2,2.05) -- (10.1,2.05);
+
+  \node[ptext] at (11.6,-1.6) {EV7 FAILYRE/REPLACE FLOW DIAGRAM (PART 2)};
+\end{tikzpicture}

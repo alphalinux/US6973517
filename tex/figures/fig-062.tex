@@ -1,0 +1,35 @@
+% Sheet 62 (FIG. 52), page 63 of the scan.
+%
+% Setting the membership configuration when a new 8P joins. Kept as printed:
+% "PBMO" for PBM0 in the lane, "A ALREADY FORMED GROUP OF PROCESSOR", "MBM3
+% GOES ITS A PASSIVE LISTENING STATE", and the last row's missing comma.
+% The fourth row's broadcast is drawn as one arrow to each of the other lanes.
+\begin{flowsheet}
+  {|C{1.6cm}|C{1.4cm}|C{1.4cm}|C{1.4cm}|C{1.4cm}|L{10.4cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{MBM1} & \lane{3}{MBM2} & \lane{4}{PBMO} &
+   \lane{5}{NEW\\MBM3}}
+  {}
+  {SET MEMBERSHIP CONFIGURATION FLOW DIAGRAM}
+
+  \frow{THE MARVEL SYSTEM IS RUNNING WITH MBM1, MBM2, AND MBM3. A NEW 8P IS
+    ROLLED UP AND PLUGGED INTO THE SM LAN AND POWERED UP.}
+  \frow{MBM3 RECOGNIZES THAT IT IS JOINING A ALREADY FORMED GROUP OF PROCESSOR
+    AND HAS A DIFFERENT MEMBERSHIP LIST THAT THE GROUP IT HAS  JOINED. MBM3
+    GOES ITS A PASSIVE LISTENING STATE.}
+  \frow{THE NEW MBM3 IS NOT DEFINED AS A MEMBER IN THE OLD GROUP, SO IT IS
+    ISOLATED FROM THE GROUP.}
+  \frow{THE OPERATOR ISSUES A SET MEMBERSHIP CONFIGURATION TO THE PMU TO
+    CHANGE THE MEMBERSHIP LIST FROM (MBM1, MBM2, PBMO) TO (MBM1, MBM2,
+    MBM3,PBMO). THE PMU BROADCASTS THIS TO THE ENTIRE LAN.}
+  \frow{ALL LAN MEMBERS RECEIVE THIS MEMBERSHIP LIST AND CHANGE THEIR EXPECTED
+    MEMBERSHIP DATA. THEN THEY ALL PARTICIPATE IN NEW GROUP FORMATIONS.}
+  \frow{\makebox[\linewidth][c]{THE GROUP IS FORMED MBM3 IS NOW AN ACTIVE
+    MEMBER.}}
+\end{flowsheet}
+\begin{fsarrows}
+  % The PMU broadcasts to every other lane at once.
+  \fsarrow{4}{1}{5}{2}
+  \fsarrow{4}{1}{5}{3}
+  \fsarrow{4}{1}{5}{4}
+  \fsarrow{4}{1}{5}{5}
+\end{fsarrows}

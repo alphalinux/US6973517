@@ -1,0 +1,26 @@
+% FIG. 94, drawing sheet 108 (page 109 of the scan), transcribed from the scan.
+\clearpage
+\drawingtablehead{94}{Request Format}
+\label{fig:94}
+
+\begin{center}
+\tablefont
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{SIZE (DEC)} & \textbf{START (HEX)} & \textbf{END (HEX)} &
+\textbf{BIT 7} & \textbf{BIT 6} & \textbf{BIT 5} & \textbf{BIT 4} &
+\textbf{BIT 3} & \textbf{BIT 2} & \textbf{BIT 1} & \textbf{BIT 0}\\
+\hline
+4 & 0 & 3 & \multicolumn{8}{c|}{ORIGINATOR IP ADDRESS}\\
+\hline
+4 & 4 & 7 & \multicolumn{8}{c|}{DESTINATION IP ADDRESS}\\
+\hline
+4 & 8 & B & \multicolumn{8}{c|}{IDENTIFIER}\\
+\hline
+2 & C & D & \multicolumn{8}{c|}{COMMAND CODE}\\
+\hline
+n & E & n+E & \multicolumn{8}{c|}{DATA (OPTIONAL)}\\
+\hline
+\end{tabular}}
+\end{center}

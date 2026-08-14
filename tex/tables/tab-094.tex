@@ -1,0 +1,27 @@
+% FIG. 82, drawing sheet 94 (page 95 of the scan), transcribed from the scan.
+\clearpage
+\drawingtablehead{82}{Operation Limitations in a Degraded System}
+\label{fig:82}
+
+\begin{center}
+\tablefont
+\begin{tabular}{|L{5.2cm}|L{1.3cm}|L{1.3cm}|L{1.3cm}|L{5cm}|}
+\hline
+\textbf{COMMAND} & \textbf{OS/ SRM UP} & \textbf{ALL EV7s} &
+\textbf{MAJ. GRP.} & \textbf{COMMENT}\\
+\hline
+DISTRIBUTE PARTITION DATABASE WITH EV7 CHANGE, ADD EV7, DELETE EV7. &
+T & T & T & PROVIDED THE NEW EV7 IS STILL IN THE MAJORITY GROUP AND ROUTABLE.\\
+\hline
+SET PARTITION DELTA TIME, STORE ENVIRONMENT VARIABLES, ASSIGN SUB PARTITION,
+ASSIGN MEMORY \& IO7 &
+X & X & T & THIS AFFECTS THE DATABASE; BUT WHEN JOINED BACK AGAIN MAJORITY WINS.\\
+\hline
+RESET, HALT, QUIESCE, CONTINUE &
+T & T & X & THIS DOESN'T AFFECT THE NON-VOLATILE DATABASE.\\
+\hline
+POWER ON, POWER OFF, CHANGE PRIMARY &
+X & X & X & NEVER ALLOWED ON A SPLIT PARTITION\\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,27 @@
+% FIG. 70, drawing sheet 80 (page 81 of the scan), transcribed from the scan.
+% "1-OXFFFE" is as printed: the sheet uses a capital O where 0x is meant.
+\clearpage
+\drawingtablehead{70}{Error Log Entry Format}
+\label{fig:70}
+
+\begin{center}
+\tablefont
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{11}{|c|}{\textbf{ERROR LOG ENTRY}}\\
+\hline
+\textbf{SIZE (DEC)} & \textbf{START (HEX)} & \textbf{END (HEX)} &
+\textbf{BIT 7} & \textbf{BIT 6} & \textbf{BIT 5} & \textbf{BIT 4} &
+\textbf{BIT 3} & \textbf{BIT 2} & \textbf{BIT 1} & \textbf{BIT 0}\\
+\hline
+2 & 0 & 1 & \multicolumn{8}{c|}{ENTRY NUMBER (1-OXFFFE BEFORE WRAPPING)}\\
+\hline
+6 & 2 & 7 & \multicolumn{8}{c|}{TIME STAMP (ssmmhhDDMMYY)}\\
+\hline
+2 & 8 & 9 & \multicolumn{8}{c|}{ENTRY SIZE}\\
+\hline
+n & A & N+A & \multicolumn{8}{c|}{ENTRY DATA}\\
+\hline
+\end{tabular}}
+\end{center}

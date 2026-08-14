@@ -1,0 +1,33 @@
+% FIG. 81, drawing sheet 93 (page 94 of the scan), transcribed from the scan.
+% Two quirks of the original are kept: the first row reads "ROXY FORWARDING"
+% (for PROXY FORWARDING), and the caption printed under this table on the sheet
+% is "MODEMS KNOBS FOR CONNECTION TO CCI PORT", which does not describe its
+% contents.
+\clearpage
+\drawingtablehead{81}{Modems Knobs for Connection to CCI Port}
+\label{fig:81}
+
+\begin{center}
+\tablefont
+\begin{tabular}{|L{6cm}|L{8cm}|}
+\hline
+\textbf{CAPABILITY} & \textbf{RAMIFICATION DURING MBM FAILURE}\\
+\hline
+ROXY FORWARDING & LAN MESSAGES TO THE CMM FAIL\\
+\hline
+CMM PRESENCE WATCHDOG & THERE IS NO NOTIFICATION OF FAILURE\\
+\hline
+TFTP SERVER & CMM IS UNABLE TO BE FIRMWARE UPGRADE\\
+\hline
+ERROR REPOSITORY \& DISTRIBUTION & CMM IS UNABLE TO LOG ERRORS\\
+\hline
+POWER HIERARCHY & PARTITION POWER CHANGES CANNOT OCCUR.\\
+\hline
+TIME SERVICES & CMM DOES NOT RECEIVE REGULAR TIME UPDATES\\
+\hline
+VIRTUAL CONSOLE TERMINAL & CONSOLE INPUT/OUTPUT UNAVAILABLE IF PRIMARY IN PATH\\
+\hline
+SRM ENV. VAR. REPOSITORY & ENV. WRITES FAIL; SRM WRITE CALLBACK FAIL\\
+\hline
+\end{tabular}
+\end{center}

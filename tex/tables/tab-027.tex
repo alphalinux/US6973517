@@ -1,0 +1,36 @@
+% FIG. 25, drawing sheet 27 (page 28 of the scan), transcribed from the scan.
+% The "Error! Reference source not found." and "Error! Bookmark not defined."
+% strings are printed on the sheet: unresolved cross references from the word
+% processor the original was written in. Kept as printed.
+\clearpage
+\drawingtablehead{25}{PMU Server Originating Commands}
+\label{fig:25}
+
+\begin{center}
+\tablefont
+\begin{tabular}{|L{3cm}|L{4.4cm}|L{7cm}|}
+\hline
+\textbf{COMMAND GROUP} & \textbf{COMMANDS RECEIVED} &
+\textbf{PMU SERVER HANDLING METHOD}\\
+\hline
+SYSTEM DISCOVERY & GET MBM/PBM CONFIGURATION & \\
+\hline
+ & GET PARTITION DATABASE & \\
+\hline
+CABLE TESTING & SEND CABLE ID RECEIVE CABLE ID GET MBM IP CABLING GET PBM IP
+CABLING &
+THESE COMMANDS ARE ISSUED IN RESPONSE TO A RETEST CABLE CONFIGURATION REQUEST.
+THE PROCESS IS DISCUSSED IN SECTION ERROR! REFERENCE SOURCE NOT FOUND., ERROR!
+REFERENCE SOURCE NOT FOUND.\\
+\hline
+ERROR LOGGING GROUP & ERROR REPORTING &
+THE PMU SERVER KNOWS THE IP ADDRESS OF CLIENT PMUs AND DISTRIBUTES THE ALERTS TO
+EACH PMU.\\
+\hline
+MISCEL-LANEOUS & DISTRIBUTE DHCP LEASE DATA &
+THE DHCP SERVER RUNS ON THE PMU SERVER AND KEEPS TRACK OF THE DHCP CLIENTS. FOR
+FAILOVER PURPOSES, THIS DATA IS REPLICATED ON ALL NODES. SEE SECTION ERROR!
+REFERENCE SOURCE NOT FOUND. ERROR! BOOKMARK NOT DEFINED..\\
+\hline
+\end{tabular}
+\end{center}

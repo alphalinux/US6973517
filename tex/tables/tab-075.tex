@@ -1,0 +1,36 @@
+% FIG. 65, drawing sheet 75 (page 76 of the scan), transcribed from the scan.
+% Kept as printed: the first TFTP filename reads "mbmfm" with a stray extra
+% prime after it (context suggests "mbmfw"), and the 0.5 MB block size is
+% printed with a capital O, "O.5 MB". The SECTOR START cell of the second row
+% is printed exactly as shown, broken across lines and unbalanced.
+\clearpage
+\drawingtablehead{65}{Flash Layout}
+\label{fig:65}
+
+\begin{center}
+\tablefont
+\begin{tabular}{|L{4cm}|L{3cm}|l|L{3cm}|l|}
+\hline
+\textbf{CONTENT} & \textbf{TFTP FILENAME} & \textbf{BLOCK SIZE} &
+\textbf{SECTOR START (OFFSET)} & \textbf{SECTOR END}\\
+\hline
+MBM/PBM FIRMWARE & ``mbmfm''\,'', ``pbmfw'' & 2 MB & 0 & 7\\
+\hline
+CMM, CMM\_FSL, FPGA, SROM, XSROM FIRMWARE &
+``cmmfw'', ``cmmfsl'', ``cmmfpga'', ``sromfw'', ``xsromfw'' &
+O.5 MB & 8(0,tbd,tbd tbd,tbd,tbd,) d) & 9\\
+\hline
+ERROR LOGS & & 1 MB & 10 & 13\\
+\hline
+MBM/PBM FSL FIRMWARE & ``mbmfsl'', ``pbmfsl'' & 0.5 MB & 14 & 15\\
+\hline
+NVRAM-PARTITION DATABASE & & 0.75 MB & 16 & 18\\
+\hline
+SRM FIRMWARE & ``srmfw'' & 2 MB & 20 & 27\\
+\hline
+FPGA LOADED BY PBM ON PCI DRAWERS & ``pbmfpga'' & 0.25 MB & 28 & 28\\
+\hline
+MBM/PBM BOOT [ IF REQUIRED BY HW ] & & 0.25 & 19(0,0X30000) & 19\\
+\hline
+\end{tabular}
+\end{center}

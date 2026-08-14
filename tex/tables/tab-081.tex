@@ -1,0 +1,52 @@
+% FIG. 71, drawing sheet 81 (page 82 of the scan), transcribed from the scan.
+% "EGG." in the ENTITY IN ERROR row is as printed (for "e.g.").
+\clearpage
+\drawingtablehead{71}{Error Entry Data Format}
+\label{fig:71}
+
+\begin{center}
+\tablefont
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\multicolumn{11}{|c|}{\textbf{ERROR ENTRY DATA}}\\
+\hline
+\textbf{SIZE (DEC)} & \textbf{START (HEX)} & \textbf{END (HEX)} &
+\textbf{BIT 7} & \textbf{BIT 6} & \textbf{BIT 5} & \textbf{BIT 4} &
+\textbf{BIT 3} & \textbf{BIT 2} & \textbf{BIT 1} & \textbf{BIT 0}\\
+\hline
+4 & 0 & 3 & \multicolumn{8}{c|}{ENTRY NUMBER}\\
+\hline
+1 & 4 & 4 & \multicolumn{8}{c|}{SEVERITY LEVEL}\\
+\hline
+1 & 5 & 5 & \multicolumn{8}{c|}{ENTITY IN ERROR}\\
+\hline
+1 & 6 & 6 & \multicolumn{8}{c|}{INSTANCE}\\
+\hline
+2 & 7 & 8 & \multicolumn{8}{c|}{ERROR CODE}\\
+\hline
+16 & 9 & 18 & \multicolumn{8}{c|}{SERIAL NUMBER}\\
+\hline
+N & 19 & N+19 & \multicolumn{8}{c|}{VARIABLE DATA}\\
+\hline
+\end{tabular}}
+
+\medskip
+\begin{tabular}{|L{4cm}|L{9cm}|}
+\hline
+ENTRY NUMBER & ID ADDRESS OF CAM, MOM, PAM, OR EVE THAT ENCOUNTERED THE ERROR.\\
+\hline
+SEVERITY LEVEL & INFORMATIONAL=0; WARNING=1; ERROR=2;\\
+\hline
+ENTITY IN ERROR & THE DEVICE CODE FOR THE DEVICE IN ERROR (EGG. CAM, RIM, EVE, THERMAL, VOLTAGE)\\
+\hline
+INSTANCE & THE INSTANCE OF THE ENTITY.\\
+\hline
+ERROR CODE & ERROR ENUMERATION OR INDEX INTO A SET OF TEXT MESSAGES.\\
+\hline
+SERIAL NUMBER & IDENTIFYING ADDRESS WHERE THE ERROR OCCURRED.\\
+\hline
+VARIABLE DATA & ADDITIONAL DATA SPECIFIC TO THIS ERROR CODE.\\
+\hline
+\end{tabular}
+\end{center}

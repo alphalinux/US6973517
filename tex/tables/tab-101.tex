@@ -1,0 +1,87 @@
+% FIG. 87, drawing sheet 101 (page 102 of the scan), transcribed from the scan.
+% Kept as printed: rows 1 and 2 repeat the error codes 1 and 2, and the I2C
+% rows are printed as "12C" (digit one, digit two) in both the DEVICE TYPE
+% column and the text.
+\clearpage
+\drawingtablehead{87}{Error Codes}
+\label{fig:87}
+
+\begin{center}
+\tablefont
+\begin{longtable}{|c|L{1.8cm}|L{2.2cm}|L{5.4cm}|c|c|c|c|c|c|}
+\hline
+\textbf{ERROR CODE} & \textbf{DEVICE TYPE} & \textbf{REPOR-TER} &
+\textbf{OCP/CLI TEXT} & \rotatebox{90}{\textbf{LOG}} &
+\rotatebox{90}{\textbf{ALERT}} & \rotatebox{90}{\textbf{SYSEVENT}} &
+\rotatebox{90}{\textbf{EEROM}} & \rotatebox{90}{\textbf{LOC DATA}} &
+\rotatebox{90}{\textbf{OCP}}\\
+\hline
+\endfirsthead
+\hline
+\textbf{ERROR CODE} & \textbf{DEVICE TYPE} & \textbf{REPOR-TER} &
+\textbf{OCP/CLI TEXT} & \rotatebox{90}{\textbf{LOG}} &
+\rotatebox{90}{\textbf{ALERT}} & \rotatebox{90}{\textbf{SYSEVENT}} &
+\rotatebox{90}{\textbf{EEROM}} & \rotatebox{90}{\textbf{LOC DATA}} &
+\rotatebox{90}{\textbf{OCP}}\\
+\hline
+\endhead
+1 & NONE & ANYONE & FREE TEXT & X & ? & ? & & X & ?\\
+\hline
+2 & NONE & ANYONE & BINARY WITH NO TEXT & X & ? & ? & & X & ?\\
+\hline
+1 & EV7 & CMM & EV7 XX FAILURE CODE XX ON RUNNING OS & X & X & X & & X & X\\
+\hline
+2 & EV7 & CMM & EV7 XX FAILURE IN ROUTING TO EV7 XX & X & X & & & & \\
+\hline
+3 & EV7 & CMM & EV7 XX POWER ON FAILED & X & X & & & & X\\
+\hline
+4 & EV7 & CMM & EV7 XX FAILED ON TEST XX WITH STATUS XX & X & X & & & & \\
+\hline
+5 & EV7 & CMM & EV7 XX OVERHEATED AT XXX FAHR. & X & X & X & & & X\\
+\hline
+6 & EV7 & CMM & EV7 XX XX.X POWER AT XX.X & X & X & X & & & X\\
+\hline
+7 & RIMM & CMM & MEMORY TEST XX FAILURE FOR RIMM XX & X & X & & & X & X\\
+\hline
+8 & FPGA & CMM & CMM X FPGA FAILURE XX & X & X & & & & X\\
+\hline
+9 & CMM & CMM & CMM X POST ERROR XX & X & X & & & X & X\\
+\hline
+10 & CMM & CMM & CMM X FAILSAFE REQUIRED & X & X & & X & & X\\
+\hline
+11 & CMM & CMM & CMM X FAILED TO START TEST XX & X & X & & X & X & X\\
+\hline
+12 & 12C & CMM, MBM & 12C FAILURE ON MBM XX CMM X & X & X & X & & & X\\
+\hline
+13 & MBM & MBM & MBM POST FAILURE XX & X & X & & & X & X\\
+\hline
+14 & POWER SUPPLY & MBM & POWER SUPPLY X CAN'T POWER ON & X & X & X & & X & X\\
+\hline
+15 & LAN & MBM & NO PEER COMMUNICATION ON LAN & X & & X & & & X\\
+\hline
+16 & UART & MBM & COM PORT X FAILURE & X & X & & & & X\\
+\hline
+17 & MBM/PBM & MBM/PBM & FAIL SAFE LOAD REQUIRED & X & X & & & & X\\
+\hline
+18 & LAN & MBM/PBM & IN ISOLATED GROUP ON LAN & X & X & X & & & X\\
+\hline
+19 & MEMORY & MBM/PBM & SINGLE/MULTI BIT ECC ERROR & X & X & & & X & X\\
+\hline
+20 & WDT & MBM/PBM & MBM WATCHDOG RESET & X & X & X & & & X\\
+\hline
+21 & WDT & MBM & WATCHDOG EXPIRED ON PARTITION XX & X & X & X & & & X\\
+\hline
+22 & IO7 & PBM & IO7 XX DRAWER NOT ACCESSIBLE & X & X & X & & & X\\
+\hline
+23 & TEMP & MBM/PBM & TEMPERATURE TOO HIGH XXX FAHR & X & X & X & X & & X\\
+\hline
+24 & EEROM & CMM, MBM/PBM & EEROM XX NOT ACCESSIBLE & X & X & & & & X\\
+\hline
+25 & OCP & MBM & EV7 XX POWER ON FAILED & X & X & & & & \\
+\hline
+26 & OCP & MBM & EV7 XX NOT CONNECTED TO IO7 XX & X & & X & & & X\\
+\hline
+27 & EV7 & MBM & VIRTUAL CONSOLE AT EV7 XX BUSY & X & & & & & X\\
+\hline
+\end{longtable}
+\end{center}

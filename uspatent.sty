@@ -1,0 +1,101 @@
+% uspatent.sty: clean, readable presentation of a US patent.
+%
+% This is deliberately not a facsimile of the printed patent: no two-column
+% body, no column numbers, no every-fifth-line margin numbering.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uspatent}[2026/08/13 clean US patent layout]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp}
+\RequirePackage{lmodern}
+\RequirePackage[margin=1in,headheight=14pt]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{needspace}
+\RequirePackage[hidelinks]{hyperref}
+
+\captionsetup{labelformat=empty,justification=centering,font=small}
+
+% The text is full of identifiers like BB_WATCH and RBOX_SCRATCH, which TeX
+% will not break on its own; let a line end after the underscore.
+\renewcommand{\_}{\textunderscore\allowbreak}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------- headings
+\RequirePackage{titlesec}
+\titleformat{\section}{\centering\normalsize\bfseries\scshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.6\baselineskip}{0.8\baselineskip}
+
+% ------------------------------------------------------------ running head
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small US 6,973,517 B1}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% -------------------------------------------------------- front page bits
+% \inid{54}{Title}{body}: one INID-coded bibliographic field.
+\newlength{\inidwidth}
+\setlength{\inidwidth}{2.6cm}
+\newcommand{\inid}[3]{%
+  \par\medskip\noindent
+  \begin{minipage}[t]{1.1cm}\raggedright (#1)\end{minipage}%
+  \begin{minipage}[t]{\inidwidth}\raggedright #2\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-1.1cm-\inidwidth\relax}\raggedright #3\end{minipage}%
+  \par}
+
+% ------------------------------------------------------------- references
+% Figure references in the body text.
+\newcommand{\figref}[1]{\hyperref[fig:#1]{FIG.~#1}}
+\newcommand{\figrefraw}[1]{#1}
+
+% ------------------------------------------------------------- drawings
+% \drawing{number}{caption}{file}: one traced drawing sheet, on its own page.
+\newcommand{\drawing}[3]{%
+  \begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{#3}
+    \caption{\textbf{FIG.~#1}\ifx\relax#2\relax\else\\#2\fi}
+    \label{fig:#1}
+  \end{figure}}
+
+% \drawingtablehead{number}{caption}: header for a drawing sheet that is really
+% a table; the table body follows in a longtable.
+\newcommand{\drawingtablehead}[2]{%
+  \begin{center}\textbf{FIG.~#1}\\#2\end{center}}
+
+% Many drawing sheets are the same two-column command/code table.
+% \begin{codetable}{97}{LAN Formation Group} ... rows ... \end{codetable}
+\newenvironment{codetable}[2]{%
+  \clearpage
+  \drawingtablehead{#1}{#2}%
+  \label{fig:#1}%
+  \begin{center}\tablefont
+  \begin{longtable}{|L{10cm}|l|}
+  \hline
+  \textbf{COMMAND DESCRIPTOR} & \textbf{CODE}\\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{COMMAND DESCRIPTOR} & \textbf{CODE}\\
+  \hline
+  \endhead
+}{%
+  \end{longtable}
+  \end{center}}
+
+% Drawing tables are dense and wide; tighten the cell padding so the widest
+% of them still fit inside the text block.
+\newcommand{\tablefont}{%
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}%
+  \sloppy}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\endinput

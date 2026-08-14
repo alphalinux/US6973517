@@ -1,0 +1,37 @@
+% FIG. 79D, drawing sheet 91 (page 92 of the scan), transcribed from the scan.
+% The module lists are printed with unbalanced quotes; kept as printed.
+\clearpage
+\drawingtablehead{79D}{CLI Commands (Part 4)}
+\label{fig:79D}
+
+\begin{center}
+\tablefont
+\begin{longtable}{|L{2.2cm}|c|L{3.4cm}|L{3.4cm}|L{4cm}|}
+\hline
+\textbf{COMMAND} & \textbf{ARG COUNT} & \textbf{ARGUMENTS} & \textbf{RESULT} &
+\textbf{HANDLING}\\
+\hline
+\endfirsthead
+\hline
+\textbf{COMMAND} & \textbf{ARG COUNT} & \textbf{ARGUMENTS} & \textbf{RESULT} &
+\textbf{HANDLING}\\
+\hline
+\endhead
+Load\_Test\_Version. & 4-5 &
+1- MBM/PBM RACK -THUMB-WHEEL, 2-DEVICE(``MBM'', ``PBM'', ``CMM''), 3-IF CMM IN2,THEN
+NUMBER (0-3) 4-MODULE(``CMM'', ``FPGA'',``SROM'' ``XSROM'',``MBM'' ``PBM'',``CMM\_FS L
+``MBM\_FSL'', `` PBM\_FSL'',``PBM\_FPGA'') 5-TFTP SERVER IP ADDRESS &
+MAKES THE TERMINAL INTO A PPP SERIAL LINK MAKING TFTP REQUESTS UNTIL COMPLETION
+OF THE TRANSFER OR A TIMEOUT OCCURS. POSSIBLE RETURN VALUES ARE: ``COMPLETE'',
+``TIMEOUT'', ``FILE TOO LONG'', ``FILE TOO SHORT'' &
+SEND THE LOAD TEST VERSION COMMAND TO THE MBM OR PBM OR CMM. WHICH MAINTAINS A
+COPY OF THE PROGRAM IN MBM MEMORY.\\
+\hline
+Disable\_test\_version & 3-4 &
+1- MBM/PBM RACK -THUMB-WHEEL, 2-DEVICE(``MBM'', ``PBM'',``CMM''), 3-IF CMM IN 2.THEN
+NUMBER (0-3) 4-MODULE(`CMM'' ``FPGA'',``SROM'', ``XSROM'',``MBM'' ``PBM'',``CMM\_FS L''
+``MBM\_FSL'', ``PBM\_FSL'', ``PBM\_FPGA'') &
+OK & SEND Disable\_test version COMMAND\\
+\hline
+\end{longtable}
+\end{center}

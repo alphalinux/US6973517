@@ -1,0 +1,58 @@
+% FIG. 79C, drawing sheet 90 (page 91 of the scan), transcribed from the scan.
+% Kept as printed, quirks and all: "DATE AND DINE IS DISPLAYED", the mangled
+% quoting of the device and module lists, "IFCMMIN2" / "IFCMM IN2", the stray
+% period in "THAT DEVICE..", the "hh:l mm: ss" time format, and "PILE TOO
+% SHORT" for FILE TOO SHORT.
+\clearpage
+\drawingtablehead{79C}{CLI Commands (Part 3)}
+\label{fig:79C}
+
+\begin{center}
+\tablefont
+\begin{longtable}{|L{2.2cm}|c|L{3.4cm}|L{3.4cm}|L{4cm}|}
+\hline
+\textbf{COMMAND} & \textbf{ARG COUNT} & \textbf{ARGUMENTS} & \textbf{RESULT} &
+\textbf{HANDLING}\\
+\hline
+\endfirsthead
+\hline
+\textbf{COMMAND} & \textbf{ARG COUNT} & \textbf{ARGUMENTS} & \textbf{RESULT} &
+\textbf{HANDLING}\\
+\hline
+\endhead
+Get\_time & 0 & & DATE AND DINE IS DISPLAYED AS dd/mm/yy hh:mm:ss &
+USE GET BASE TIME COMMAND\\
+\hline
+Set\_ time & 1 & 1-DATE AND TIME ENTRY IN FORMAT: ``dd/mm/yy-hh:l mm: ss &
+REDISPLAYS DATE AND TIME &
+SET BASE TIME AND ANNOUNCE BASE TIME CHANGE IS SENT TO ALL MBMS.\\
+\hline
+Req\_knobs & 2-3 &
+1- MBM/PBM RACK -THUMBWHEEL, 2- DEVICE (MBM '', ``PBM''. ``CMM''). 3- IFCMMIN2.
+THEN NUMBER (0-3) &
+NAMES AN VALUES OF ALL POSSIBLE KNOBS ARE LISTED. &
+REQUEST KNOB COMMAND FOR ALL POSSIBLE KNOBS FOR THAT DEVICE..\\
+\hline
+Set\_knob & 4-5 &
+1- MBM/PBM RACK -THUMB-WHEEL, 2-DEVICE(``MBM''. ``PBM''.``CMM''). 3-IFCMMIN2,THEN
+NUMBER (0-3) 2-KNOB NAME, 3-KNOB VALUE &
+OK & SET KNOB ON REQUESTED MICRO.\\
+\hline
+Firmware\_version & 3-4 &
+1- MBM/PBM RACK -THUMB-WHEEL, 2-DEVICE(``MBM'', ``PBM''. ``CMM''), 3-IFCMM IN2.THEN
+NUMBER (0-3) 4-MODULE(``CMM'' ``FPGA'',``SROM'', ``XSROM'',``MBM'' ``PBM'',``CMM\_FS
+L'', ``MBM\_FSL'', ``PBM\_FSL'', ``PBM\_FPGA'') &
+RETURNS THE VERSION NUMBER & REPORT FIRMWARE VERSION COMMAND\\
+\hline
+Firmware\_upgrade & 4-5 &
+1-MBM/PBM RACK -THUMB-WHEEL. 2-DEVICE(``MBM''. ``PBM'',``CMM''). 3-IFCMM IN2. THEN
+NUMBER (0-3) 4-MODULE(``CMM''. ``FPGA'',`SROM'', ``XSROM'',``MBM'', ``PBM'',``CMM\_FSL'',
+``MBM\_PSL'',`` PBM\_FSL'',``PBM\_FPGA'') 5-TFTP SERVER IP ADDRESS &
+MAKES THE TERMINAL INTO A PPP SERIAL LINK MAKING TFTP REQUESTS UNTIL COMPLETION
+OF THE TRANSFER OR A TIMEOUT OCCURS. POSSIBLE RETURN VALUES ARE: ``COMPLETE''.
+``TIMEOUT''. FILE TOO LONG''. ``PILE TOO SHORT'' &
+SEND THE UPGRADE FIRMWARE REQUEST TO THE MBM OR PBM OR CMM. MAKE THE BACKUP COPY
+WHERE REQUIRED. MBM HAS A COPY OF CMM PROGRAM.\\
+\hline
+\end{longtable}
+\end{center}

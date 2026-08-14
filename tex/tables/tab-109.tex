@@ -1,0 +1,28 @@
+% FIG. 95, drawing sheet 109 (page 110 of the scan), transcribed from the scan.
+\clearpage
+\drawingtablehead{95}{Response Format}
+\label{fig:95}
+
+\begin{center}
+\tablefont
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{SIZE (DEC)} & \textbf{START (HEX)} & \textbf{END (HEX)} &
+\textbf{BIT 7} & \textbf{BIT 6} & \textbf{BIT 5} & \textbf{BIT 4} &
+\textbf{BIT 3} & \textbf{BIT 2} & \textbf{BIT 1} & \textbf{BIT 0}\\
+\hline
+4 & 0 & 3 & \multicolumn{8}{c|}{ORIGINATOR IP ADDRESS}\\
+\hline
+4 & 4 & 7 & \multicolumn{8}{c|}{DESTINATION IP ADDRESS}\\
+\hline
+4 & 8 & B & \multicolumn{8}{c|}{IDENTIFIER}\\
+\hline
+2 & C & D & \multicolumn{8}{c|}{RESPONSE CODE}\\
+\hline
+2 & E & F & \multicolumn{8}{c|}{STATUS ( SEE APP. A )}\\
+\hline
+n & 10 & n+10 & \multicolumn{8}{c|}{DATA (OPTIONAL)}\\
+\hline
+\end{tabular}}
+\end{center}

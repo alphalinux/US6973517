@@ -1,0 +1,49 @@
+% Sheet 104 (FIG. 90), page 105 of the scan.
+%
+% MBM forwarding: a start CMM test from the PMU crosses the LAN, is forwarded
+% by the MBM to the CMM, and the results come back the same way. The LAN and
+% the forwarding hub are drawn as hollow arrows on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % The PMU's screen.
+  \draw[pline] (0.4,3.4) rectangle (3.4,6.4);
+  \draw[pline] (0.7,3.9) rectangle (3.1,6.1);
+  \draw[pline] (0.9,3.0) rectangle (2.9,3.4);
+  \node[ptext,anchor=north] at (1.9,2.8) {PMU};
+
+  % The LAN.
+  \node[pblockarrow,minimum height=4.2cm,minimum width=0.75cm,rotate=90,
+        font=\pfont\small] at (4.6,4.9) {LAN};
+
+  % The MBM and the forwarding task inside it.
+  \draw[line width=1.6pt] (7.0,2.6) rectangle (10.6,7.4);
+  \node[ptext] at (8.8,3.1) {MBM};
+  \node[pboxs,minimum width=0.9cm,minimum height=3.2cm,anchor=south west]
+    (fwd) at (7.4,3.7) {};
+  \node[psmall,rotate=90] at (7.85,5.3) {FORWARDING};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm,rotate=90,
+        anchor=center] at (9.1,5.3) {};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm,anchor=center]
+    at (9.1,5.3) {};
+
+  % The CMM.
+  \node[pboxs,minimum width=1.6cm,minimum height=3.6cm,anchor=south west]
+    (cmm) at (12.4,3.4) {};
+  \node[ptext,anchor=south] at (13.2,3.6) {CMM};
+  \draw[pline] (12.9,6.1) to[out=0,in=0] (12.9,4.3);
+
+  % The command out, and the results back.
+  \draw[parrow] (3.4,5.4) -- (4.3,5.4);
+  \draw[parrow] (4.9,5.4) -- (7.0,5.4);
+  \draw[parrow] (10.6,5.9) -- (12.4,5.9);
+  \draw[parrow] (12.4,4.3) -- (10.6,4.3);
+  \draw[parrow] (7.0,4.6) -- (4.9,4.6);
+  \draw[parrow] (4.3,4.6) -- (3.4,4.6);
+  \node[ptext,align=center] at (3.9,7.6) {START\\CMM\\TEST};
+  \node[ptext,align=center] at (6.1,7.6) {START\\CMM\\TEST};
+  \node[ptext,align=center] at (12.0,7.6) {START\\CMM\\TEST};
+  \node[ptext,align=center] at (3.9,2.2) {TEST\\RESULTS};
+  \node[ptext,align=center] at (6.1,2.2) {TEST\\RESULTS};
+  \node[ptext,align=center] at (12.0,2.2) {TEST\\RESULTS};
+
+  \node[ptext] at (7.0,0.4) {EXAMPLE OF MBM FORWARDING};
+\end{tikzpicture}

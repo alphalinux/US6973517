@@ -1,0 +1,45 @@
+% Sheet 102 (FIG. 88), page 103 of the scan.
+%
+% Shared RAM communication: the CMM's CPU and the two EV7s reach the same
+% shared RAM through the FPGA. The CPU is drawn as a chip with its pins, and
+% the shared RAM as a stack of cells.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.6,0.6) rectangle (11.0,6.6);
+
+  % The CMM's processor, pins and all.
+  \draw[pline] (1.6,2.4) rectangle (4.0,5.2);
+  \draw[pline] (2.1,2.9) rectangle (3.5,4.7);
+  \node[ptext] at (2.8,3.8) {CPU};
+  \foreach \x in {1.85,2.15,2.45,2.75,3.05,3.35,3.65,3.85} {
+    \draw[pline] (\x,4.95) circle (0.1);
+    \draw[pline] (\x,2.65) circle (0.1);}
+  \foreach \y in {2.65,2.95,3.25,3.55,3.85,4.15,4.45,4.75} {
+    \draw[pline] (1.85,\y) circle (0.1);
+    \draw[pline] (3.85,\y) circle (0.1);}
+  \node[ptext,anchor=north] at (2.8,2.2) {CMM};
+
+  % The shared RAM.
+  \draw[pline] (5.0,2.6) rectangle (7.0,5.6);
+  \foreach \y in {2.9,3.2,3.5,3.8,4.1,4.4,4.7,5.0,5.3}
+    \draw[pline] (5.0,\y) -- (7.0,\y);
+  \node[ptext,anchor=north,align=center] at (6.0,2.4) {SHARED\\RAM};
+
+  % The FPGA, and the EV7s beyond it.
+  \draw[pline] (8.0,1.4) rectangle (9.6,5.6);
+  \node[ptext] at (8.8,3.5) {FPGA};
+  \draw[pline,dashed,dash pattern=on 3pt off 3pt] (8.0,5.0) -- (9.6,5.0);
+  \draw[pline,dashed,dash pattern=on 3pt off 3pt] (8.0,2.4) -- (9.6,2.4);
+  \node[pbox,minimum width=1.8cm,minimum height=0.9cm,anchor=south west]
+    (ev7a) at (11.8,4.6) {EV7};
+  \node[pbox,minimum width=1.8cm,minimum height=0.9cm,anchor=south west]
+    (ev7b) at (11.8,1.9) {EV7};
+
+  % What talks to what.
+  \draw[parrow] (5.0,5.15) -- (4.0,4.35);
+  \draw[parrow] (8.0,5.0) -- (7.0,5.0);
+  \draw[parrow] (8.6,2.4) -- (7.0,3.35);
+  \draw[parrow] (9.6,5.0) -- (11.8,5.05);
+  \draw[parrow] (9.6,2.4) -- (11.8,2.35);
+
+  \node[ptext] at (5.8,-0.6) {SHARED RAM COMMUNICATION};
+\end{tikzpicture}

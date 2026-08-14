@@ -1,0 +1,56 @@
+% Sheet 106 (FIG. 92), page 107 of the scan.
+%
+% The CMM's COM ports: the FPGA carries a COM0 and a COM1 for each of the two
+% EV7s, and all four are wired back to the CMM's processor.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.4,1.0) rectangle (10.6,9.4);
+  \node[ptext] at (2.8,2.2) {CMM};
+  \draw[pline] (5.0,1.6) rectangle (10.0,8.9);
+  \node[ptext,anchor=west] at (5.2,2.2) {FPGA};
+
+  % The CMM's processor.
+  \draw[pline] (1.0,5.6) rectangle (3.0,7.6);
+  \draw[pline] (1.4,6.0) rectangle (2.6,7.2);
+  \node[ptext] at (2.0,6.6) {CPU};
+  \foreach \x in {1.2,1.5,1.8,2.1,2.4,2.7} {
+    \draw[pline] (\x,7.4) circle (0.08);
+    \draw[pline] (\x,5.8) circle (0.08);}
+  \foreach \y in {5.8,6.1,6.4,6.7,7.0,7.3} {
+    \draw[pline] (1.2,\y) circle (0.08);
+    \draw[pline] (2.8,\y) circle (0.08);}
+
+  % The four ports.
+  \node[pboxs,minimum width=0.9cm,minimum height=2.0cm,anchor=south west]
+    (com00) at (8.0,6.6) {};
+  \node[ptext,rotate=90] at (8.45,7.6) {COM0};
+  \node[pboxs,minimum width=0.9cm,minimum height=2.0cm,anchor=south west]
+    (com01) at (6.2,5.6) {};
+  \node[ptext,rotate=90] at (6.65,6.6) {COM1};
+  \node[pboxs,minimum width=0.9cm,minimum height=2.0cm,anchor=south west]
+    (com10) at (8.0,3.7) {};
+  \node[ptext,rotate=90] at (8.45,4.7) {COM0};
+  \node[pboxs,minimum width=0.9cm,minimum height=2.0cm,anchor=south west]
+    (com11) at (6.2,2.4) {};
+  \node[ptext,rotate=90] at (6.65,3.4) {COM1};
+
+  \node[pboxs,minimum width=2.0cm,minimum height=0.9cm,anchor=south west]
+    (ev7a) at (12.2,6.6) {EV7};
+  \node[pboxs,minimum width=2.0cm,minimum height=0.9cm,anchor=south west]
+    (ev7b) at (12.2,3.0) {EV7};
+
+  % Every port answers to the processor.
+  \draw[parrow] (8.0,8.4) -- (3.0,7.2);
+  \draw[parrow] (3.0,6.9) -- (6.2,7.4);
+  \draw[parrow] (6.2,6.0) -- (3.0,6.6);
+  \draw[parrow] (3.0,6.3) -- (8.0,5.3);
+  \draw[parrow] (8.0,4.0) -- (3.0,6.0);
+  \draw[parrow] (3.0,5.7) -- (6.2,3.0);
+
+  % and each pair to its EV7.
+  \draw[parrow] (12.2,7.3) -- (8.9,8.4);
+  \draw[parrow] (12.2,6.8) -- (7.1,6.0);
+  \draw[parrow] (12.2,3.7) -- (8.9,5.3);
+  \draw[parrow] (12.2,3.2) -- (7.1,2.8);
+
+  \node[ptext] at (6.0,-0.4) {CMM COM PORT CONNECTION};
+\end{tikzpicture}

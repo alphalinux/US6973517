@@ -1,0 +1,44 @@
+% Sheet 78 (FIG. 68), page 79 of the scan.
+%
+% Loading and upgrading firmware: the PMU server starts the MBM's upgrade, the
+% TFTP client pulls the images from the remote server, and the flash driver
+% writes them. The two image stores are drawn as open boxes on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % \store draws the sheet's open box: a face, with a lid and a side behind.
+  \def\store#1#2#3#4#5{%
+    \draw[pline] (#1,#2) rectangle (#3,#4);
+    \draw[pline] (#1,#4) -- (#1+0.5,#4+0.5) -- (#3+0.5,#4+0.5) -- (#3,#4);
+    \draw[pline] (#3,#2) -- (#3+0.5,#2+0.5) -- (#3+0.5,#4+0.5);
+    \node[ptext] at (#1/2+#3/2,#2/2+#4/2) {#5};}
+
+  \draw[line width=1.6pt,rounded corners=14pt] (0.4,0.6) rectangle (13.6,11.0);
+  \draw[pline] (0.4,10.1) -- (13.6,10.1);
+  \node[ptext] at (7.0,10.55) {FIRMWARE UPGRADE};
+
+  \node[pboxs,minimum width=2.4cm,minimum height=1.9cm,anchor=south west]
+    (pmu) at (1.2,7.2) {PMU\\SERVER};
+  \node[pboxs,minimum width=2.4cm,minimum height=2.1cm,anchor=south west]
+    (rtftp) at (4.3,7.2) {REMOTE\\TFTP\\SERVER};
+  \store{7.9}{7.4}{10.5}{9.1}{REMOTE\\IMAGES}
+  \node[pboxs,minimum width=2.4cm,minimum height=1.9cm,anchor=south west]
+    (mbmfw) at (1.2,4.2) {MBM\\FIRMWARE\\UPGRADE};
+  \node[pboxs,minimum width=2.4cm,minimum height=1.9cm,anchor=south west]
+    (client) at (4.3,4.2) {TFTP\\CLIENT};
+  \node[pboxs,minimum width=2.4cm,minimum height=1.9cm,anchor=south west]
+    (flashdrv) at (7.7,4.2) {FLASH\\DRIVER};
+  \store{7.9}{1.2}{10.5}{2.9}{FLASH\\IMAGES}
+
+  % The hollow arrows the sheet uses between the blocks.
+  \node[pblockarrow,minimum height=1.2cm,minimum width=0.5cm] at (7.2,8.3) {};
+  \node[psinglearrow,minimum height=0.9cm,minimum width=0.5cm,rotate=-90]
+    at (2.4,6.7) {};
+  \node[psinglearrow,minimum height=0.9cm,minimum width=0.5cm]
+    at (3.95,5.15) {};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm] at (7.2,5.15) {};
+  \node[pblockarrow,minimum height=1.0cm,minimum width=0.5cm,rotate=90]
+    at (8.9,3.55) {};
+  % The remote server hands its images to the client.
+  \draw[pline] (5.5,7.2) -- (5.5,6.1);
+
+  \node[ptext] at (7.0,-0.5) {FIRMWARE LOAD\ \ AND UPGRADE BLOCK DIAGRAM};
+\end{tikzpicture}

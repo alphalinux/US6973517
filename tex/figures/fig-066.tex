@@ -1,0 +1,54 @@
+% Sheet 66 (FIG. 57), page 67 of the scan.
+%
+% Checking the cabling when EV7s move: the PMU asks the PMU server to move
+% EV7s, the partition coordinator asks it to reconfigure the cabling and to
+% get the cabling configuration, and the new cables are drawn on the right.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=14pt] (0.4,0.6) rectangle (14.6,9.4);
+  \draw[pline] (0.4,8.4) -- (14.6,8.4);
+  \node[ptext] at (7.5,8.9) {IP CABLE ADDITION / DELETION CHECK};
+
+  \node[pboxs,minimum width=2.6cm,minimum height=1.6cm,anchor=south west]
+    (pmu) at (0.9,7.2) {PMU};
+  \node[pboxs,minimum width=3.0cm,minimum height=1.9cm,anchor=south west]
+    (srv) at (2.8,4.4) {PMU SERVER};
+  \node[pboxs,minimum width=3.0cm,minimum height=1.5cm,anchor=south west]
+    (pc) at (2.5,1.3) {PARTITION\\COORDINATOR};
+
+  % The two hollow block arrows.
+  \node[psinglearrow,minimum height=1.1cm,minimum width=0.55cm,rotate=-55]
+    at (4.1,6.5) {};
+  \node[ptext,anchor=west] at (4.6,6.5) {MOVE EV7s};
+  \node[psinglearrow,minimum height=1.0cm,minimum width=0.55cm,rotate=90]
+    at (4.3,3.5) {};
+  \node[ptext,anchor=east,align=right] at (3.6,3.7)
+    {RECONFIGURE\\CABLING};
+  \node[ptext,anchor=west,align=left] at (5.0,3.7)
+    {GET CABLING\\CONFIGURATION};
+
+  % ------------------------------------------------- the MBMs and their EV7s
+  \node[pboxs,minimum width=2.4cm,minimum height=2.0cm,anchor=south west]
+    (mbm02) at (8.0,5.6) {MBM 02};
+  \node[pboxs,minimum width=2.4cm,minimum height=2.0cm,anchor=south west]
+    (mbm40) at (8.0,1.9) {MBM 40};
+  \node[pbox,rounded corners=5pt,minimum width=1.4cm,minimum height=1.0cm,
+        anchor=south west] (e70) at (11.7,6.9) {EV7\\7,0};
+  \node[pbox,rounded corners=5pt,minimum width=1.4cm,minimum height=1.0cm,
+        anchor=south west] (e71) at (11.7,5.4) {EV7\\7,1};
+  \node[pbox,rounded corners=5pt,minimum width=1.4cm,minimum height=1.0cm,
+        anchor=south west] (e80) at (11.7,3.2) {EV7\\8,0};
+  \node[pbox,rounded corners=5pt,minimum width=1.4cm,minimum height=1.0cm,
+        anchor=south west] (e81) at (11.7,1.7) {EV7\\8,1};
+  \draw[pline] (10.4,6.6) -- (11.0,6.6) -- (11.0,7.4) -- (11.7,7.4);
+  \draw[pline] (11.0,6.6) -- (11.0,5.9) -- (11.7,5.9);
+  \draw[pline] (10.4,2.9) -- (11.0,2.9) -- (11.0,3.7) -- (11.7,3.7);
+  \draw[pline] (11.0,2.9) -- (11.0,2.2) -- (11.7,2.2);
+  % The new cables, down the right hand side.
+  \draw[pline] (13.1,7.4) -- (13.6,7.4) -- (13.6,5.9) -- (13.1,5.9);
+  \draw[pline] (13.1,3.7) -- (13.6,3.7) -- (13.6,2.2) -- (13.1,2.2);
+  \node[ptext] at (12.4,8.1) {N};
+  \node[ptext,anchor=west] at (13.15,7.7) {E};
+  \node[ptext,anchor=west,align=left] at (13.0,8.4) {NEW\\CABLES};
+
+  \node[ptext] at (7.5,-0.4) {IP CABLE ADDITION/DELETION BLOCK DIAGRAM};
+\end{tikzpicture}

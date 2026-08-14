@@ -1,0 +1,64 @@
+% Sheet 105 (FIG. 91), page 106 of the scan.
+%
+% CMM forwarding: a command (C) from the EV7 travels back through the CMM, the
+% MBM and the LAN to the PBM, and the response (R) returns the other way. The
+% runs that carry both are drawn as hollow arrows.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \node[pboxs,minimum width=1.6cm,minimum height=4.2cm,anchor=south west]
+    (pbm) at (0.4,2.4) {};
+  \node[ptext,anchor=south] at (1.2,2.6) {PBM};
+  \draw[pline] (1.2,5.4) to[out=0,in=0] (1.2,3.2);
+
+  \node[pblockarrow,minimum height=4.4cm,minimum width=0.75cm,rotate=90,
+        font=\pfont\small] at (3.4,4.4) {LAN};
+
+  \node[pboxs,minimum width=3.6cm,minimum height=5.4cm,anchor=south west]
+    (mbm) at (5.0,2.0) {};
+  \node[ptext] at (6.8,2.5) {MBM};
+  \node[pboxs,minimum width=0.9cm,minimum height=3.2cm,anchor=south west]
+    at (5.5,3.3) {};
+  \node[psmall,rotate=90] at (5.95,4.9) {FORWARDING};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm,rotate=90]
+    at (7.2,4.9) {};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm] at (7.2,4.9) {};
+
+  \node[pboxs,minimum width=3.6cm,minimum height=5.4cm,anchor=south west]
+    (cmm) at (10.0,2.0) {};
+  \node[ptext] at (11.8,2.5) {CMM};
+  \node[pboxs,minimum width=0.9cm,minimum height=3.2cm,anchor=south west]
+    at (10.5,3.3) {};
+  \node[psmall,rotate=90] at (10.95,4.9) {FORWARDING};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm,rotate=90]
+    at (12.2,4.9) {};
+  \node[pblockarrow,minimum height=1.1cm,minimum width=0.5cm] at (12.2,4.9) {};
+
+  \node[pboxs,minimum width=2.6cm,minimum height=4.2cm,anchor=south west]
+    (ev7) at (14.6,2.4) {};
+  \node[ptext] at (15.9,5.6) {RESPONSE};
+  \node[ptext] at (15.9,3.7) {COMMAND};
+  \node[ptext] at (15.9,2.9) {EV7};
+
+  % The response, left to right on the sheet's upper run.
+  \node[psinglearrow,minimum height=1.4cm,minimum width=0.42cm] at (2.7,5.6) {};
+  \node[psinglearrow,minimum height=1.9cm,minimum width=0.42cm] at (4.9,5.6) {};
+  \draw[parrow] (13.6,5.6) -- (14.6,5.6);
+  \draw[parrow] (8.6,5.6) -- (10.0,5.6);
+  \node[ptext,anchor=south] at (2.0,5.75) {R};
+  \node[ptext,anchor=south] at (4.3,5.75) {R};
+  \node[ptext,anchor=south] at (9.3,5.75) {R};
+  \node[ptext,anchor=south] at (14.1,5.75) {R};
+
+  % The command, right to left along the lower run.
+  \draw[parrow] (14.6,3.7) -- (13.6,3.7);
+  \draw[parrow] (10.0,3.7) -- (8.6,3.7);
+  \node[psinglearrow,minimum height=2.0cm,minimum width=0.42cm,rotate=180]
+    at (4.9,3.7) {};
+  \node[psinglearrow,minimum height=1.5cm,minimum width=0.42cm,rotate=180]
+    at (2.7,3.7) {};
+  \node[ptext,anchor=south] at (2.0,3.85) {C};
+  \node[ptext,anchor=south] at (4.3,3.85) {C};
+  \node[ptext,anchor=south] at (9.3,3.85) {C};
+  \node[ptext,anchor=south] at (14.1,3.85) {C};
+
+  \node[ptext] at (8.0,0.4) {EXAMPLE OF CMM FORWARDING};
+\end{tikzpicture}

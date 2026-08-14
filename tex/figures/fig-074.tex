@@ -1,0 +1,44 @@
+% Sheet 74 (FIG. 64), page 75 of the scan.
+%
+% DHCP on the server management private LAN: three PMUs draw addresses from
+% the MBM's DHCP server, whose leases live in NVRAM. The LAN is drawn as a
+% star burst on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=14pt] (0.4,0.6) rectangle (14.6,9.6);
+  \draw[pline] (0.4,8.7) -- (14.6,8.7);
+  \node[ptext] at (7.5,9.15) {DHCP};
+
+  \node[draw,line width=0.9pt,star,star points=6,star point ratio=1.8,
+        minimum size=4.6cm,inner sep=0pt,align=center,font=\pfont\small]
+    (lan) at (6.2,4.9) {SM\\PRIVATE LAN};
+
+  \node[pboxs,rounded corners=6pt,minimum width=2.2cm,minimum height=1.1cm,
+        anchor=south west] (p1) at (0.9,6.3) {PMU 1\\WINDOWS};
+  \node[pboxs,rounded corners=6pt,minimum width=2.2cm,minimum height=1.1cm,
+        anchor=south west] (p2) at (0.9,4.3) {PMU 2\\UNIX};
+  \node[pboxs,rounded corners=6pt,minimum width=2.2cm,minimum height=1.1cm,
+        anchor=south west] (p3) at (0.9,2.3) {PMU 3\\LINUX};
+  \node[pboxs,minimum width=2.0cm,minimum height=2.4cm,anchor=south west]
+    (srv) at (9.5,5.7) {MBM\\DHCP\\SERVER};
+  \node[pboxs,minimum width=2.0cm,minimum height=2.2cm,anchor=south west]
+    (gl) at (9.5,1.6) {MBM\\GROUP\\LEADER};
+  \node[pboxs,minimum width=1.9cm,minimum height=3.2cm,anchor=south west]
+    (nv) at (12.2,3.2) {NVRAM\\DHCP\\LEASES};
+
+  % The addresses each PMU is given.
+  \draw[pline] (3.1,6.85) -- (3.7,6.85) -- (3.7,6.2) -- (4.4,6.2);
+  \node[ptext,anchor=west] at (3.15,7.15) {10.253.0.3};
+  \draw[pline] (3.1,4.85) -- (3.7,4.85) -- (3.7,4.3) -- (4.5,4.3);
+  \node[ptext,anchor=west] at (3.2,5.15) {10.253.0.4};
+  \draw[pline] (3.1,2.85) -- (3.9,2.85) -- (3.9,2.35) -- (5.6,2.35)
+            -- (5.6,3.0);
+  \node[ptext,anchor=west] at (4.0,2.55) {10.253.0.5};
+  \node[ptext,anchor=west] at (4.7,8.1) {10.253.0.1};
+  \draw[pline] (4.6,8.1) -- (4.6,7.85) -- (6.2,7.85) -- (6.2,7.2);
+
+  % The MBM's two tasks on the LAN.
+  \draw[pline] (8.0,6.2) -- (8.7,6.2) -- (8.7,6.9) -- (9.5,6.9);
+  \draw[pline] (8.0,3.6) -- (8.7,3.6) -- (8.7,2.9) -- (9.5,2.9);
+
+  \node[ptext] at (7.5,-0.5) {DHCP BLOCK DIAGRAM};
+\end{tikzpicture}

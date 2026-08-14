@@ -1,0 +1,37 @@
+% Sheet 86 (FIG. 77), page 87 of the scan.
+%
+% The OCP switches: the PMU server and the partition coordinators talk to the
+% switch control, which drives the reset, halt and power switches and keeps
+% the assignment database.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \def\store#1#2#3#4#5{%
+    \draw[pline] (#1,#2) rectangle (#3,#4);
+    \draw[pline] (#1,#4) -- (#1+0.45,#4+0.45) -- (#3+0.45,#4+0.45) -- (#3,#4);
+    \draw[pline] (#3,#2) -- (#3+0.45,#2+0.45) -- (#3+0.45,#4+0.45);
+    \node[ptext] at (#1/2+#3/2,#2/2+#4/2) {#5};}
+
+  \draw[line width=1.6pt,rounded corners=14pt] (0.4,0.6) rectangle (14.6,9.6);
+  \draw[pline] (0.4,8.7) -- (14.6,8.7);
+  \node[ptext] at (7.5,9.15) {OCP SWITCHES};
+
+  \node[pboxs,minimum width=3.2cm,minimum height=1.4cm,anchor=south west]
+    (srv) at (1.4,6.5) {PMU SERVER};
+  \node[pboxs,minimum width=3.2cm,minimum height=1.5cm,anchor=south west]
+    (ctl) at (5.7,6.4) {OCP SWITCH\\CONTROL};
+  \node[pboxs,rounded corners=8pt,minimum width=3.9cm,minimum height=1.4cm,
+        anchor=south west] (sw) at (10.2,6.5) {OCP SWITCHES\\RESET\,|\,HALT\,|\,POWER};
+  \node[pboxs,minimum width=3.2cm,minimum height=1.5cm,anchor=south west]
+    (pc1) at (1.4,4.2) {PARTITION\\COORDINATOR 1};
+  \node[pboxs,minimum width=3.2cm,minimum height=1.5cm,anchor=south west]
+    (pcn) at (1.4,1.8) {PARTITION\\COORDINATOR n};
+  \store{6.1}{1.9}{9.2}{5.4}{OCP\\ASSIGNMENT\\\& PARTITION\\DATABASE}
+
+  \node[pblockarrow,minimum height=1.3cm,minimum width=0.5cm] at (5.1,7.2) {};
+  \draw[pline] (8.9,7.15) -- (9.6,7.15) -- (9.6,7.2) -- (10.2,7.2);
+  % The coordinators hang off the server.
+  \draw[pline] (3.0,6.5) -- (3.0,5.7);
+  \draw[pline] (1.1,6.9) -- (1.1,2.55) -- (1.4,2.55);
+  \draw[pline] (1.1,6.9) -- (1.4,6.9);
+
+  \node[ptext] at (7.5,-0.5) {OCP SWITCHES BLOCK DIAGRAM};
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+% Sheet 67 (FIG. 58), page 68 of the scan.
+%
+% The cabling assistant: the PMU server drives a test signal at one end and
+% lights the LED on whichever unit sees it, so an engineer can find the cable.
+% The LEDs are drawn as stars on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=14pt] (0.4,0.6) rectangle (14.2,10.0);
+  \draw[pline] (0.4,9.1) -- (14.2,9.1);
+  \node[ptext] at (7.3,9.55) {PMU CABLING ASSISTANT};
+
+  \node[pboxs,minimum width=3.0cm,minimum height=1.8cm,anchor=south west]
+    (srv) at (0.9,5.4) {PMU SERVER};
+  \node[pboxs,minimum width=2.2cm,minimum height=1.7cm,anchor=south west]
+    (pbm) at (4.7,6.8) {PBM\\XX};
+  \node[pboxs,rounded corners=8pt,minimum width=2.2cm,minimum height=1.6cm,
+        anchor=south west] (io7) at (8.4,6.9) {IO7\\1};
+  \node[pboxs,minimum width=2.2cm,minimum height=1.6cm,anchor=south west]
+    (mbm) at (4.7,3.4) {MBM\\YY};
+  \node[pboxs,minimum width=2.2cm,minimum height=1.6cm,anchor=south west]
+    (cmm) at (7.9,3.4) {CMM 1};
+  \node[pbox,rounded corners=5pt,minimum width=1.6cm,minimum height=0.9cm,
+        anchor=south west] (ev2) at (11.4,4.1) {EV7\\2};
+  \node[pbox,rounded corners=5pt,minimum width=1.6cm,minimum height=0.9cm,
+        anchor=south west] (ev3) at (11.4,2.4) {EV7\\3};
+
+  % The test signal, up to the PBM and along to the MBM.
+  \draw[pline] (3.9,6.9) -- (4.4,6.9) -- (4.4,7.6) -- (4.7,7.6);
+  \draw[pline] (1.6,5.4) -- (1.6,4.2) -- (4.7,4.2);
+  \node[ptext,anchor=east,align=right] at (4.5,8.4) {TEST\\SIGNAL\\HIGH};
+  \draw[pline] (6.9,4.2) -- (7.9,4.2);
+  \draw[pline] (10.1,4.2) -- (10.9,4.2) -- (10.9,2.85) -- (11.4,2.85);
+  \draw[pline] (10.9,4.55) -- (11.4,4.55);
+  \node[ptext,anchor=west] at (10.6,5.4) {INPUT HIGH};
+  \node[ptext,anchor=west,align=left] at (9.9,2.0) {INPUT\\LOW};
+
+  % The LEDs.
+  \foreach \x/\y in {5.3/6.1, 5.5/2.6, 8.7/2.6}
+    \node[draw,line width=0.9pt,star,star points=5,star point ratio=2.1,
+          minimum size=1.5cm,inner sep=0pt,font=\pfont\small,fill=white]
+      at (\x,\y) {LED};
+
+  \node[ptext] at (7.3,-0.5) {PMU CABLING ASSISTANT BLOCK DIAGRAM};
+\end{tikzpicture}

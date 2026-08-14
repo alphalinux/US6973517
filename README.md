@@ -18,8 +18,8 @@ text-based PDF.
 | --- | --- |
 | Description, claims, abstract | USPTO electronic full text, via Google Patents (`raw/`), converted by `tools/gp2tex.py` |
 | Front page | Page 1 of the scan; patent numbers, dates and the citation list cross-checked against the Google Patents structured data |
-| 33 diagram sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`) |
-| 42 redrawn sheets | drawn again in TikZ from the scans (`tex/figures/`), so the lettering is text |
+| 20 diagram sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`) |
+| 55 redrawn sheets | drawn again in TikZ from the scans (`tex/figures/`), so the lettering is text |
 | 49 table sheets | transcribed by hand from the scans (`tex/tables/`) |
 | Certificate of Correction | Page 156 of the scan |
 
@@ -47,7 +47,7 @@ in `tex/figures/fig-NNN.tex` instead, sharing the drawing vocabulary in
 workstation glyph). They are laid out like the printed sheet (same boxes, same
 arrows, same wording and reference numerals) but set in the document's font, and their text comes out of the PDF as text.
 
-So far 42 sheets are redrawn; the other 33 diagram sheets are still traced.
+So far 55 sheets are redrawn; the other 20 diagram sheets are still traced.
 Reverting a sheet to a trace is a one-word edit in
 `tex/sheets.json` followed by `make figures`.
 

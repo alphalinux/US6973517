@@ -1,0 +1,44 @@
+% Sheet 103 (FIG. 89), page 104 of the scan.
+%
+% The MBM reaches its four CMMs over PPP links on a quad UART. The caption
+% reads "MBM TO CMM COMMUNIICATION" on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \foreach \i/\x in {1/0.6, 2/3.4, 3/6.2, 4/9.0}
+    \node[pboxs,minimum width=2.2cm,minimum height=1.1cm,anchor=south west]
+      at (\x,8.6) {CMM};
+
+  % The MBM's own outline, open at the top.
+  \draw[pline] (0.2,1.4) -- (0.2,6.4) -- (11.4,6.4) -- (11.4,1.4);
+  \node[ptext,anchor=west] at (8.0,5.4) {MBM};
+
+  \node[pboxs,minimum width=4.2cm,minimum height=1.4cm,anchor=south west]
+    (uart) at (3.4,4.4) {QUAD UART};
+
+  % The four links, each labeled where it turns.
+  \draw[parrow] (1.7,8.6) -- (1.7,7.0) -- (4.1,7.0) -- (4.1,5.8);
+  \node[ptext,anchor=south west] at (1.8,7.1) {PPP LINK};
+  \draw[parrow] (4.5,8.6) -- (4.5,5.8);
+  \node[ptext,rotate=90,anchor=south] at (4.4,7.0) {PPP LINK};
+  \draw[parrow] (7.3,8.6) -- (7.3,7.0) -- (5.3,7.0) -- (5.3,5.8);
+  \node[ptext,anchor=south west] at (5.4,7.1) {PPP LINK};
+  \draw[parrow] (10.1,8.6) -- (10.1,6.8) -- (6.4,6.8) -- (6.4,5.8);
+  \node[ptext,anchor=south west] at (6.6,6.9) {PPP LINK};
+
+  % The MBM's processor.
+  \draw[pline] (3.6,2.0) rectangle (5.8,4.0);
+  \draw[pline] (4.0,2.4) rectangle (5.4,3.6);
+  \node[ptext] at (4.7,3.0) {CPU};
+  \foreach \x in {3.8,4.1,4.4,4.7,5.0,5.3,5.6} {
+    \draw[pline] (\x,3.8) circle (0.08);
+    \draw[pline] (\x,2.2) circle (0.08);}
+  \foreach \y in {2.2,2.5,2.8,3.1,3.4,3.7} {
+    \draw[pline] (3.8,\y) circle (0.08);
+    \draw[pline] (5.6,\y) circle (0.08);}
+
+  % The MBM's internal bus.
+  \draw[pline] (1.2,1.8) -- (1.2,6.0);
+  \draw[pbiarrow] (1.2,5.1) -- (3.4,5.1);
+  \draw[pbiarrow] (1.2,3.0) -- (3.6,3.0);
+
+  \node[ptext] at (5.8,-0.2) {MBM TO CMM COMMUNIICATION};
+\end{tikzpicture}

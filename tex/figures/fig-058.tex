@@ -1,0 +1,37 @@
+% Sheet 58 (FIG. 48), page 59 of the scan.
+%
+% Destroying a soft partition, drawn before and after: SP 1's four EV7s go
+% back to the hard partition's own free pool, SP 255. Every partition box
+% carries its name in its lower edge.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % ------------------------------------------------------------ before
+  \begin{scope}[shift={(0,7.6)}]
+    \draw[line width=1.6pt] (0.6,0.2) rectangle (13.4,6.4);
+    \node[ptext,fill=white,inner sep=3pt] at (8.6,0.2) {MARVEL SYSTEM};
+    \pedgebox{1.2}{0.8}{10.2}{6.0}{HP 0}
+    \pedgebox{1.9}{3.7}{6.6}{5.7}{SP 0}
+    \node[ptext] at (4.25,4.9) {EV7\ \ \ \ EV7\\EV7\ \ \ \ EV7};
+    \pedgebox{1.9}{1.4}{6.6}{3.4}{SP 1}
+    \node[ptext] at (4.25,2.6) {EV7\ \ \ \ EV7\\EV7\ \ \ \ EV7};
+    \pedgebox{7.5}{1.9}{9.5}{5.7}{SP}
+    \node[ptext] at (8.5,1.5) {255};
+    \pedgebox{11.0}{1.4}{12.9}{6.0}{HP}
+    \node[ptext] at (11.95,1.0) {255};
+  \end{scope}
+
+  % ------------------------------------------------------------- after
+  \begin{scope}
+    \draw[line width=1.6pt] (0.6,0.2) rectangle (13.4,6.4);
+    \node[ptext,fill=white,inner sep=3pt] at (8.6,0.2) {MARVEL SYSTEM};
+    \pedgebox{1.2}{0.8}{10.2}{6.0}{HP 0}
+    \pedgebox{1.9}{3.7}{6.6}{5.7}{SP 0}
+    \node[ptext] at (4.25,4.9) {EV7\ \ \ \ EV7\\EV7\ \ \ \ EV7};
+    \pedgebox{7.5}{1.9}{9.5}{5.7}{SP}
+    \node[ptext] at (8.5,1.5) {255};
+    \node[ptext] at (8.5,4.6) {EV7\\EV7\\EV7\\EV7};
+    \pedgebox{11.0}{1.4}{12.9}{6.0}{HP}
+    \node[ptext] at (11.95,1.0) {255};
+  \end{scope}
+
+  \node[ptext] at (7.0,-1.6) {DESTROYING A SOFT PARTITION};
+\end{tikzpicture}

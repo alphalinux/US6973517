@@ -1,0 +1,62 @@
+% Sheet 32 (FIG. 30), page 33 of the scan.
+%
+% Sample output of the show config command, boxed on the sheet. It is set as
+% text, with the sheet's own line breaks, indents and underlines; the lines
+% that run past the box's width wrap back to its left edge, as printed.
+%
+% The listing is full of the sheet's own slips, all kept: "RIMMO"/"RIMMI" for
+% RIMM0/RIMM1, "Power Suplies", "3.3.3V", "IO7Drawer - Partiotion 8",
+% "Revision=O7" and "Serial No=IO2345" with letter O for zero, "deviced" for
+% deviceid, and the PBM line's "MFGDate 0401000 Errors" run together.
+\newcommand{\scfgindent}{\hspace*{1.2em}}
+\setlength{\fboxrule}{0.9pt}%
+\begin{tabular}{@{}c@{}}
+\fbox{\begin{minipage}{15.6cm}%
+\pfont\small\setlength{\parindent}{0pt}\raggedright
+\scfgindent Configuration of Marvel at:\hspace{4em}5/22/00/ 08:30:05
+\\[0.6ex]
+\underline{\makebox[\linewidth]{MBM Rack 3-01\ \ Part No= A1234567;
+Revision=32; Serial No=123456789 MFGDate040101\hfill 3 Errors}}
+\\[0.6ex]
+\scfgindent\scfgindent CMM 0 Part No=C1135; Revision=01; Serial No=11335577
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent EV70 - Partition 8/0; GTL Voltage= 1.5;
+5V=4.9; Temp= 85F; Part No=E7-435; Revision=5; Serial\\
+No= 9876543; MFGDate=101100
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent EV71 - Partition 8/0; GTL Voltage= 1.5;
+5V=5,0; Temp= 45F; Part No=E7-435; Revision=2; Serial\\
+No= 9876530; MFGDate=092100
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent RIMMO - 256MB; Part No=RA03-256;
+Revision=1;Serial No=000123456; MFGDate=070199
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent RIMMI - 256MB, Part No= RA03-256;
+Revision=1;Serial No= 000123457; MFGDate=070199
+\\[0.6ex]
+\scfgindent\scfgindent 48V Power Suplies: 1-operational; 2 Missing;
+3-Operational; 4-Off
+\\[0.6ex]
+\scfgindent\scfgindent FAN1= 340RPM(minimal 200):
+\\[0.6ex]
+\underline{PBM Rack 6- 02 Part No= B1234567; Revision=32; Serial
+No=1233456790 MFGDate 0401000 Errors}
+\\[0.6ex]
+\scfgindent\scfgindent Power Supply 1 Operational;+5V = 5.0;-5V=5.1; 12V =
+11.99;3.3.3V=3.1;Temp=98F;\\
+FAN1=286rpm(minimal=100); FAN2 =330rpm(minimal=100); Part No=PAA003;
+Revision=01;Serial\\
+No=SS2358
+\\[0.6ex]
+\scfgindent\scfgindent IO7Drawer - Partiotion 8; Part No=CPQ00I01;
+Revision=O7; Serial No=IO2345
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent PCI slot 3 -
+class=01;subclass=04;deviceid=0701;vendorid=0809;intpin=A;irq=5;
+\\[0.6ex]
+\scfgindent\scfgindent\scfgindent PCI slot 5 - class=02;
+subclass=03;deviced=0e00;vendorid=a3f2;intpin=D;irq=9
+\end{minipage}}
+\\[8pt]
+{\pfont\small SHOW CONFIG SAMPLE OUTPUT}
+\end{tabular}

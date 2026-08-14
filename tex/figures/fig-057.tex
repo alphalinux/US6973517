@@ -1,0 +1,69 @@
+% Sheet 57 (FIG. 47), page 58 of the scan.
+%
+% Add against move: EV7s added to a partition come from the system free pool
+% (SP 255) on the right, EV7s moved come from the hard partition's own free
+% pool. Every box that names a sub-partition carries the name on its lower
+% edge, as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.4,3.0) rectangle (15.6,14.4);
+  \node[ptext,fill=white,inner sep=3pt] at (8.0,3.0) {MARVEL SYSTEM};
+
+  % ----------------------------------------------------- hard partition 0
+  \pedgebox{1.0}{9.2}{10.2}{14.0}{HP 0}
+  \pedgebox{1.6}{11.6}{6.2}{13.6}{SP 0}
+  \node[ptext] at (3.9,12.6) {RUNNING AN OS};
+  \pedgebox{1.6}{9.6}{6.2}{11.3}{SP 1}
+  \node[ptext] at (3.9,10.5) {NOT RUNNING};
+  % the hard partition's own free pool
+  \pedgebox{7.4}{9.9}{9.4}{13.6}{SP}
+  \node[ptext] at (8.4,9.5) {255};
+  \foreach \y in {13.2,12.7,12.2,11.7} \node[ptext] at (8.4,\y) {EV7};
+
+  % ----------------------------------------------------- hard partition 1
+  \pedgebox{1.0}{4.0}{10.2}{8.8}{HP 1}
+  \pedgebox{1.6}{6.4}{6.2}{8.4}{SP 0}
+  \node[ptext] at (3.9,7.4) {NOT RUNNING};
+  \pedgebox{1.6}{4.4}{6.2}{6.1}{SP 1}
+  \node[ptext] at (3.9,5.3) {NOT RUNNING};
+  \pedgebox{7.4}{4.7}{9.4}{8.4}{SP}
+  \node[ptext] at (8.4,4.3) {255};
+  \foreach \y in {8.0,7.5,7.0,6.5} \node[ptext] at (8.4,\y) {EV7};
+
+  % ------------------------------------------------- the system free pool
+  \pedgebox{12.4}{4.4}{14.6}{14.0}{SP}
+  \node[ptext] at (13.5,4.0) {255};
+  \foreach \y in {13.6,13.1,12.6,12.1,8.6,8.1,7.6,7.1}
+    \node[ptext] at (13.5,\y) {EV7};
+
+  % ------------------------------------------- what is added and what moves
+  % Into the running partition, from both pools.
+  \draw[parrow] (7.4,12.4) -- (6.2,12.4);
+  \node[ptext,anchor=south] at (6.9,12.5) {ADD};
+  \draw[parrow] (12.4,13.2) -- (10.6,13.2) -- (10.6,14.2) -- (4.0,14.2)
+             -- (4.0,13.6);
+  \node[ptext,anchor=south west] at (10.7,14.0) {ADD};
+  \draw[parrow] (12.4,12.6) -- (9.4,12.6);
+  \node[ptext,anchor=south] at (11.0,12.7) {ADD};
+  % Into the idle sub-partition of the same hard partition.
+  \draw[parrow] (7.4,11.1) -- (6.2,11.1);
+  \node[ptext,anchor=south] at (6.9,11.2) {MOVE};
+  \draw[parrow] (12.4,10.1) -- (10.9,10.1) -- (10.9,9.9) -- (6.9,9.9)
+             -- (6.9,10.2) -- (6.2,10.2);
+  \node[ptext,anchor=south west] at (11.0,10.2) {ADD};
+
+  % The same picture again, one partition down, where everything is a move.
+  \draw[parrow] (7.4,7.2) -- (6.2,7.2);
+  \node[ptext,anchor=south] at (6.9,7.3) {MOVE};
+  \draw[parrow] (12.4,8.6) -- (10.6,8.6) -- (10.6,9.0) -- (4.0,9.0)
+             -- (4.0,8.4);
+  \node[ptext,anchor=south west] at (10.7,8.7) {MOVE};
+  \draw[parrow] (12.4,7.6) -- (9.4,7.6);
+  \node[ptext,anchor=south] at (11.0,7.7) {MOVE};
+  \draw[parrow] (7.4,6.1) -- (6.2,6.1);
+  \node[ptext,anchor=south] at (6.9,6.2) {MOVE};
+  \draw[parrow] (12.4,4.9) -- (10.9,4.9) -- (10.9,4.7) -- (6.9,4.7)
+             -- (6.9,5.0) -- (6.2,5.0);
+  \node[ptext,anchor=south west] at (11.0,5.0) {MOVE};
+
+  \node[ptext] at (8.0,1.6) {ADD\ \ VS\ \ MOVE};
+\end{tikzpicture}

@@ -1,0 +1,70 @@
+% Sheet 7 (FIG. 7), page 8 of the scan.
+%
+% Plan of an I/O drawer: the hot-plug region on the left, the embedded region
+% on the right, the PBM and the IO7 between them, and the card slots rising
+% from the backplane, braced into ports P2, P1, P3 and P0 underneath.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (1.0,3.4) rectangle (15.2,7.7);
+  \draw[pline] (8.0,3.4) -- (8.0,7.7);
+  \node[ptext] at (4.4,6.6) {HOT-PLUG REGION\ \ 730};
+  \node[ptext] at (12.0,6.9) {EMBEDDED REGION\ \ 750};
+
+  % The PBM and the IO7 straddle the divider.
+  \node[pbox,minimum width=0.7cm,minimum height=1.5cm,anchor=south west,
+        text width=0.35cm] (pbm) at (8.0,6.15) {P\\B\\M};
+  \node[pbox,minimum width=0.75cm,minimum height=1.6cm,anchor=south west,
+        text width=0.35cm] (io7) at (8.0,3.95) {I\\O\\7};
+  % The PBM's run across the embedded region to the riser.
+  \draw[pline] (8.7,6.5) -- (13.9,6.5) -- (13.9,5.45);
+
+  % The riser in the embedded region.
+  \draw[pline] (12.7,3.95) rectangle (13.15,5.45);
+
+  % The card slots.
+  \foreach \x/\n in {1.81/738, 2.46/740, 3.12/742, 3.77/744, 4.42/746,
+                     5.03/748, 6.33/732, 6.93/734, 9.85/760, 11.36/772,
+                     11.96/774} {
+    \draw[pline] (\x,3.4) -- (\x,4.55);
+    \node[pref,anchor=south] at (\x,5.15) {\n};
+    \draw[pleader] (\x,4.55) to[out=90,in=270] (\x-0.1,5.1);
+  }
+
+  % The connectors on the underside, and what they run to.
+  \draw[pline] (8.04,3.03) rectangle (8.74,3.4);
+  \draw[pline] (13.77,3.08) rectangle (14.42,3.4);
+  \node[ptext,anchor=north] at (8.4,1.9) {EV7};
+  \draw[pline] (8.4,3.03) -- (8.4,2.6) -- (8.25,2.45) -- (8.5,2.25)
+            -- (8.4,2.05);
+  \node[ptext,anchor=north] at (14.1,1.9) {LAN};
+  \draw[pline] (14.1,3.08) -- (14.1,2.6) -- (13.95,2.45) -- (14.2,2.25)
+            -- (14.1,2.05);
+
+  % The ports, braced under the slots they gather.
+  \foreach \a/\b/\name in {1.6/5.25/P2, 6.1/7.15/P1, 9.1/10.6/P3,
+                           11.1/12.2/P\O} {
+    \draw[pline] (\a,3.2) -- (\a,3.05) -- (\a/2+\b/2-0.08,3.05)
+              -- (\a/2+\b/2,2.9) -- (\a/2+\b/2+0.08,3.05) -- (\b,3.05)
+              -- (\b,3.2);
+    \node[ptext,anchor=north] at (\a/2+\b/2,2.8) {\name};
+  }
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=west] at (8.85,7.0) {702};
+  \draw[pleader] (8.8,7.0) to[out=180,in=0] (8.7,7.0);
+  \node[pref,anchor=west] at (8.95,4.75) {500};
+  \draw[pleader] (8.9,4.75) to[out=180,in=0] (8.75,4.75);
+  \node[pref,anchor=east] at (7.6,5.75) {710};
+  \draw[pleader] (7.65,5.75) to[out=0,in=180] (8.0,5.85);
+  \node[pref,anchor=west] at (14.45,5.2) {790};
+  \draw[pleader] (14.4,5.2) to[out=180,in=0] (14.05,5.35);
+  \node[pref] at (12.55,5.85) {776};
+  \draw[pleader] (12.6,5.7) to[out=270,in=90] (12.55,4.35)
+    to[out=270,in=180] (12.7,4.25);
+  \node[pref] at (13.4,5.9) {780};
+  \draw[pleader] (13.35,5.75) to[out=250,in=90] (13.0,5.35);
+
+  % ------------------------------------------------------- the drawing tag
+  \node[pref] at (0.5,8.6) {700};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (0.65,8.3) to[out=290,in=120] (1.1,7.85);
+\end{tikzpicture}

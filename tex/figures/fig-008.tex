@@ -1,0 +1,65 @@
+% Sheet 8 (FIG. 8), page 9 of the scan.
+%
+% Four 2P building blocks, each a pair of EV7s on a CMM, all cabled back to
+% one MBM, which sits on the 10 base 100 LAN with the PBM and the SMC.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % ------------------------------------------------ the four 2P blocks
+  \foreach \i/\x in {1/0.8, 2/4.6, 3/8.4, 4/12.2} {
+    \node[pboxs,minimum width=3.3cm,minimum height=3.1cm,anchor=south west]
+      (blk\i) at (\x,7.4) {};
+    \node[pbox,minimum width=1.4cm,minimum height=0.85cm,anchor=south west]
+      (ev7a\i) at (\x+0.25,9.4) {EV7};
+    \node[pbox,minimum width=1.4cm,minimum height=0.85cm,anchor=south west]
+      (ev7b\i) at (\x+0.25,7.9) {EV7};
+    \node[pbox,minimum width=0.6cm,minimum height=2.1cm,anchor=south west,
+          text width=0.3cm] (cmm\i) at (\x+2.3,7.85) {C\\M\\M};
+    % The two EV7s hang off the CMM.
+    \draw[pline] (\x+1.65,9.8) -- (\x+2.3,9.8);
+    \draw[pline] (\x+1.65,8.3) -- (\x+2.3,8.3);
+    \draw[pline] (\x+1.95,9.8) -- (\x+1.95,8.3);
+    \node[pref,anchor=east] at (\x+1.9,9.05) {820};
+    \node[pref,anchor=west] at (\x+1.55,7.5) {810};
+    \draw[pleader] (\x+2.25,7.65) to[out=180,in=270] (\x+2.4,7.85);
+    % Each block is numbered, and so are the EV7 modules in it.
+    \node[pref] at (\x+0.7,10.9) {860};
+    \draw[pleader] (\x+0.75,10.7) to[out=280,in=100] (\x+0.95,10.25);
+    \node[pref] at (\x+1.8,10.9) {200};
+    \draw[pleader] (\x+1.75,10.7) to[out=250,in=70] (\x+1.5,10.5);
+    \node[pref] at (\x+0.85,7.2) {860};
+    \draw[pleader] (\x+0.95,7.4) to[out=80,in=260] (\x+1.15,7.9);
+  }
+  % Their cables down to the MBM.
+  \foreach \i/\x in {1/4.1, 2/7.9, 3/11.7, 4/15.5} {
+    \draw[pline] (\x,9.0) -- (\x+0.25,9.0);
+  }
+  \draw[pline] (4.35,9.0) -- (4.35,6.6) -- (8.3,4.6);
+  \draw[pline] (8.15,9.0) -- (8.15,4.6);
+  \draw[pline] (11.95,9.0) -- (11.95,6.6) -- (8.6,4.6);
+  \draw[pline] (15.75,9.0) -- (15.75,6.4) -- (8.9,4.55);
+  \foreach \x/\y in {6.2/5.3, 8.0/5.3, 9.9/5.3, 12.4/5.25} {
+    \node[pref,anchor=east] at (\x,\y) {845};
+    \draw[pleader] (\x+0.05,\y) to[out=0,in=180] (\x+0.45,\y-0.15);
+  }
+
+  % ------------------------------------------- the LAN and what sits on it
+  % The LAN is drawn as a loop; the MBM, the PBM and the SMC sit on it, and
+  % the two wavy breaks stand for the other MBM and PBM units.
+  \draw[pline,rounded corners=20pt] (4.5,0.85) rectangle (13.9,4.15);
+  \draw[pline] (6.3,0.85) -- (6.45,1.05) -- (6.15,1.35) -- (6.45,1.65)
+            -- (6.3,1.85);
+  \draw[pline] (10.6,0.85) -- (10.75,1.05) -- (10.45,1.35) -- (10.75,1.65)
+            -- (10.6,1.85);
+  \node[pboxs,minimum width=3.0cm,minimum height=0.9cm,anchor=south west,
+        fill=white] (mbm) at (7.2,3.7) {MBM\ \ \ 840};
+  \node[pboxs,minimum width=1.5cm,minimum height=1.1cm,anchor=south west,
+        fill=white] (pbm) at (3.9,2.1) {PBM\\702};
+  \node[pboxs,minimum width=1.5cm,minimum height=1.1cm,anchor=south west,
+        fill=white] (smc) at (13.1,2.1) {SMC\\850};
+  \node[ptext,anchor=west,align=left] at (10.4,3.9) {10 BASE\ \ 100\\LAN};
+  \node[ptext,align=center] at (8.5,1.35) {OTHER\\MBM AND PBM\\UNITS};
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref] at (0.4,4.6) {800};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (1.0,4.6) to[out=0,in=200] (2.0,4.9);
+\end{tikzpicture}

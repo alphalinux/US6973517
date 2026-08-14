@@ -14,7 +14,8 @@
 
 \RequirePackage{tikz}
 \RequirePackage{adjustbox}
-\usetikzlibrary{arrows.meta,positioning,fit,calc,tikzmark,shapes.arrows}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,tikzmark,shapes.arrows,
+                shapes.geometric}
 
 % ------------------------------------------------------------------ styles
 % The sheets are lettered in a plain upright sans, in capitals. The capitals
@@ -45,6 +46,10 @@
   % A hollow block arrow, drawn open on the sheets that show a file transfer.
   pblockarrow/.style={draw,line width=0.6pt,double arrow,
     double arrow head extend=2.5pt,double arrow head indent=1pt,
+    inner sep=1pt,font=\pfont\tiny,align=center,fill=white},
+  % ... and the one-way version of it.
+  psinglearrow/.style={draw,line width=0.6pt,single arrow,
+    single arrow head extend=2.5pt,single arrow head indent=1pt,
     inner sep=1pt,font=\pfont\tiny,align=center,fill=white},
   % Reference numerals hang off a thin lead line.
   pleader/.style={draw,line width=0.5pt},
@@ -188,6 +193,12 @@
   \coordinate (usp@bbase) at (pic cs:usp@\theusp@fsheet @#3@1s);
   \draw[parrow] ($(usp@a|-usp@abase)-(0,\uspflowarrowdrop)$)
              -- ($(usp@b|-usp@bbase)-(0,\uspflowarrowdrop)$);}
+
+% \pedgebox{x1}{y1}{x2}{y2}{name}: a rectangle whose name is set into its
+% lower edge, breaking the rule. Several sheets draw partitions this way.
+\newcommand{\pedgebox}[5]{%
+  \draw[pline] (#1,#2) rectangle (#3,#4);
+  \node[ptext,fill=white,inner sep=2pt] at (#1/2+#3/2,#2) {#5};}
 
 % ------------------------------------------------------------------ icons
 % The workstation glyph that appears in every row of every flow sheet, drawn

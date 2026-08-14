@@ -1,0 +1,46 @@
+% Sheet 5 (FIG. 5), page 6 of the scan.
+%
+% The IO7: the EV7 port and north region above, and the south region's four
+% ports below, each with its write cache, read cache and translation buffer.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % The chip outline, north above and south below the dividing rule.
+  \draw[line width=1.6pt] (1.4,1.2) rectangle (14.0,8.2);
+  \draw[pline] (1.4,5.0) -- (14.0,5.0);
+  \node[pbox,minimum width=4.6cm,minimum height=1.3cm,anchor=south west]
+    at (5.0,6.9) {EV7 PORT\ \ 520};
+  \node[ptext] at (7.7,5.7) {NORTH REGION\ \ \ 510};
+
+  % The four ports of the south region.
+  \foreach \i/\x/\name in {0/1.4/PCI-X, 1/4.55/PCI-X, 2/7.7/PCI-X, 3/10.85/AGP} {
+    \draw[pline] (\x,1.2) rectangle (\x+3.15,5.0);
+    \node[ptext] at (\x+1.575,4.55) {P\i};
+    \node[pbox,minimum width=2.1cm,minimum height=0.62cm,anchor=north]
+      at (\x+1.575,4.25) {WC\ \ 562};
+    \node[pbox,minimum width=2.1cm,minimum height=0.62cm,anchor=north]
+      at (\x+1.575,3.63) {RC\ \ 564};
+    \node[pboxs,minimum width=2.1cm,minimum height=0.62cm,anchor=north]
+      at (\x+1.575,3.01) {TLB 566};
+    \draw[pbiarrow] (\x+1.575,1.2) -- (\x+1.575,0.2);
+    \node[ptext,anchor=north] at (\x+1.575,0.1) {\name};
+  }
+
+  % Up to the EV7.
+  \draw[parrow] (6.1,8.2) -- (6.1,9.6);
+  \draw[parrow] (8.6,9.6) -- (8.6,8.2);
+  \node[ptext,anchor=south] at (7.4,9.8) {(TO/FROM EV7)};
+  \node[pref] at (7.4,9.1) {530};
+  \draw[pleader] (6.15,9.1) to[out=0,in=180] (6.95,9.1);
+  \draw[pleader] (7.85,9.1) to[out=0,in=180] (8.55,9.1);
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=east] (n560a) at (1.1,4.55) {560};
+  \draw[pleader] (n560a.east) to[out=0,in=180] (2.4,4.7);
+  \node[pref,anchor=west] (n560b) at (14.3,4.2) {560};
+  \draw[pleader] (n560b.west) to[out=180,in=0] (12.9,4.5);
+  \node[ptext,anchor=west,align=left] at (14.3,5.9)
+    {SOUTH\\REGION\\\ \ 550};
+  \draw[parrow] (15.0,5.35) to[out=250,in=20] (14.0,5.0);
+  \node[pref] at (0.7,9.3) {500};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (0.85,9.0) to[out=290,in=120] (1.35,8.4);
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+% Sheet 33 (FIG. 31), page 34 of the scan.
+%
+% Where partition requests come from. The two runs into the partition
+% coordinator are drawn as hollow block arrows on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=12pt] (0.4,1.0) rectangle (13.6,8.6);
+  \draw[pline] (0.4,7.7) -- (13.6,7.7);
+  \node[ptext] at (7.0,8.15) {PARTITION REQUEST SOURCES};
+
+  \node[pboxs,minimum width=2.4cm,minimum height=1.2cm,anchor=south west]
+    (osapp) at (2.4,5.9) {PMU\\OS\ \ APP};
+  \node[pboxs,minimum width=2.6cm,minimum height=1.5cm,anchor=south west]
+    (srv) at (5.1,5.7) {PMU SERVER};
+  \node[pboxs,minimum width=2.2cm,minimum height=1.1cm,anchor=south west]
+    (status) at (0.9,4.0) {EV7\\STATUS};
+  \node[pboxs,minimum width=2.3cm,minimum height=1.1cm,anchor=south west]
+    (poll) at (3.4,4.0) {MBM POLL\\OF EV7s};
+  \node[pboxs,minimum width=2.7cm,minimum height=0.9cm,anchor=south west]
+    (ocp) at (2.4,2.2) {OCP SWITCHES};
+  \node[pboxs,minimum width=2.7cm,minimum height=2.2cm,anchor=south west]
+    (pc) at (9.6,3.5) {PARTITION\\COORDINATOR};
+
+  \draw[pline] (4.8,6.5) -- (5.1,6.5);
+  \draw[pline] (3.1,4.55) -- (3.4,4.55);
+  % The PMU server's run, and the run that gathers the other two.
+  \draw[pline] (7.7,6.2) -- (8.3,5.6);
+  \draw[pline] (5.7,4.3) -- (6.6,3.6) -- (8.3,4.4);
+  \draw[pline] (5.1,2.65) -- (6.6,3.6);
+  \node[psinglearrow,minimum height=0.95cm,minimum width=0.42cm,
+        anchor=west] at (8.3,5.4) {};
+  \node[psinglearrow,minimum height=0.95cm,minimum width=0.42cm,
+        anchor=west] at (8.3,4.3) {};
+
+  \node[pref,anchor=north] at (11.0,2.9) {31,002};
+  \draw[pleader] (10.9,3.1) to[out=100,in=270] (11.0,3.5);
+
+  \node[ptext] at (7.0,0.2) {PARTITION REQUEST SOURCES};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+% Sheet 64 (FIG. 54), page 65 of the scan.
+%
+% The thumb-wheel to EV7 coordinate algorithm, boxed on the sheet. Kept as
+% printed: "RACK NUMBer" with a lower case ending in the x line, and the y
+% line's two "=" signs where the x line has "+".
+\setlength{\fboxrule}{0.9pt}%
+\begin{tabular}{@{}c@{}}
+\fbox{\begin{minipage}{15.0cm}%
+\pfont\small\setlength{\parindent}{0pt}\raggedright
+THE EV7 IDS (x,y) ARE DETERMINED BY THE THUMB-WHEEL SETTING USING THE
+FOLLOWING ALGORITHM:\\
+x (E,W COORDINATE) =\ \ (RACK NUMBer>>2)*8) + ((MBM NUMBER>>1)*4) + CMM
+NUMBER\\
+y (N,S COORDINATE) = ((RACK NUMBER \& 0x03)*4) = ((MBM NUMBER \& 0x01)*2) =
+EV7 NUMBER
+\\[2.2ex]
+\hspace*{2em}WHERE:\\
+\hspace*{5em}RACK NUMBER IS THE HIGH ORDER HALF BYTE OF THE MBM THUMB-WHEEL\\
+\hspace*{5em}MBM NUMBER IS THE LOW ORDER HALF BYTE OF THE MBM THUMB-WHEEL\\
+\hspace*{5em}CMM NUMBER IS FROM 0 TO 3 WITHIN AN MBM\\
+\hspace*{5em}EV7 NUMBER IS 0 OR 1 WITHIN A CMM
+\\[2.2ex]
+IN A SIMILAR MANNER WHEN THE x,y AXIS COORDINATED OF AN EV7 ARE KNOWN, THE
+THUMB-WHEEL\\
+NUMBER CAN BE DERIVED AND INSERTED INTO THE IP ADDRESS FOR THE MBM, CMM AND
+EV7s.
+\end{minipage}}
+\\[14pt]
+{\pfont\small EV7 COORDINATE ADDRESSING RELATIONSHIP TO THUMBWHEEL ADDRESSING}
+\end{tabular}

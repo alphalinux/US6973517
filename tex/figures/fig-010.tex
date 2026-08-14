@@ -1,0 +1,76 @@
+% Sheet 10 (FIG. 10), page 11 of the scan.
+%
+% The firmware view of server management: the CMM, MBM and PBM firmware, the
+% debug utility below them, and the hardware each one reaches.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \node[pboxs,minimum width=2.6cm,minimum height=1.5cm,anchor=south west]
+    (cmm) at (8.0,9.0) {CMM\\FIRMWARE};
+  \node[pboxs,minimum width=2.6cm,minimum height=1.5cm,anchor=south west]
+    (mbm) at (8.0,5.0) {MBM\\FIRMWARE};
+  \node[pboxs,minimum width=2.6cm,minimum height=1.5cm,anchor=south west]
+    (pbm) at (2.4,5.0) {PBM\\FIRMWARE};
+  \node[pboxs,minimum width=2.2cm,minimum height=1.4cm,anchor=south west]
+    (dbg) at (5.6,1.4) {DEBUG\\UTILITY};
+
+  % ------------------------------------------------------- the CMM's world
+  \draw[parrow] (9.0,10.5) -- (9.0,11.8) -- (10.9,11.8);
+  \node[ptext,anchor=west] at (11.0,11.8) {EV7 RESET, HALT, SROM};
+  \draw[parrow] (9.7,10.5) -- (9.7,11.1) -- (10.9,11.1);
+  \node[ptext,anchor=west] at (11.0,11.1) {POWER SUPPLY CTRLS};
+  \draw[parrow] (10.6,10.2) -- (11.5,10.2);
+  \node[ptext,anchor=west] at (11.6,10.2) {FPGA I/F};
+  \draw[parrow] (11.5,9.75) -- (10.6,9.75);
+  \node[ptext,anchor=west] at (11.6,9.75) {FPGA I/F};
+  \draw[parrow] (11.5,9.3) -- (10.6,9.3);
+  \node[ptext,anchor=west] at (11.6,9.3) {ENVIRONMENT SENSORS};
+  \draw[parrow] (11.5,8.4) -- (10.4,8.4) -- (10.4,9.0);
+  \node[ptext,anchor=west] at (11.6,8.4) {RDRAM SPD};
+  \draw[parrow] (11.5,7.8) -- (9.8,7.8) -- (9.8,9.0);
+  \node[ptext,anchor=west] at (11.6,7.8) {EV7 BIST};
+  \draw[parrow] (11.5,7.2) -- (9.2,7.2) -- (9.2,9.0);
+  \node[ptext,anchor=west] at (11.6,7.2) {SROM CODE};
+
+  % ------------------------------------------------------ CMM to MBM to PBM
+  \draw[pbiarrow] (8.6,9.0) -- (8.6,6.5);
+  \node[ptext,anchor=east,align=right] at (8.2,7.9)
+    {SERVER MGMT\\CMDS \& RESPONSES};
+
+  % ------------------------------------------------------- the MBM's world
+  \draw[parrow] (11.5,6.2) -- (10.6,6.2);
+  \node[ptext,anchor=west] at (11.6,6.2) {ENVIRONMENT SENSORS};
+  \draw[parrow] (11.5,5.75) -- (10.6,5.75);
+  \node[ptext,anchor=west] at (11.6,5.75) {NONVOLATILE DATA};
+  \draw[parrow] (11.5,5.3) -- (10.6,5.3);
+  \node[ptext,anchor=west] at (11.6,5.3) {CONSOLE IMAGE};
+  \draw[parrow] (10.2,5.0) -- (11.0,4.4);
+  \node[ptext,anchor=west] at (11.1,4.35) {POWER SUPPLY CTRLS};
+
+  % ------------------------------------------------------- the PBM's world
+  \draw[parrow] (1.0,5.9) -- (2.4,5.9);
+  \node[ptext,anchor=east,align=right] at (0.9,5.9)
+    {ENVIRONMENT\\SENSORS};
+  \draw[parrow] (2.4,5.2) -- (1.0,5.2);
+  \node[ptext,anchor=east,align=right] at (0.9,5.1)
+    {POWER\\SUPPLY CTRLS};
+
+  % --------------------------------------------- the debug utility below
+  \draw[pbiarrow] (6.7,2.8) -- (6.7,4.3);
+  \draw[parrow] (6.7,4.3) -- (7.9,5.1);
+  \draw[parrow] (6.7,4.3) -- (5.1,5.1);
+  \node[ptext,anchor=west,align=left] at (6.9,3.5)
+    {SERVER MGMT.\\CMDS \& RESPONSES};
+  \draw[pbiarrow] (6.7,0.3) -- (6.7,1.4);
+  \node[ptext,anchor=west,align=left] at (6.9,0.9)
+    {COMMAND INPUT\\CONSOLE TRAFFIC};
+  \node[ptext,anchor=north] at (6.7,0.2) {USER};
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=east] at (7.7,11.2) {10,002};
+  \draw[pleader] (7.75,11.1) to[out=280,in=160] (8.1,10.5);
+  \node[pref,anchor=east] at (9.6,4.5) {10,004};
+  \draw[pleader] (9.65,4.6) to[out=60,in=270] (9.9,5.0);
+  \node[pref,anchor=east] at (3.8,7.0) {10,006};
+  \draw[pleader] (3.85,6.9) to[out=280,in=120] (4.1,6.5);
+  \node[pref,anchor=east] at (5.3,2.1) {10,008};
+  \draw[pleader] (5.35,2.1) to[out=0,in=180] (5.6,2.2);
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+% Sheet 38 (FIG. 35), page 39 of the scan.
+%
+% Partition data plus the current configuration, through the routing rules,
+% gives the routing tables. The plus, the arrow and the equals sign between
+% the boxes are drawn as outlined symbols on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \node[pboxs,minimum width=3.6cm,minimum height=3.2cm,anchor=south west]
+    (pd) at (0.4,3.0) {PARTITION DATA\\[1.2ex]USER DESCRIBED\\ALLOCATION OF\\
+      RESOURCES.\\SOFT/FIRM/HARD};
+  \node[pboxs,minimum width=3.7cm,minimum height=3.2cm,anchor=south west]
+    (cc) at (5.5,3.0) {CURRENT\\CONFIGURATION\\[1.2ex]EV7s, IO7, CABLES,\\
+      FILLERS.\\RESULTS OF\\DIAGNOSTICS.};
+  \node[pboxs,minimum width=2.7cm,minimum height=3.2cm,anchor=south west]
+    (rr) at (11.0,3.0) {ROUTING\\RULES\\[1.2ex]ONE BEND\\FIRST HOP\\ADAPTIVE\\
+      SRC};
+  \node[pboxs,minimum width=2.8cm,minimum height=3.2cm,anchor=south west]
+    (rt) at (15.0,3.0) {ROUTING\\TABLES\\[1.2ex]EV7 NODE\\IDS CLUMPS\\
+      RBOX\_ROUTE};
+
+  % The hollow plus, arrow and equals sign between the boxes.
+  \draw[pline] (4.47,5.35) -- (5.03,5.35) -- (5.03,4.88) -- (5.50,4.88)
+            -- (5.50,4.32) -- (5.03,4.32) -- (5.03,3.85) -- (4.47,3.85)
+            -- (4.47,4.32) -- (4.00,4.32) -- (4.00,4.88) -- (4.47,4.88)
+            -- cycle;
+  \node[psinglearrow,minimum height=1.3cm,minimum width=0.7cm] at (10.1,4.6) {};
+  \draw[pline] (13.9,4.95) rectangle (14.8,4.68);
+  \draw[pline] (13.9,4.45) rectangle (14.8,4.18);
+
+  \node[ptext] at (9.0,1.2) {INPUTS AND OUTPUTS OF ROUTER ALGORITHM};
+\end{tikzpicture}

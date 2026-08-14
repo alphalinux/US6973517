@@ -1,0 +1,37 @@
+% Sheet 4 (FIG. 4), page 5 of the scan.
+%
+% One RIMM on channel 0 of the EV7's ZBOX: four RDRAMs daisy chained round the
+% module. The three shorter arrows below channel 0 are the other channels,
+% drawn without a label on the sheet.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \node[pboxs,minimum width=2.5cm,minimum height=4.8cm,anchor=south west]
+    (zbox) at (1.2,2.0) {EV7\\ZBOX (0,1)\\320};
+
+  % The RIMM, with its own outline around the RDRAMs.
+  \node[pboxs,minimum width=9.2cm,minimum height=5.4cm,anchor=south west]
+    (rimm) at (6.6,2.4) {};
+  \node[ptext,anchor=north west] at (6.9,7.5) {RIMM\ \ 310};
+  \node[pboxs,minimum width=2.5cm,minimum height=1.1cm,anchor=south west]
+    (r1) at (7.4,5.7) {RDRAM\\410};
+  \node[pboxs,minimum width=2.5cm,minimum height=1.1cm,anchor=south west]
+    (r2) at (10.6,5.7) {RDRAM\\410};
+  \node[pboxs,minimum width=2.5cm,minimum height=1.1cm,anchor=south west]
+    (r3) at (10.6,3.6) {RDRAM\\410};
+  \node[pboxs,minimum width=2.5cm,minimum height=1.1cm,anchor=south west]
+    (r4) at (7.4,3.6) {RDRAM\\410};
+
+  % Channel 0 into the first RDRAM, then round the module.
+  \draw[pbiarrow] (3.7,6.6) -- (7.4,6.6);
+  \node[ptext,anchor=south] at (5.4,6.75) {CHANNEL \O};
+  \draw[parrow] (9.9,6.25) -- (10.6,6.25);
+  \draw[parrow] (11.9,5.7) -- (11.9,4.7);
+  \draw[parrow] (10.6,4.15) -- (9.9,4.15);
+
+  % The other channels.
+  \foreach \y in {5.7,5.0,4.3} \draw[pbiarrow] (3.7,\y) -- (5.6,\y);
+
+  % ------------------------------------------------------- the drawing tag
+  \node[pref] at (0.6,8.3) {400};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (0.75,8.0) to[out=290,in=120] (1.2,7.3);
+\end{tikzpicture}

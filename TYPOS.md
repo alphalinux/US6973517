@@ -44,6 +44,12 @@ electronic full text and are reproduced as published.
 | 46D | 56 | lane labeled `CCMs IN HP#2` | CMMs | `tex/figures/fig-056.tex` |
 | 62A | 71 | `ON THE SM LA` | SM LAN | `tex/figures/fig-071.tex` |
 | 69 | 79 | `THE PMU SERVE'S UPGRADE FIRMWARE REQUEST` | SERVER'S | `tex/figures/fig-079.tex` |
+| 23 | 24 | `PMU ERROR REPOPTs` | REPORTS | `tex/figures/fig-024.tex` |
+| 30 | 32 | `48V Power Suplies` | SUPPLIES | `tex/figures/fig-032.tex` |
+| 30 | 32 | `IO7Drawer - Partiotion 8` | PARTITION | `tex/figures/fig-032.tex` |
+| 30 | 32 | `PCI slot 5 - ... deviced=0e00` | deviceid | `tex/figures/fig-032.tex` |
+| 54 | 64 | `(RACK NUMBer>>2)` | NUMBER | `tex/figures/fig-064.tex` |
+| 76 | 85 | `OCP BUTTON LABLE EXAMPLE` | LABEL | `tex/figures/fig-085.tex` |
 
 ## Wrong characters for IO7, I2C and hex
 
@@ -61,6 +67,8 @@ so these are the sheet's own, not a reading of ours.
 | 65 | 75 | `O.5 MB` | 0.5 MB | `tex/tables/tab-075.tex` |
 | 65 | 75 | `mbmfm` with a stray prime | mbmfw | `tex/tables/tab-075.tex` |
 | 29B | 31 | `INFORMATION EACH IO7 RISER` | INFORMATION ON EACH | `tex/figures/fig-031.tex` |
+| 30 | 32 | `RIMMO`, `RIMMI` | RIMM0, RIMM1 | `tex/figures/fig-032.tex` |
+| 30 | 32 | `Revision=O7`, `Serial No=IO2345` | 07, 102345 | `tex/figures/fig-032.tex` |
 
 ## Doubled and dropped words
 
@@ -81,6 +89,7 @@ so these are the sheet's own, not a reading of ours.
 | 69 | 79 | `THE CMM REQUESTS THE THE FILES` | `tex/figures/fig-079.tex` |
 | 72 | 82 | `AN ERROR ALERT TO ALL THE A PMUs` | `tex/figures/fig-082.tex` |
 | 14 | 14 | `CSB_WRIT E`, spaced that way | `tex/tables/tab-014.tex` |
+| 23 | 24 | `PMU REQUEST PROCESSING CONSISTS THAT ARE SERVICED BY THE PMU SERVER ITSELF` | `tex/figures/fig-024.tex` |
 
 ## Left in by the word processor
 
@@ -105,6 +114,7 @@ They are transcribed exactly as they appear.
 | 80 | 92 | `THAT IS ALLOWED TO AT TIME OF CONNECTION.` | `tex/tables/tab-092.tex` |
 | 83A, 83B | 95, 96 | `X(NOT DISTRIB UTED)`, split mid-word | `tex/tables/tab-095.tex`, `tex/tables/tab-096.tex` |
 | 87 | 101 | rows 1 and 2 repeat error codes 1 and 2 | `tex/tables/tab-101.tex` |
+| 30 | 32 | the PBM header line runs `MFGDate 0401000 Errors` together, and the power line reads `3.3.3V=3.1` | `tex/figures/fig-032.tex` |
 
 ## Not a typo, but worth knowing
 

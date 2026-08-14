@@ -1,0 +1,69 @@
+% Sheet 24 (FIG. 23), page 25 of the scan.
+%
+% The PMU server: who sends it requests on the left, what it forwards to on
+% the right, and the two notes printed inside the frame. "PMU ERROR REPOPTs"
+% and "PMU REQUEST PROCESSING CONSISTS THAT ARE SERVICED" are as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt,rounded corners=12pt] (0.6,0.4) rectangle (14.6,11.4);
+  \node[ptext] at (7.6,10.9) {PMU SERVER};
+
+  % ------------------------------------------------------- who asks for what
+  \node[pboxs,rounded corners=8pt,minimum width=3.3cm,minimum height=0.8cm,
+        anchor=south west] (gl) at (1.3,9.4) {GROUP LEADER};
+  \node[pboxs,rounded corners=8pt,minimum width=2.2cm,minimum height=1.0cm,
+        anchor=south west] (pmu1) at (1.3,7.5) {PMU 1};
+  \node[pboxs,rounded corners=8pt,minimum width=2.2cm,minimum height=1.0cm,
+        anchor=south west] (pmu2) at (1.3,5.9) {PMU 2};
+  \node[pboxs,rounded corners=8pt,minimum width=2.4cm,minimum height=1.0cm,
+        anchor=south west] (os) at (1.2,4.3) {OS APP ON\\PARTITION n};
+
+  \node[pboxs,minimum width=3.7cm,minimum height=1.5cm,anchor=south west]
+    (srv) at (6.0,7.2) {PMU SERVER};
+
+  % The requests bus up the left, and the alerts into the server.
+  \draw[pline] (3.5,8.0) -- (3.9,8.0) -- (3.9,4.8) -- (3.6,4.8);
+  \draw[pline] (3.5,6.4) -- (3.9,6.4);
+  \draw[pline] (3.9,7.6) -- (6.0,7.6);
+  \node[ptext,anchor=west] at (3.95,8.0) {ALERTS};
+  \node[ptext,text width=0.35cm,align=center] at (3.71,6.4)
+    {R\\E\\Q\\U\\E\\S\\T\\S};
+  % The group leader instantiates the server.
+  \draw[pline] (4.6,9.8) -- (7.5,9.8) -- (7.5,8.7);
+  \node[ptext,anchor=south west] at (4.7,9.9) {INSTANTIATES};
+
+  % ------------------------------------------------------ what it talks to
+  \node[pboxs,minimum width=3.0cm,minimum height=1.1cm,anchor=south west]
+    (pc) at (10.6,9.6) {PARTITION\\COORDINATOR};
+  \node[pboxs,minimum width=1.8cm,minimum height=0.9cm,anchor=south west]
+    (mbmb) at (10.6,7.7) {MBM};
+  \node[pboxs,minimum width=1.8cm,minimum height=0.9cm,anchor=south west]
+    (pbmb) at (10.6,6.2) {PBM};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.9cm,anchor=south west]
+    (cmmb) at (8.3,4.5) {CMM};
+  \node[pboxs,minimum width=1.8cm,minimum height=0.9cm,anchor=south west]
+    (ev7b) at (10.6,4.5) {EV7};
+  \draw[pline] (10.2,10.15) -- (10.6,10.15);
+  \draw[pline] (10.2,8.15) -- (10.6,8.15);
+  \draw[pline] (10.2,6.65) -- (10.6,6.65);
+  \draw[pline] (10.2,6.65) -- (10.2,10.15);
+  \draw[pline] (9.7,7.95) -- (10.2,7.95);
+  \node[ptext,text width=0.35cm,align=center] at (10.0,8.9)
+    {R\\E\\Q\\U\\E\\S\\T\\S};
+  \draw[pline] (10.2,5.4) -- (10.6,5.4);
+  \draw[pline] (10.2,5.4) -- (10.2,6.65);
+  \draw[pline] (9.25,5.4) -- (10.6,5.4);
+  \draw[pline] (9.25,5.4) -- (9.25,7.2);
+
+  \node[pboxs,minimum width=2.3cm,minimum height=1.6cm,anchor=south west]
+    (db) at (5.4,4.3) {PARTITION\\DATA\\BASE};
+
+  % ------------------------------------------------------------- the notes
+  \node[ptext,anchor=north west,align=left,text width=12.6cm] at (1.3,3.9)
+    {- PMU REQUEST PROCESSING CONSISTS THAT ARE SERVICED BY THE PMU SERVER
+     ITSELF AND REQUESTS THAT ARE FORWARDED TO OTHER NODES FOR PROCESSING.\\
+     - PMU ERROR REPOPTs - THE PMU SERVER SENDS THE UNSOLICITED ERROR REPORT
+     MESSAGE TO ALL PMUs AND TO THE PRIMARY EV7 ON PARTITION'S AFFECTED BY
+     THE ERROR.};
+
+  \node[ptext] at (7.6,-0.4) {PMU SERVER BLOCK DIAGRAM};
+\end{tikzpicture}

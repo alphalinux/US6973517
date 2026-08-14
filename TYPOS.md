@@ -58,6 +58,7 @@ electronic full text and are reproduced as published.
 | 85 | 99 | `2P PMU/DEBUG TEMTINAL` | TERMINAL | `tex/figures/fig-099.tex` |
 | 85 | 99 | `ETHERNET CONTROLL` | CONTROLLER | `tex/figures/fig-099.tex` |
 | 89 | 103 | `MBM TO CMM COMMUNIICATION` | COMMUNICATION | `tex/figures/fig-103.tex` |
+| 60, 93 | 69, 107 | `LAPTOP COMPUTOR` | COMPUTER | `tex/figures/fig-069.tex`, `tex/figures/fig-107.tex` |
 | 52 | 62 | lane labeled `PBMO` | PBM0 | `tex/figures/fig-062.tex` |
 
 ## Wrong characters for IO7, I2C and hex
@@ -78,6 +79,7 @@ so these are the sheet's own, not a reading of ours.
 | 29B | 31 | `INFORMATION EACH IO7 RISER` | INFORMATION ON EACH | `tex/figures/fig-031.tex` |
 | 30 | 32 | `RIMMO`, `RIMMI` | RIMM0, RIMM1 | `tex/figures/fig-032.tex` |
 | 30 | 32 | `Revision=O7`, `Serial No=IO2345` | 07, 102345 | `tex/figures/fig-032.tex` |
+| 16, 19, 86 | 16, 19, 100 | `12C` for the interface, the bus, the driver and the table | I2C | `tex/figures/fig-016.tex`, `tex/figures/fig-019.tex`, `tex/figures/fig-100.tex` |
 | 85 | 99 | `8584 12C INTERFACE`, `12C BUS` | I2C | `tex/figures/fig-099.tex` |
 | 1 | 1 | `CPU OA` to `CPU OF` for the lower eight processors | 0A to 0F | `tex/figures/fig-001.tex` |
 

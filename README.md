@@ -18,8 +18,8 @@ text-based PDF.
 | --- | --- |
 | Description, claims, abstract | USPTO electronic full text, via Google Patents (`raw/`), converted by `tools/gp2tex.py` |
 | Front page | Page 1 of the scan; patent numbers, dates and the citation list cross-checked against the Google Patents structured data |
-| 8 diagram sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`) |
-| 67 redrawn sheets | drawn again in TikZ from the scans (`tex/figures/`), so the lettering is text |
+| 73 redrawn sheets | drawn again in TikZ from the scans (`tex/figures/`), so the lettering is text |
+| 2 traced sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`): the drawing of the rack and the clipart |
 | 49 table sheets | transcribed by hand from the scans (`tex/tables/`) |
 | Certificate of Correction | Page 156 of the scan |
 
@@ -43,13 +43,16 @@ A traced sheet is vector, but it is traced ink: the lettering is a mass of
 outlines, not text. A sheet that is only boxes, arrows and lettering is better
 drawn again, so `"kind": "tikz"` sheets in `tex/sheets.json` are TikZ pictures
 in `tex/figures/fig-NNN.tex` instead, sharing the drawing vocabulary in
-`uspatentfig.sty` (`pbox`, `parrow`, the `flowsheet` swimlane grid, the
-workstation glyph). They are laid out like the printed sheet (same boxes, same
+`uspatentfig.sty`: the box, arrow and reference numeral styles, the
+`flowsheet` swimlane grid, `\pedgebox` for a box named in its lower edge,
+`\pevtree` for the machine drawn as a tree of MBM, CMMs and EV7s, and the
+workstation glyph. They are laid out like the printed sheet (same boxes, same
 arrows, same wording and reference numerals) but set in the document's font, and their text comes out of the PDF as text.
 
-So far 67 sheets are redrawn; the other 8 diagram sheets are still traced.
-Reverting a sheet to a trace is a one-word edit in
-`tex/sheets.json` followed by `make figures`.
+Every drawing sheet is redrawn except two, which are pictures rather than
+diagrams and stay traced: FIG. 17, the perspective drawing of the 32P rack,
+and FIG. 20, the clipart of a group electing its leader. Reverting a sheet to
+a trace is a one-word edit in `tex/sheets.json` followed by `make figures`.
 
 ## Layout
 

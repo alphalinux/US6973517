@@ -1,0 +1,135 @@
+% Sheet 16 (FIG. 16), page 17 of the scan.
+%
+% MBM hardware overview. Kept as printed: the I2C interface and bus are both
+% lettered "12C" with the digits one and two, and the compass rose marking the
+% six IP and eight IO cables is drawn as N, S, E, W and IO.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \draw[line width=1.6pt] (0.4,0.6) rectangle (13.8,15.6);
+
+  % ------------------------------------------------- the CMMs and the UART
+  \foreach \x in {0.8, 3.0, 5.6, 7.8}
+    \node[pboxs,minimum width=1.6cm,minimum height=0.9cm,anchor=south west]
+      at (\x,16.6) {CMM};
+  \node[pboxs,minimum width=4.4cm,minimum height=1.0cm,anchor=south west]
+    (uart) at (2.4,13.4) {QUAD UART};
+  \foreach \x/\lx in {1.6/1.2, 3.4/3.4, 6.4/5.2, 8.6/7.4} {
+    \draw[parrow] (\lx,14.4) -- (\lx,16.6);
+    \node[ptext,anchor=north west,align=left] at (\lx-0.35,16.4)
+      {SERIAL\\LINE};}
+  \node[pref] at (5.0,15.0) {16,004};
+  \draw[pleader] (4.9,14.75) to[out=250,in=70] (4.6,14.45);
+  \node[ptext,anchor=west] at (9.2,14.6) {FSL JUMPER};
+  \draw[pline] (10.0,15.1) -- (11.4,15.1);
+  \fill (10.0,15.1) circle (0.07);
+  \fill (11.4,15.1) circle (0.07);
+
+  % ------------------------------------------------------ the processor bus
+  \draw[pbiarrow] (1.3,2.2) -- (1.3,14.6);
+  \draw[parrow] (1.3,13.9) -- (2.4,13.9);
+
+  \node[pboxs,minimum width=4.4cm,minimum height=1.7cm,anchor=south west]
+    (elan) at (3.2,8.4) {ELAN SC520};
+  \draw[parrow] (1.3,9.1) -- (3.2,9.1);
+  \node[pref,anchor=east] at (3.0,9.9) {16,002};
+  \draw[pleader] (3.05,9.9) to[out=0,in=180] (3.2,9.8);
+
+  \foreach \y/\name in {6.6/FLASH, 5.4/DRAM, 4.2/NVRAM} {
+    \node[pboxs,minimum width=2.0cm,minimum height=0.9cm,anchor=south west]
+      at (1.9,\y) {\name};
+    \draw[parrow] (1.3,\y+0.45) -- (1.9,\y+0.45);}
+  \node[pref,anchor=west] at (2.2,7.9) {16,006};
+  \draw[pleader] (2.6,7.75) to[out=250,in=90] (2.5,7.5);
+  \node[pref,anchor=west] at (4.1,5.6) {16,008};
+  \draw[pleader] (4.05,5.65) to[out=180,in=0] (3.9,5.8);
+  \node[pref,anchor=west] at (4.1,4.6) {16,010};
+  \draw[pleader] (4.05,4.65) to[out=180,in=0] (3.9,4.9);
+  \node[pboxs,minimum width=2.6cm,minimum height=1.1cm,anchor=south west]
+    (i2c) at (1.9,2.6) {8584 12C\\INTERFACE};
+  \draw[parrow] (1.3,3.15) -- (1.9,3.15);
+  \node[pboxs,minimum width=2.6cm,minimum height=0.9cm,anchor=south west]
+    (toy) at (1.9,1.4) {TOY CLOCK};
+  \draw[parrow] (1.3,1.85) -- (1.9,1.85);
+
+  \node[pboxs,minimum width=3.0cm,minimum height=1.6cm,anchor=south west]
+    (eth) at (6.4,6.2) {ETHERNET\\CONTROLLER};
+  \draw[parrow] (4.6,7.4) -- (4.6,8.4);
+  \draw[parrow] (4.6,7.4) -- (6.4,7.4);
+  \node[ptext,anchor=south] at (5.5,7.5) {PCI BUS};
+
+  % ------------------------------------------------------------- the I2C bus
+  \draw[parrow] (13.6,2.9) -- (4.5,2.9);
+  \node[ptext,anchor=south] at (6.6,3.0) {12C BUS};
+  \node[pboxs,minimum width=1.8cm,minimum height=0.7cm,anchor=south west]
+    at (4.7,1.5) {EEPROM};
+  \node[pboxs,minimum width=2.4cm,minimum height=1.6cm,anchor=south west]
+    at (6.8,0.9) {LM80 FAN\\MONITOR\\AND\\CONTROLLER};
+  \node[pboxs,minimum width=1.2cm,minimum height=1.0cm,anchor=south west]
+    at (9.8,1.4) {BOX\\ID};
+  \node[pboxs,minimum width=1.2cm,minimum height=1.0cm,anchor=south west]
+    at (11.4,1.4) {RACK\\ID};
+  \node[pboxs,minimum width=2.4cm,minimum height=2.0cm,anchor=south west]
+    at (14.4,0.9) {LM80\\POWER\\SUPPLY\\MONITOR};
+  \foreach \x/\y in {5.6/2.2, 8.0/2.5, 10.4/2.4, 12.0/2.4, 15.6/2.9}
+    \draw[parrow] (\x,2.9) -- (\x,\y);
+
+  % ------------------------------------------------- the PMU and the cabling
+  \node[pboxs,minimum width=4.0cm,minimum height=1.6cm,anchor=south west]
+    at (14.6,13.4) {6 IP AND 8 IO\\CABLE\\CONNECTIVITY};
+  \node[pref,anchor=west] at (17.4,15.6) {16,026};
+  \draw[pleader] (17.35,15.6) to[out=200,in=60] (16.9,15.05);
+  % the compass rose
+  \draw[pbiarrow] (16.6,10.6) -- (16.6,12.9);
+  \draw[pbiarrow] (15.3,11.7) -- (17.9,11.7);
+  \draw[parrow] (16.9,11.4) -- (17.6,10.7);
+  \node[ptext,anchor=south] at (16.6,12.9) {N};
+  \node[ptext,anchor=north] at (16.6,10.6) {S};
+  \node[ptext,anchor=east] at (15.3,11.7) {W};
+  \node[ptext,anchor=west] at (17.9,11.7) {E};
+  \node[ptext,anchor=west] at (17.1,10.9) {IO};
+
+  % the PMU workstation
+  \draw[pline] (15.4,7.6) rectangle (17.8,9.6);
+  \draw[pline] (15.7,7.9) rectangle (17.5,9.3);
+  \draw[pline] (15.2,6.4) -- (18.4,6.4) -- (18.4,7.4) -- (15.2,7.4) -- cycle;
+  \node[ptext,anchor=west] at (17.9,9.1) {2P PMU};
+  \draw[parrow] (15.4,9.0) -- (7.6,9.0);
+  \node[ptext,anchor=south] at (11.0,9.1) {SERIAL LINE};
+  \draw[parrow] (15.2,7.9) -- (7.6,7.9);
+  \node[ptext,anchor=south,align=center] at (11.0,8.0)
+    {SERIAL DEBUG\\LINE};
+  \draw[pbiarrow] (9.4,6.9) -- (15.2,6.9);
+  \node[ptext,anchor=south] at (12.4,7.0) {PRIVATE LAN};
+  \node[pref,anchor=west] at (16.4,6.6) {902};
+  \draw[pleader] (16.35,6.6) to[out=200,in=20] (15.4,6.85);
+
+  % ---------------------------------------------------------------- the OCP
+  \draw[line width=1.4pt] (14.6,3.4) rectangle (18.2,5.8);
+  \node[pbox,minimum width=2.6cm,minimum height=0.9cm,anchor=south west]
+    at (15.1,4.6) {SYSTEM IS\\RUNNING};
+  \foreach \x/\name in {15.4/Power, 16.4/Halt, 17.4/Reset} {
+    \draw[pline] (\x,4.1) circle (0.22);
+    \node[psmall,anchor=north] at (\x,3.8) {\name};}
+  \draw[parrow] (16.4,2.9) -- (16.4,3.4);
+  \node[ptext,anchor=west] at (16.6,3.0) {OCP};
+  \node[pref,anchor=west] at (17.6,6.3) {16,020};
+  \draw[pleader] (17.55,6.3) to[out=250,in=60] (17.2,5.8);
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=west] at (11.6,16.8) {16,000};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (11.55,16.7) to[out=200,in=60] (10.4,16.0);
+  \node[pref,anchor=west] at (4.7,3.9) {16,012};
+  \draw[pleader] (4.65,3.85) to[out=200,in=20] (4.0,3.5);
+  \node[pref,anchor=north] at (2.6,1.2) {16,016};
+  \draw[pleader] (2.6,1.35) to[out=90,in=270] (2.7,1.4);
+  \node[pref,anchor=north east] at (6.4,1.3) {16,022};
+  \draw[pleader] (6.45,1.3) to[out=0,in=180] (6.8,1.4);
+  \node[pref,anchor=north] at (10.4,1.2) {16,024};
+  \draw[pleader] (10.4,1.35) to[out=100,in=270] (10.4,1.4);
+  \node[pref,anchor=north] at (7.9,5.8) {16,028};
+  \draw[pleader] (7.9,5.95) to[out=90,in=270] (7.9,6.2);
+  \node[pref,anchor=south] at (8.6,3.25) {16,014};
+  \draw[pleader] (8.6,3.2) to[out=270,in=90] (8.4,2.95);
+
+  \node[ptext] at (7.0,-0.4) {MBM HARDWARE OVERVIEW};
+\end{tikzpicture}

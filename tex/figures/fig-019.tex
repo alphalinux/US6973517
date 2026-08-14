@@ -1,0 +1,198 @@
+% Sheet 19 (FIG. 19), page 20 of the scan.
+%
+% MBM firmware overview: the networking stacks top and bottom, the firmware
+% functions as ellipses in the middle, the local hardware down the left, and
+% the environmentals and databases down the right. A stacked ellipse means
+% one instance per something; the legend at the foot says what each shape is.
+% The I2C driver and its table are lettered "12C", as printed.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \tikzset{
+    pfw/.style={draw,line width=0.9pt,ellipse,align=center,inner sep=0pt,
+                font=\pfont\footnotesize,fill=white},
+    phw/.style={pboxs,align=center},
+  }
+  % \pstack draws the two ellipses that sit behind a stacked one.
+  \def\pstack#1#2#3#4{%
+    \draw[pline,fill=white] (#1+0.3,#2+0.22) ellipse (#3 and #4);
+    \draw[pline,fill=white] (#1+0.15,#2+0.11) ellipse (#3 and #4);}
+
+  \draw[line width=1.4pt] (1.4,3.4) rectangle (14.8,25.4);
+
+  % --------------------------------------------------------- the CMM stack
+  \foreach \x in {3.2, 6.0, 8.8, 11.6}
+    \node[pboxs,minimum width=1.8cm,minimum height=0.7cm] at (\x,26.2) {UART};
+  \node[pboxs,minimum width=13.2cm,minimum height=0.7cm,anchor=south west]
+    at (1.5,24.6) {UART DRIVER};
+  \node[pboxs,minimum width=13.2cm,minimum height=0.7cm,anchor=south west]
+    at (1.5,23.8) {PPP DRIVER};
+  \node[pboxs,minimum width=13.2cm,minimum height=0.7cm,anchor=south west]
+    at (1.5,23.0) {UDP};
+  \node[pboxs,minimum width=2.2cm,minimum height=0.7cm,anchor=south west]
+    at (3.4,22.1) {TFTP};
+  \node[pboxs,minimum width=6.2cm,minimum height=0.7cm,anchor=south west]
+    at (5.6,22.1) {MARVEL SM PROTOCOL};
+  \foreach \x in {3.2, 6.0, 8.8, 11.6} \draw[pline] (\x,25.85) -- (\x,25.3);
+
+  % ----------------------------------------------------- the local hardware
+  \node[phw,minimum width=2.0cm,minimum height=0.9cm] at (3.2,19.5) {FLASH};
+  \node[phw,minimum width=2.0cm,minimum height=0.9cm] at (3.2,18.0) {TOY};
+  \node[phw,minimum width=2.0cm,minimum height=0.9cm] at (3.2,16.5) {UART};
+  \node[phw,minimum width=2.0cm,minimum height=1.2cm] at (3.2,15.0)
+    {IP \& IO\\CABLES};
+  \node[phw,minimum width=2.0cm,minimum height=1.6cm] at (3.2,13.0)
+    {HALT\\RESET\\POWER};
+  \node[phw,minimum width=2.0cm,minimum height=0.9cm] at (3.2,11.2) {OCP};
+
+  % --------------------------------------------------- the firmware functions
+  \node[pfw,minimum width=2.2cm,minimum height=1.2cm] at (5.4,20.8)
+    {TFTP\\SERVER};
+  \pstack{8.9}{20.9}{1.9cm}{0.85cm}
+  \node[pfw,minimum width=3.6cm,minimum height=1.6cm] at (8.9,20.9)
+    {COM/TELNET\\FORWARDING};
+  \node[pfw,minimum width=2.2cm,minimum height=1.2cm] at (5.4,19.4)
+    {FLASH\\DRIVER};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (7.9,18.9)
+    {ERROR\\HANDLING};
+  \node[pfw,minimum width=2.2cm,minimum height=1.1cm] at (11.0,19.2)
+    {12C\\DRIVER};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (5.4,18.0)
+    {TIME\\SERVICES};
+  \node[pfw,minimum width=1.7cm,minimum height=0.9cm] at (7.3,17.8) {POST};
+  \node[pfw,minimum width=3.6cm,minimum height=1.4cm] at (10.6,17.9)
+    {ENVIRONMENTAL\\MONITORING};
+  \node[pfw,minimum width=2.8cm,minimum height=1.3cm] at (5.5,16.4)
+    {2P CLI \&\\DEBUG CLI};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (8.4,16.6)
+    {MBM\\KERNEL};
+  \node[pfw,minimum width=1.3cm,minimum height=0.8cm] at (10.7,16.5) {FSL};
+  \node[pfw,minimum width=2.0cm,minimum height=0.9cm] at (5.8,15.2) {MODEM};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (8.4,15.1)
+    {PMU\\SERVER};
+  \node[pfw,minimum width=2.2cm,minimum height=1.2cm] at (11.0,15.4)
+    {FRU\\CALLOUT};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (5.5,14.0)
+    {CABLE\\TESTING};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (7.6,14.1)
+    {SM\\PROTOCOL};
+  \node[pfw,minimum width=2.2cm,minimum height=1.2cm] at (11.0,13.8)
+    {ERROR\\LOGGING};
+  \node[pfw,minimum width=2.4cm,minimum height=1.2cm] at (5.5,12.5)
+    {OCP\\MANAGER};
+  \node[pfw,minimum width=4.6cm,minimum height=2.4cm] at (9.0,12.05) {};
+  \node[psmall] at (9.0,12.8) {GROUP\\PROTOCOL SERVER};
+  \node[pfw,minimum width=2.2cm,minimum height=1.0cm] at (9.0,11.5)
+    {LEADER\\DUTIES};
+  \node[pfw,minimum width=2.2cm,minimum height=1.2cm] at (3.9,10.4)
+    {DHCP\\SERVER};
+  \node[pfw,minimum width=3.4cm,minimum height=1.3cm] at (6.8,10.4)
+    {TFTP CLIENT\\AND SERVER};
+  \pstack{11.4}{10.6}{2.0cm}{1.0cm}
+  \node[pfw,minimum width=3.8cm,minimum height=2.0cm] at (11.4,10.6) {};
+  \node[ptext] at (11.4,11.1) {PARTITION\\COORDINATOR};
+  \node[pfw,minimum width=2.0cm,minimum height=0.8cm] at (11.4,10.1)
+    {CTABLE};
+
+  % ---------------------------------------------------------- the LAN stack
+  \node[pboxs,minimum width=1.4cm,minimum height=0.7cm,anchor=south west]
+    at (2.0,7.4) {DHCP};
+  \node[pboxs,minimum width=1.3cm,minimum height=0.7cm,anchor=south west]
+    at (3.4,7.4) {TFTP};
+  \node[pboxs,minimum width=5.0cm,minimum height=0.7cm,anchor=south west]
+    at (4.7,7.4) {MARVEL SM PROTOCOL};
+  \node[pboxs,minimum width=1.9cm,minimum height=0.7cm,anchor=south west]
+    at (9.7,7.4) {TELNET};
+  \node[pboxs,minimum width=1.7cm,minimum height=0.7cm,anchor=south west]
+    at (12.6,7.4) {PING};
+  \node[pboxs,minimum width=7.9cm,minimum height=0.7cm,anchor=south west]
+    at (1.8,6.6) {UDP};
+  \node[pboxs,minimum width=1.6cm,minimum height=0.7cm,anchor=south west]
+    at (9.7,6.6) {TCP};
+  \node[pboxs,minimum width=1.6cm,minimum height=0.7cm,anchor=south west]
+    at (11.3,6.6) {ARP};
+  \node[pboxs,minimum width=1.7cm,minimum height=0.7cm,anchor=south west]
+    at (12.9,6.6) {ICMP};
+  \node[pboxs,minimum width=12.8cm,minimum height=0.7cm,anchor=south west]
+    at (1.8,5.8) {ETHERNET DRIVER};
+  \node[pboxs,minimum width=1.8cm,minimum height=0.7cm] at (8.2,4.6) {NIC};
+  \draw[pline] (8.2,5.8) -- (8.2,4.95);
+
+  % ------------------------------------------- the environmentals and the DBs
+  \draw[line width=1.4pt] (15.2,17.4) rectangle (18.6,21.4);
+  \draw[pline] (16.0,17.4) -- (16.0,21.4);
+  \node[ptext,rotate=90] at (15.6,19.4) {12C};
+  \foreach \y/\name in {20.9/TEMPS, 19.9/VOLTS, 18.9/FANS, 17.9/ON/} {
+    \node[ptext] at (17.3,\y) {\name};}
+  \node[ptext] at (17.3,17.6) {OF};
+  \foreach \y in {20.4,19.4,18.4} \draw[pline] (16.0,\y) -- (18.6,\y);
+  \node[ptext,rotate=270,anchor=north] at (19.1,19.4) {ENVIRONMENTALS};
+
+  \draw[line width=1.4pt] (15.2,9.4) rectangle (18.6,15.4);
+  \foreach \y in {14.2,13.4,12.6,11.4,10.2} \draw[pline] (15.2,\y) -- (18.6,\y);
+  \node[ptext] at (16.9,14.8) {SRM\\ENVIRONMENT\\VARIABLES};
+  \node[ptext] at (16.9,13.8) {ERROR LOGS};
+  \node[ptext] at (16.9,13.0) {ROUTER INFO};
+  \node[ptext] at (16.9,12.0) {GROUP\\MEMBERSHIP};
+  \node[ptext] at (16.9,10.8) {PARTITION\\DATABASE};
+  \node[ptext] at (16.9,9.8) {KNOBS};
+  \node[ptext,rotate=270,anchor=north] at (19.1,12.4) {DATA BASES};
+
+  % ------------------------------------------- the two proxy forwarding runs
+  \draw[pbiarrow,line width=1.2pt] (0.9,7.4) -- (0.9,22.2);
+  \draw[pbiarrow,line width=1.2pt] (1.6,7.4) -- (1.6,22.2);
+  \node[ptext,rotate=90] at (0.5,15.0) {CMM/MBM PROXY FORWARDING};
+  \node[ptext,rotate=90,anchor=south] at (0.2,23.4) {CMM NETWORKING};
+  \node[ptext,rotate=90,anchor=south] at (0.2,5.6) {LAN NETWORKING};
+  \node[ptext,rotate=90] at (1.9,17.0) {LOCAL HARDWARE};
+
+  % ------------------------------------------------------------- the legend
+  \draw[line width=1.4pt,rounded corners=10pt] (1.4,0.0) rectangle (18.6,3.0);
+  \draw[pline] (1.4,2.5) -- (18.6,2.5);
+  \node[ptext] at (10.0,2.75) {LEGEND};
+  \node[pfw,minimum width=3.0cm,minimum height=1.3cm] at (3.4,1.2)
+    {FIRMWARE\\FUNCTION};
+  \node[pfw,minimum width=3.0cm,minimum height=1.3cm] at (7.0,1.2)
+    {ONLY ON\\ONE MBM};
+  \node[pfw,minimum width=3.0cm,minimum height=1.5cm] at (10.6,1.2)
+    {RUN\\WHEN FLASH IS\\CORRUPT};
+  \node[pfw,minimum width=3.2cm,minimum height=1.5cm] at (14.2,1.2)
+    {ONLY RUNS\\UNDER PRIMARY\\EV7};
+  \node[pboxs,minimum width=2.4cm,minimum height=0.9cm] at (17.4,1.2)
+    {HARDWARE};
+
+  % ------------------------------------------------- the reference numerals
+  \node[pref,anchor=west] at (0.7,26.6) {19,002};
+  \draw[pleader] (0.65,26.5) to[out=250,in=90] (0.6,26.1);
+  \node[pref,anchor=west] at (15.0,26.9) {19,004};
+  \node[pref,anchor=west] at (15.0,26.4) {19,008};
+  \node[pref,anchor=west] at (15.0,25.9) {19,010};
+  \draw[pleader] (14.95,26.85) to[out=200,in=20] (14.75,25.3);
+  \draw[pleader] (14.95,26.35) to[out=200,in=20] (14.75,24.5);
+  \draw[pleader] (14.95,25.85) to[out=200,in=20] (14.75,23.4);
+  \node[pref,anchor=east] at (3.3,22.4) {19,012};
+  \draw[pleader] (3.35,22.4) to[out=0,in=180] (3.5,22.4);
+  \node[pref,anchor=west] at (12.0,22.4) {19,014};
+  \node[pref,anchor=west] at (13.6,22.4) {19,006};
+  \node[pref,anchor=east] at (4.2,21.3) {19,020};
+  \draw[pleader] (4.25,21.3) to[out=0,in=180] (4.5,21.1);
+  \node[pref,anchor=east] at (4.2,20.0) {19,022};
+  \draw[pleader] (4.25,20.0) to[out=0,in=180] (4.5,19.7);
+  \node[pref,anchor=east] at (4.2,18.6) {19,024};
+  \node[pref,anchor=west] at (4.3,18.6) {19,026};
+  \node[pref,anchor=east] at (4.2,17.1) {19,028};
+  \node[pref,anchor=east] at (4.6,15.4) {19,030};
+  \node[pref,anchor=east] at (4.4,14.4) {19,032};
+  \node[pref,anchor=east] at (4.4,11.9) {19,034};
+  \node[pref,anchor=west] at (11.9,20.2) {19,036};
+  \node[pref,anchor=west] at (12.2,16.9) {19,038};
+  \node[pref,anchor=west] at (8.9,18.4) {19,040};
+  \node[pref,anchor=east] at (9.9,14.6) {19,042};
+  \node[pref,anchor=west] at (11.9,16.0) {19,044};
+  \node[pref,anchor=west] at (6.6,18.9) {19,046};
+  \node[pref,anchor=west] at (11.5,16.6) {19,048};
+  \node[pref,anchor=west] at (6.9,11.4) {19,050};
+  \node[pref,anchor=east] at (5.6,11.4) {19,052};
+  \node[pref,anchor=west] at (0.7,4.4) {19,054};
+  \draw[pleader] (0.65,4.5) to[out=110,in=270] (0.7,5.0);
+
+  \node[ptext] at (8.0,-0.8) {MBM FIRMWARE OVERVIEW};
+\end{tikzpicture}

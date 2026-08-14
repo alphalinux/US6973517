@@ -1,0 +1,84 @@
+% Sheet 107 (FIG. 93), page 108 of the scan.
+%
+% The telnet session. The sheet is the virtual console terminal overview of
+% FIG. 60 again, under a different caption: a laptop running a telnet session on the
+% SM LAN, the MBM with its LAN driver, telnet sessions and point to point
+% protocol task, and the CMM's FPGA UART driver feeding the EV7s' COM ports.
+% The three hollow banners across the top name what travels where.
+% "LAPTOP COMPUTOR" is the sheet's own spelling.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % --------------------------------------------------------- the banners
+  \foreach \x/\name in {4.6/TELNET TRAFFIC, 11.4/PUT CHAR SM PROTOCOL,
+                        17.6/UART CONTROL}
+    \node[pblockarrow,minimum height=5.0cm,minimum width=0.9cm,
+          font=\pfont\small,draw=black,dashed,
+          dash pattern=on 3pt off 2pt] at (\x,14.4) {\name};
+
+  % ------------------------------------------------------------ the laptop
+  \draw[pline] (0.6,10.4) rectangle (3.6,12.8);
+  \draw[pline] (0.9,10.7) rectangle (3.3,12.5);
+  \node[ptext,anchor=north west] at (1.1,12.3) {P00\textgreater\textgreater\textgreater};
+  \draw[pline] (0.3,9.2) -- (3.9,9.2) -- (3.6,10.4) -- (0.6,10.4) -- cycle;
+  \node[ptext,align=center] at (2.1,8.4)
+    {LAPTOP COMPUTOR\\RUNNING A TELNET\\SESSION};
+
+  % The SM LAN, drawn as a tall hollow arrow beside the MBM.
+  \node[pblockarrow,minimum height=11.2cm,minimum width=0.8cm,rotate=90,
+        font=\pfont\small] at (5.0,6.4) {SM LAN};
+  \draw[parrow] (4.6,11.0) -- (3.9,11.0);
+  \draw[parrow] (4.6,10.2) -- (5.9,10.2);
+
+  % --------------------------------------------------------------- the MBM
+  \draw[line width=1.6pt] (5.9,0.6) rectangle (13.2,13.0);
+  \node[ptext,anchor=west] at (6.4,1.6) {MBM};
+  \node[pboxs,minimum width=1.9cm,minimum height=4.2cm,anchor=south west]
+    (lan) at (6.3,8.2) {LAN\\DRIVER};
+  \node[pboxs,minimum width=1.9cm,minimum height=1.6cm,anchor=south west]
+    (sess) at (8.6,10.4) {TELNET\\SESSION};
+  \node[pboxs,minimum width=2.5cm,minimum height=4.4cm,anchor=south west]
+    (ppt) at (10.4,8.0) {POINT TO\\POINT\\PROTOCOL\\TASK};
+  \draw[pbiarrow] (8.2,11.6) -- (8.6,11.6);
+  \draw[pbiarrow] (10.5,11.6) -- (10.9,11.6);
+  % the stack of further telnet sessions
+  \foreach \i/\x/\y in {1/6.4/5.6, 2/7.1/5.0, 3/7.8/4.4, 4/8.5/3.8,
+                        5/9.2/3.2, 6/9.9/2.6}
+    \node[pboxs,minimum width=1.9cm,minimum height=1.5cm,anchor=south west,
+          fill=white] at (\x,\y) {TELNET\\SESSION};
+
+  % --------------------------------------------------------------- the CMM
+  \draw[line width=1.6pt] (14.0,6.6) rectangle (21.6,13.0);
+  \node[ptext,anchor=west] at (15.2,7.4) {CMM};
+  \node[pboxs,minimum width=1.3cm,minimum height=1.6cm,anchor=south west]
+    (ppp) at (14.6,9.0) {PPP};
+  \node[pboxs,minimum width=2.0cm,minimum height=1.9cm,anchor=south west]
+    (fuart) at (16.4,8.9) {FPGA\\UART\\DRIVER};
+  \draw[parrow] (16.4,9.3) -- (15.9,9.3);
+  \draw[parrow] (16.6,9.3) -- (17.0,9.3);
+  \draw[pbiarrow] (13.2,8.6) -- (14.0,8.6);
+  % the FPGA and its COM ports
+  \draw[pline] (18.8,7.2) rectangle (21.2,12.6);
+  \node[ptext,anchor=south east] at (21.1,7.3) {FPGA};
+  \node[pbox,minimum width=0.7cm,minimum height=1.6cm] at (20.6,11.4) {};
+  \node[psmall,rotate=90] at (20.6,11.4) {COM0};
+  \node[pbox,minimum width=0.7cm,minimum height=1.6cm] at (19.6,10.4) {};
+  \node[psmall,rotate=90] at (19.6,10.4) {COM1};
+  \node[pbox,minimum width=0.7cm,minimum height=1.6cm] at (20.6,9.4) {};
+  \node[psmall,rotate=90] at (20.6,9.4) {COM0};
+  \node[pbox,minimum width=0.7cm,minimum height=1.6cm] at (19.6,8.4) {};
+  \node[psmall,rotate=90] at (19.6,8.4) {COM1};
+  \draw[parrow] (17.4,9.8) -- (20.3,12.1);
+  \draw[parrow] (17.4,9.8) -- (19.4,9.7);
+  \draw[parrow] (17.4,9.2) -- (20.3,9.9);
+  \draw[parrow] (17.4,9.0) -- (19.4,7.9);
+
+  \node[pboxs,minimum width=1.8cm,minimum height=1.4cm,anchor=south west]
+    (ev7a) at (22.4,11.0) {EV7};
+  \node[pboxs,minimum width=1.8cm,minimum height=1.4cm,anchor=south west]
+    (ev7b) at (22.4,7.8) {EV7};
+  \draw[pbiarrow] (21.0,11.7) -- (22.4,11.7);
+  \draw[parrow] (20.0,10.9) -- (22.4,11.3);
+  \draw[pbiarrow] (21.0,8.5) -- (22.4,8.5);
+  \draw[parrow] (20.0,7.9) -- (22.4,8.1);
+
+  \node[ptext,anchor=west] at (14.4,2.4) {THE TELNET SESSION};
+\end{tikzpicture}

@@ -1,0 +1,98 @@
+% Sheet 9 (FIG. 9), page 10 of the scan.
+%
+% The whole managed system: PCI subsystems and standard I/O modules above the
+% 10 base T hub, MBM drawers with their OCPs and dual CPU modules below it,
+% and the optional management processor and system console on the right.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % ---------------------------------------------- the I/O drawers on the hub
+  \foreach \i/\x in {1/1.0, 2/5.8, 3/11.8, 4/16.6} {
+    \draw[line width=1.4pt] (\x,15.4) rectangle (\x+4.0,18.4);
+    \node[pboxs,minimum width=1.3cm,minimum height=0.8cm,anchor=north east]
+      at (\x+3.9,18.8) {PSM};
+    \node[pref] at (\x+3.1,19.6) {702};
+    \draw[pleader] (\x+3.2,19.35) to[out=290,in=110] (\x+3.4,18.85);
+    \node[pref] at (\x+1.0,19.6) {700};
+    \draw[pleader] (\x+1.1,19.35) to[out=290,in=110] (\x+1.3,18.5);
+    \draw[pline] (\x+3.95,18.4) -- (\x+3.95,14.3);}
+  % Two of them are drawn with their standard I/O module, two without.
+  \foreach \x in {1.0, 16.6} {
+    \draw[pline] (\x,16.9) -- (\x+4.0,16.9);
+    \node[ptext] at (\x+2.0,17.6) {PCI SUBSYSTEM};
+    \node[ptext] at (\x+2.0,16.1) {STANDARD I/O\\MODULE};}
+  \foreach \x in {5.8, 11.8} \node[ptext] at (\x+2.0,16.9) {PCI SUBSYSTEM};
+  \node[ptext] at (10.9,17.0) {.\ .\ .\ .};
+  % The brace that gathers the first drawer.
+  \draw[pline] (0.6,18.4) -- (0.45,18.4) -- (0.45,16.5) -- (0.3,15.9)
+            -- (0.45,15.3) -- (0.45,15.4) -- (0.6,15.4);
+  \node[pref,anchor=east] at (0.2,15.9) {700};
+
+  % ---------------------------------------------------------------- the hub
+  \node[pboxs,minimum width=19.6cm,minimum height=0.9cm,anchor=south west]
+    at (0.8,13.4) {10 BASE T HUB};
+  \node[pref,anchor=west] at (1.4,14.9) {902};
+  \draw[pleader] (1.35,14.85) to[out=200,in=70] (1.1,14.3);
+
+  % ------------------------------------------------------- the MBM drawers
+  \foreach \i/\x in {1/3.4, 2/11.4} {
+    \draw[line width=1.4pt] (\x,2.6) rectangle (\x+4.6,11.8);
+    \node[pbox,minimum width=1.1cm,minimum height=0.9cm,anchor=north west]
+      at (\x,11.8) {MBM};
+    \draw[pline] (\x+1.1,11.8) -- (\x+1.1,10.9) -- (\x+4.6,10.9);
+    \node[pref] at (\x+1.4,12.6) {840};
+    \draw[pleader] (\x+1.3,12.35) to[out=250,in=70] (\x+1.0,11.85);
+    \draw[pline] (\x+0.55,11.8) -- (\x+0.55,13.4);
+    % four dual CPU modules, each with its CMM
+    \foreach \r/\y in {1/8.6, 2/6.6, 3/4.6, 4/2.6} {
+      \draw[pline] (\x,\y) -- (\x+4.6,\y);
+      \node[pboxs,minimum width=1.5cm,minimum height=0.9cm,anchor=south west]
+        at (\x+0.9,\y+0.55) {CMM};
+      \node[ptext,anchor=west] at (\x+2.6,\y+1.0) {DUAL CPU\\MODULE};
+      \draw[pline,dashed,dash pattern=on 2pt off 2pt]
+        (\x+0.45,10.9) -- (\x+0.45,\y+1.0) -- (\x+0.9,\y+1.0);
+      \draw[pline,dashed,dash pattern=on 2pt off 2pt]
+        (\x+0.7,10.9) -- (\x+0.7,\y+0.75);}}
+  \node[ptext] at (10.0,6.6) {.\ .\ .};
+
+  % The OCPs beside the drawers.
+  \foreach \i/\x in {1/0.6, 2/8.6} {
+    \draw[line width=1.4pt] (\x,9.9) rectangle (\x+2.4,11.9);
+    \node[pboxs,minimum width=1.5cm,minimum height=0.8cm] at (\x+1.2,11.1)
+      {OCP};
+    \foreach \d in {0.5,1.2,1.9} \draw[pline] (\x+\d,10.3) circle (0.09);
+    \node[pref] at (\x+0.7,12.7) {922};
+    \draw[pleader] (\x+0.8,12.45) to[out=290,in=110] (\x+1.0,11.95);}
+  \draw[pbiarrow] (3.0,11.3) -- (3.4,11.3);
+  \draw[pbiarrow] (11.0,11.3) -- (11.4,11.3);
+
+  % The numerals down the left hand side of the first drawer.
+  \foreach \y in {8.6,6.6,4.6,2.6} {
+    \node[pref,anchor=east] at (2.4,\y+1.15) {200};
+    \draw[pleader] (2.45,\y+1.15) to[out=0,in=180] (3.85,\y+1.0);
+    \node[pref,anchor=east] at (2.4,\y+0.55) {810};
+    \draw[pleader] (2.45,\y+0.55) to[out=0,in=200] (4.3,\y+0.75);}
+  \node[pref,anchor=east] at (1.9,7.3) {920};
+  \draw[pleader] (1.95,7.3) to[out=0,in=180] (3.7,7.3);
+  \draw[pline] (3.95,7.3) ellipse (0.28 and 0.14);
+  % and the brace under it.
+  \draw[pline] (3.4,2.4) -- (3.4,2.2) -- (5.55,2.2) -- (5.7,2.0)
+            -- (5.85,2.2) -- (8.0,2.2) -- (8.0,2.4);
+  \node[pref,anchor=north] at (5.7,1.9) {904};
+
+  % ------------------------------------ the management processor and console
+  \draw[pline] (18.6,13.4) -- (18.6,11.9);
+  \node[pref,anchor=west] at (19.0,12.9) {932};
+  \draw[pleader] (18.95,12.9) to[out=180,in=20] (18.65,12.6);
+  \node[ptext,align=center] at (18.6,11.2)
+    {REMOTE MANAGEMENT\\VLAN, LAN};
+  \node[ptext,align=center] at (18.6,9.2)
+    {OPTIONAL MANAGEMENT\\PROCESSOR AND\\SYSTEM CONSOLE};
+  % the console itself
+  \draw[pline] (17.4,4.6) rectangle (20.0,7.4);
+  \draw[pline] (17.7,4.9) rectangle (19.7,7.1);
+  \draw[pline] (17.0,3.2) -- (20.6,3.2) -- (20.6,4.2) -- (17.0,4.2) -- cycle;
+  \foreach \y in {3.4,3.6,3.8,4.0} \draw[pline] (17.3,\y) -- (18.9,\y);
+  \draw[pline] (16.4,4.6) -- (16.4,13.4);
+  \draw[pline] (16.4,4.6) -- (17.4,4.6);
+  \node[pref,anchor=west] at (20.4,6.4) {930};
+  \draw[pleader] (20.35,6.4) to[out=180,in=0] (20.0,6.4);
+\end{tikzpicture}

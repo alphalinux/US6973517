@@ -1,0 +1,90 @@
+# Typos on the drawing sheets
+
+Every one of these is printed on the drawing sheet itself, and every one is
+reproduced as printed in `tex/tables/`, with a note in the comment at the top
+of the file. None of them is a transcription error, and none is an OCR
+artifact: the OCR text layer is not used as a source anywhere.
+
+They are collected here so that the decision to correct any of them is a
+deliberate one. Correcting a sheet would make this document depart from the
+patent as granted, which is why the default is to leave them alone. The five
+corrections in the Certificate of Correction are a different matter: those are
+official, and they are already applied inline to the body text and the claims.
+
+The body text and the claims are not covered here. They come from the USPTO
+electronic full text and are reproduced as published.
+
+## Wrong word or wrong spelling
+
+| FIG. | Sheet | Printed | Evidently meant | File |
+| --- | --- | --- | --- | --- |
+| 11 | 11 | `FLU DATA` | FRU DATA | `tex/tables/tab-011.tex` |
+| 12 | 12 | `PutChart` | PutChar | `tex/tables/tab-012.tex` |
+| 12 | 12 | `ANNOUNCE THE PRESENT OF SERVER MANAGEMENT MEMBER` | THE PRESENCE OF | `tex/tables/tab-012.tex` |
+| 21B | 22 | `SPINE ON RBOX_SCRATCH` | SPIN ON | `tex/tables/tab-022.tex` |
+| 24B | 26 | `DATA/TIME` | DATE/TIME | `tex/tables/tab-026.tex` |
+| 32A | 34 | `NON-VALATILE` | NON-VOLATILE | `tex/tables/tab-034.tex` |
+| 71 | 81 | `EGG.` | e.g. | `tex/tables/tab-081.tex` |
+| 78 | 87 | `IT'S CURRENT VALUE` | ITS | `tex/tables/tab-087.tex` |
+| 79C | 90 | `DATE AND DINE IS DISPLAYED` | DATE AND TIME | `tex/tables/tab-090.tex` |
+| 79C | 90 | `PILE TOO SHORT` | FILE TOO SHORT | `tex/tables/tab-090.tex` |
+| 80 | 92 | `CLI_PASSWOWRD` | CLI_PASSWORD | `tex/tables/tab-092.tex` |
+| 81 | 93 | `ROXY FORWARDING` | PROXY FORWARDING | `tex/tables/tab-093.tex` |
+| 83A | 95 | `MicroprocesorSet` | Microprocessor Set | `tex/tables/tab-095.tex` |
+| 83A | 95 | `MAT VOLATILE DATABASE` | THAT VOLATILE DATABASE | `tex/tables/tab-095.tex` |
+| 83B | 96 | `ATTRIBUTE FTELDS(RAM)` | FIELDS | `tex/tables/tab-096.tex` |
+| 83B | 96 | `IT'S OWN` | ITS OWN | `tex/tables/tab-096.tex` |
+
+## Wrong characters for IO7, I2C and hex
+
+The sheets are lettered by hand, and in several places a digit stands where a
+letter is meant. The glyphs differ from the surrounding letters on the sheet,
+so these are the sheet's own, not a reading of ours.
+
+| FIG. | Sheet | Printed | Meant | File |
+| --- | --- | --- | --- | --- |
+| 70 | 80 | `1-OXFFFE` | 0xFFFE | `tex/tables/tab-080.tex` |
+| 83A | 95 | `EV7/I07` | IO7 | `tex/tables/tab-095.tex` |
+| 83B | 96 | `107`, `l2C` | IO7, I2C | `tex/tables/tab-096.tex` |
+| 87 | 101 | `12C` in the DEVICE TYPE column and the text | I2C | `tex/tables/tab-101.tex` |
+| 100 | 114 | `ASSIGN 107 TO SUB PARTITION` | IO7 | `tex/tables/tab-114.tex` |
+| 65 | 75 | `O.5 MB` | 0.5 MB | `tex/tables/tab-075.tex` |
+| 65 | 75 | `mbmfm` with a stray prime | mbmfw | `tex/tables/tab-075.tex` |
+
+## Doubled and dropped words
+
+| FIG. | Sheet | Printed | File |
+| --- | --- | --- | --- |
+| 14 | 14 | `CSB_WRIT E`, spaced that way | `tex/tables/tab-014.tex` |
+
+## Left in by the word processor
+
+| FIG. | Sheet | Printed | File |
+| --- | --- | --- | --- |
+| 25 | 27 | `Error! Reference source not found.`, `Error! Bookmark not defined.` | `tex/tables/tab-027.tex` |
+| 18 | 18 | superscript 1 markers with no footnote text anywhere on the sheet | `tex/tables/tab-018.tex` |
+| 22 | 23 | superscript 1 and 2 markers with no footnote text | `tex/tables/tab-023.tex` |
+| 79B | 89 | `EACH DEVICE.1`, a footnote marker run into the text | `tex/tables/tab-089.tex` |
+
+## Mangled beyond a single word
+
+These are not one wrong word, so a correction would mean rewriting the cell.
+They are transcribed exactly as they appear.
+
+| FIG. | Sheet | What is printed | File |
+| --- | --- | --- | --- |
+| 65 | 75 | the SECTOR START cell of row 2, broken across lines and unbalanced | `tex/tables/tab-075.tex` |
+| 79C | 90 | the device and module lists, quoted inconsistently; `IFCMMIN2` / `IFCMM IN2`; `THAT DEVICE..`; the time format `hh:l mm: ss` | `tex/tables/tab-090.tex` |
+| 79D | 91 | module lists with unbalanced quotes | `tex/tables/tab-091.tex` |
+| 80 | 92 | `THAT IS ALLOWED TO AT TIME OF CONNECTION.` | `tex/tables/tab-092.tex` |
+| 83A, 83B | 95, 96 | `X(NOT DISTRIB UTED)`, split mid-word | `tex/tables/tab-095.tex`, `tex/tables/tab-096.tex` |
+| 87 | 101 | rows 1 and 2 repeat error codes 1 and 2 | `tex/tables/tab-101.tex` |
+
+## Not a typo, but worth knowing
+
+- FIG. 81 (sheet 93): the caption printed under the table on the sheet is
+  `MODEMS KNOBS FOR CONNECTION TO CCI PORT`, which does not describe the
+  table's contents.
+- The specification miscites FIGS. 62A and 62B as "FIGS. 62 and B". The
+  drawing carries an extra `62` label so the reference still resolves; see the
+  `alias` field in `tex/sheets.json`.

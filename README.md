@@ -34,6 +34,8 @@ Where a drawing sheet carries an obvious typo of its own (`PutChart`,
 found.` left in by the word processor), the transcription keeps it as printed
 and flags it in a comment at the top of the table file, so it is not mistaken
 for a transcription error later.
+`TYPOS.md` lists all of them in one place, in case any are ever worth
+correcting.
 
 ## Layout
 

@@ -1,0 +1,54 @@
+% Sheet 79 (FIG. 69), page 80 of the scan.
+%
+% Upgrading CMM firmware. Two rows name a TFTP server and client instead of
+% the usual lanes, and carry the hollow TFTP XFET block arrow between them.
+% Kept as printed: "T HE MBM STARTS A TFTP CLIENT", "REQUESTS THE THE FILES",
+% and "THE PMU SERVE'S UPGRADE FIRMWARE REQUEST".
+\def\cmmfwlanes#1#2#3{%
+  \lane{1}{#1} & \lane{2}{#2} & \lane{3}{#3} & \lane{4}{CMMx}}
+\begin{flowsheet}
+  {|C{1.7cm}|C{1.6cm}|C{1.6cm}|C{1.5cm}|L{8.4cm}|}
+  {\cmmfwlanes{\pmuicon}{PMU\\SERVER}{MBM}}
+  {}
+  {UPGRADING CMM FIRMWARE FLOW DIAGRAM}
+
+  \frow{UPGRADE FIRMWARE FOR CMM ISSUED BY PMU SERVER.}
+  \frow{THE PMU SERVER FORWARDS THE COMMAND TO THE MBM THAT IS PARENT TO THE
+    CMM.}
+  \frowlanes{\cmmfwlanes{\pmuicon\\TFTP\\SERVER}{}{MBM\\TFTP\\CLIENT}}%
+   {T HE MBM STARTS A TFTP CLIENT AND PULLS THE FILES FOR THE UPGRADE. THE
+    MBM REQUEST THE FILES CMMFW,CMMFSL CMMFPGA,SROMFW,XSROMFW.}
+  \frow{THE MBM WRITES THE FILES TO ITS FLASH AND THEN SENDS AN UPGRADE
+    FIRMWARE COMMAND TO THE CMM.}
+  \frowlanes{\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} &
+    \lane{3}{MBM\\TFTP\\SERVER} & \lane{4}{CMMx\\TFTP\\CLIENT}}%
+   {THE CMM STARTS UP A TFTP SESSION AND PULLS THE FILES FROM THE MBM WHICH
+    ACTS AS THE TFTP SERVER. THE CMM REQUESTS THE THE FILES CMMFW, CMMFSL,
+    CMMFPGA, SROMFW, XSROMFW.}
+  \frow{THE CMM WRITES ITS FLASH AND RESPONDS TO THE UPGRADE FIRMWARE.}
+  \frow{THE MBM REPEATS THIS UPGRADE FOR ALL MBM THAT IT CONTROLS.}
+  \frow{THE MBM RESPONDS TO THE PMU SERVE'S UPGRADE FIRMWARE REQUEST.}
+  \frow{THE PMU SERVER RESPONDS TO THE PMU's UPGRADE FIRMWARE REQUEST.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{1}{2}{2}
+  \fsarrow{2}{2}{3}{3}
+  \fsarrow{4}{3}{5}{4}
+  \fsarrow{6}{4}{7}{3}
+  \fsarrow{7}{3}{8}{2}
+  \fsarrow{8}{2}{9}{1}
+  % The transfers themselves.
+  \fscoord{usp@a}{3}{1}
+  \fscoord{usp@b}{3}{3}
+  \node[pblockarrow,minimum height=2.3cm,minimum width=0.5cm]
+    at ($(usp@a)!0.5!(usp@b)+(0,0.25cm)$) {TFTP XFET};
+  \fscoord{usp@c}{5}{3}
+  \fscoord{usp@d}{5}{4}
+  \node[pblockarrow,minimum height=1.5cm,minimum width=0.5cm]
+    at ($(usp@c)!0.5!(usp@d)+(0,-0.1cm)$) {TFTP\\XFET};
+  % The MBM repeats the upgrade for every MBM below it.
+  \fscoord{usp@lo}{7}{1}
+  \fscoord{usp@hi}{4}{1}
+  \draw[parrow] ($(usp@lo)+(-1.1cm,0.1cm)$)
+    to[out=180,in=180] ($(usp@hi)+(-1.1cm,0.3cm)$);
+\end{fsarrows}

@@ -1,0 +1,46 @@
+% Sheet 47 (FIG. 42B), page 48 of the scan.
+%
+% Partition start, reset state, part 2. Two of the sheet's own slips are kept
+% as printed: row 1 reads "THE STATE OF PARTITION THE TO RESET-IN-PROGRESS",
+% and row 4 reads "ACCESSIBLE BY THE THE EV7". The first arrow comes in from
+% part 1, the last leaves for part 3.
+\begin{flowsheet}
+  {|C{1.5cm}|C{1.6cm}|C{1.6cm}|C{1.4cm}|C{1.4cm}|C{1.2cm}|L{10.2cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{PART.\\COORD} &
+   \lane{4}{MBMs} & \lane{5}{CMMs} & \lane{6}{EV7s}}
+  {}
+  {PARTITION START FLOW DIAGRAM (RESET STATE) (PART 2)}
+
+  \frow{THE P.C. SETS THE STATE OF PARTITION THE TO RESET-IN-PROGRESS WITH
+    THE SET PARTITION STATE}
+  \frow{THE COMMAND GOES TO ALL MBMs IN THE ENTIRE SYSTEM, NOT JUST THE ONES
+    IN THIS PARTITION. THE MBMs RECORD THE STATE. SEE THE ``MBM START
+    PARTITION STATE DIAGRAM.''}
+  \frow{THE PART. COORD. DETERMINES THE PID OF EVERY EV7 IN THE HARD
+    PARTITION AND ASSIGNS A PID. THE CMM IS SENT A CONFIG. RBOX/CBOX PACKET
+    WITH THIS PID VALUE AND DEFAULTS FOR ROUTER TABLES.}
+  \frow{THE CMM STORES THE PID INFORMATION IN RAM THAT IS ACCESSIBLE BY THE
+    THE EV7 FOR LATER RETRIEVAL.}
+  \frow{THE PARTITION COORDINATOR PERFORMS A PARTITION RESET BY USING,
+    INDIVIDUALLY, A PULSED RESET TO EACH EV7 IN THE PARTITION}
+  \frow{THE CMM INTERCEPTS THIS COMMAND AND PERFORMS THE PULSED RESET ON THE
+    EV7s. THE CMM FACILITATES THE FPGA LOAD AND SROM LOAD WHICH THEN LOADS
+    THE XSROM THE LOAD XSROM IMAGE PACKET.}
+\end{flowsheet}
+\begin{fsarrows}
+  % In from part 1, above the grid.
+  \fscoord{usp@in}{1}{3}
+  \draw[parrow] ($(usp@in)+(0.9cm,1.5cm)$) -- (usp@in);
+  \fsarrow{1}{3}{2}{4}
+  \fsarrow{2}{4}{3}{3}
+  \fsarrow{3}{3}{4}{5}
+  \fsarrow{4}{5}{5}{3}
+  \fsarrow{5}{3}{6}{5}
+  % The CMM and the EV7s talk to each other in the last row.
+  \fscoord{usp@cmm}{6}{5}
+  \fscoord{usp@ev7}{6}{6}
+  \draw[parrow] ($(usp@cmm)+(0,0.35cm)$) -- ($(usp@ev7)+(0,0.35cm)$);
+  \draw[parrow] (usp@ev7) -- (usp@cmm);
+  % Off the bottom of the grid, towards part 3.
+  \draw[parrow] (usp@cmm) -- ++(-2.0cm,-1.0cm);
+\end{fsarrows}

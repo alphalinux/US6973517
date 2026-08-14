@@ -2,7 +2,8 @@
 r"""Generate tex/drawings.tex from tex/sheets.json and the BRIEF DESCRIPTION list.
 
 Diagram sheets become \drawing{...} (the traced vector from tools/trace_figs.py).
-Table sheets pull in their hand-transcribed tex/tables/tab-NNN.tex instead.
+Table sheets pull in their hand-transcribed tex/tables/tab-NNN.tex instead,
+and TikZ sheets wrap their tex/figures/fig-NNN.tex in a tikzdrawing.
 """
 
 import html
@@ -91,13 +92,20 @@ def main():
                or caps.get(re.sub(r"[A-Z]$", "", fig)) or "")
         if not cap:
             missing.append(fig)
+        every = ",".join(labels(fig)
+                         + ([info["alias"]] if info.get("alias") else []))
         if info["kind"] == "table":
             lines.append("\\input{tex/tables/tab-%03d}" % int(key))
+        elif info["kind"] == "tikz":
+            lines.append(
+                "\\begin{tikzdrawing}{%s}{%s}{%s}"
+                % (every, fig, escape(cap)))
+            lines.append("\\input{tex/figures/fig-%03d}" % int(key))
+            lines.append("\\end{tikzdrawing}")
         else:
             lines.append(
                 "\\drawing{%s}{%s}{%s}{figures/fig-%03d}"
-                % (",".join(labels(fig) + ([info["alias"]] if info.get("alias") else [])),
-                   fig, escape(cap), int(key))
+                % (every, fig, escape(cap), int(key))
             )
         lines.append("")
     with open(OUT, "w") as f:

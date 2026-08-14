@@ -1,0 +1,53 @@
+% Sheet 3 (FIG. 3), page 4 of the scan.
+%
+% The EV7 processor and its ZBOX memory controller, the two RIMMs, the SIO
+% channel down to the CMM FPGA, and the I2C run out to the SPD logic.
+% Coordinates are the printed sheet's, in centimeters at 60 dpi of the scan.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % ------------------------------------------------------------- the boxes
+  \node[pboxs,minimum width=3.75cm,minimum height=4.25cm,anchor=south west]
+    (ev7) at (3.83,8.17) {};
+  \node[ptext,anchor=north west] at (4.15,11.9) {EV7};
+  % The ZBOX hangs from the EV7's top edge, inset from its right edge.
+  \node[pbox,minimum width=1.5cm,minimum height=3.09cm,anchor=north west,
+        text width=0.9cm] (zbox) at (5.83,12.42) {Z\\B\\O\\X};
+
+  \node[pboxs,minimum width=3.17cm,minimum height=2.34cm,anchor=south west]
+    (rimmtop) at (13.83,10.58) {RIMM\\310};
+  \node[pboxs,minimum width=3.17cm,minimum height=2.33cm,anchor=south west]
+    (rimmmid) at (9.58,7.92) {RIMM\\310};
+  \node[pboxs,minimum width=3.08cm,minimum height=2.33cm,anchor=south west]
+    (cmm) at (6.92,3.42) {CMM\\FPGA\\360};
+
+  % ------------------------------------------------------------ the wiring
+  % The ZBOX talks to both RIMMs.
+  \draw[pbiarrow] (7.58,11.75) -- (13.83,11.75);
+  \draw[pbiarrow] (7.58,9.75) -- (9.58,9.75);
+  % The top RIMM is wired down the right hand side into the middle one.
+  \draw[pline] (16.0,10.58) -- (16.0,9.08) -- (12.75,9.08);
+
+  % The SIO channel: one run into the middle RIMM, one down into the CMM FPGA.
+  \draw[parrow] (8.42,8.67) -- (9.58,8.67);
+  \draw[parrow] (8.42,8.67) -- (8.42,5.75);
+  \node[ptext,anchor=north west] at (8.6,7.75) {SIO\\CHANNEL\\330};
+  \draw[pleader] (8.6,7.6) to[out=160,in=290] (8.42,8.2);
+
+  % The CMM FPGA drives the EV7.
+  \draw[pbiarrow] (6.92,4.75) -- (5.5,4.75) -- (5.5,8.17);
+
+  % The I2C run leaves the middle RIMM for the SPD logic.
+  \draw[pline] (11.33,7.92) -- (11.33,1.5);
+  \draw[parrow] (11.33,1.5) -- (8.67,1.5);
+  \node[ptext,anchor=north east] at (8.5,2.25) {TO\\SPD\\LOGIC};
+  \node[ptext,anchor=north west] at (11.83,6.08) {I\textsuperscript{2}C\\350};
+  \draw[pleader] (11.8,5.95) to[out=160,in=290] (11.33,6.4);
+
+  % ------------------------------------------------------- the drawing tag
+  \node[pref] at (8.25,14.1) {300};
+  \draw[pleader,-{Triangle[length=4.5pt,width=3.6pt]}]
+    (8.35,13.7) to[out=290,in=110] (8.75,12.7);
+
+  % 320 names the ZBOX, and points at it with the printed hook.
+  \node[pref] at (5.0,8.75) {320};
+  \draw[pleader] (5.45,8.8) to[out=0,in=235] (5.95,9.4);
+\end{tikzpicture}

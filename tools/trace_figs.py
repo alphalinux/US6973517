@@ -132,8 +132,10 @@ def main():
 
     for sheet in range(first, last + 1):
         info = sheets.get(str(sheet), {})
-        if info.get("kind") == "table":
-            print("sheet %3d -> table, transcribed by hand; not traced" % sheet)
+        kind = info.get("kind", "diagram")
+        if kind != "diagram":
+            print("sheet %3d -> %s, written in LaTeX by hand; not traced"
+                  % (sheet, kind))
             continue
         ink, png = extract(sheet)
         stripped, cut = strip_header(ink)

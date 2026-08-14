@@ -1,0 +1,54 @@
+% Sheet 53 (FIG. 46A), page 54 of the scan.
+%
+% Adding an EV7 to a running partition, part 1. The first lane is the OS
+% rather than a PMU, so there is no workstation glyph on this sheet. The
+% EV7s lane picks up "IN HP#2" from the fourth row on, so the first three
+% rows set their own lanes. Row 6 lists "GET MOM ID CABLING, GET PA IO
+% CABLING", as printed.
+\def\addevlanes#1{%
+  \lane{1}{OS VIA\\SRM} & \lane{2}{PMU\\SERVER} &
+  \lane{3}{PART.\\COORD\\HP\#2} & \lane{4}{MBMs\\PBMs} &
+  \lane{5}{CMMs\\IN\\HP\#2} & \lane{6}{#1}}
+\begin{flowsheet}
+  {|C{1.4cm}|C{1.6cm}|C{1.7cm}|C{1.5cm}|C{1.5cm}|C{1.4cm}|L{9.8cm}|}
+  {\addevlanes{EV7s\\IN\\HP\#2}}
+  {}
+  {ADD EV7 FLOW DIAGRAM (PART 1)}
+
+  \frowlanes{\addevlanes{EV7s}}%
+   {OS USES SRM CALLBACK TO ISSUE ADD EV7 TO RUNNING PARTITION LISTING EV7\#4
+    AND EV7\#5 AND HARD PARTITION \#2 SUB\#1. THE PMU SERVER HANDLES THE
+    REQUEST.}
+  \frowlanes{\addevlanes{EV7s}}%
+   {THE PMU SERVER KNOWS THE ADDRESS OF THE PARTITION COORDINATOR AND
+    FORWARDS THE ADD EV7 TO RUNNING PARTITION TO THE APPROPRIATE PART. COORD.}
+  \frowlanes{\addevlanes{EV7s}}%
+   {THE PMU SERVER ISSUES A SET PARTITION STATE TO PARTITION
+    CHANGE-IN-PROGRESS TO ALL MBMs VIA THE TRAIN MECHANISM.}
+  \frow{ALL MBMs/PBMs TRACK THIS STATE IN THEIR REPLICATED DATA BASE. PMU
+    SERVER ACCESS IS LIMITED UNTIL THE PARTITION CHANGE COMPLETES.}
+  \frow{THE PART. COORD. DIRECTS THE PMU SERVER TO RECONFIGURE CABLING TO GET
+    THE CURRENT STATUS OF THE CABLES.}
+  \frow{THE PMU SERVER COORDINATES THE CABLE TESTING. DETAILS ARE IN A LATER
+    SECTION OF THIS DOCUMENT. RESULTS ARE STORED AT THE PMU SERVER. GET MOM
+    ID CABLING, GET PA IO CABLING, SEND CABLE ID, RECEIVE CABLE ID.}
+  \frow{UPON SUCCESSFUL COMPLETION OF THE CABLE TEST, THE PART. COORD. ISSUES
+    A GET CABLING CONFIGURATION TO THE PMU SERVER TO GET THE LATEST CABLE
+    DATA.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{1}{2}{2}
+  \fsarrow{2}{2}{3}{3}
+  \fsarrow{3}{3}{4}{4}
+  \fsarrow{4}{4}{5}{3}
+  \fsarrow{5}{3}{6}{2}
+  \fsarrow{6}{2}{7}{3}
+  % The cable testing itself, between the coordinator and the MBMs/PBMs.
+  \fscoord{usp@pc}{6}{3}
+  \fscoord{usp@mb}{6}{4}
+  \draw[parrow] ($(usp@pc)+(0,0.55cm)$) -- ($(usp@mb)+(0,0.55cm)$);
+  \draw[parrow] (usp@mb) -- (usp@pc);
+  % Off the bottom of the grid, towards part 2.
+  \fscoord{usp@out}{7}{3}
+  \draw[parrow] (usp@out) -- ++(-0.9cm,-1.1cm);
+\end{fsarrows}

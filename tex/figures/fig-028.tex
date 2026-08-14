@@ -1,0 +1,107 @@
+% Sheet 28 (FIG. 26 and FIG. 27), page 29 of the scan.
+%
+% The sheet carries two figures: the sketch of the example system, and part 1
+% of the show configuration flow. Row 1 says "THE PMUs PC" and row 6 "THAT IS
+% HAS GATHERED", both as printed.
+\begin{tabular}{@{}c@{}}
+% ------------------------------------------------------------------ FIG. 26
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  \tikzset{
+    pnode/.style={draw,circle,line width=0.9pt,minimum size=0.55cm,
+                  inner sep=0pt},
+    plabel/.style={font=\pfont\small,align=center},
+    pdash/.style={pline,dashed,dash pattern=on 3pt off 3pt},
+  }
+  \node[draw,line width=0.9pt,plabel,inner sep=3pt] at (8,6.6)
+    {SHOW CONFIGURATION};
+
+  % The machine: two EV7s on a CMM, on the MBM, all standing on the LAN.
+  \node[pnode] (ev7a) at (4.7,5.3) {};
+  \node[pnode] (ev7b) at (6.1,5.3) {};
+  \node[pnode] (cmm)  at (5.3,4.0) {};
+  \node[pnode] (mbm)  at (6.9,2.9) {};
+  \node[pnode] (pbm)  at (8.9,2.9) {};
+  \draw[pline] (ev7a) -- (cmm) (ev7b) -- (cmm) (cmm) -- (mbm);
+  % The empty CPU slots, drawn open where the CPUs would hang.
+  \coordinate (slotT) at (6.4,4.4);
+  \coordinate (slotL) at (5.8,3.6);
+  \coordinate (slotR) at (8.0,3.7);
+  \draw[pdash] (mbm) -- (slotL) -- (slotT);
+  \draw[pline] (slotT) -- (slotR) -- (mbm);
+
+  \node at (10.7,3.5) {\pmuglyph};
+  \draw[pline] (5.4,2.0) -- (11.7,2.0);
+  \draw[pline] (mbm) -- (6.9,2.0);
+  \draw[pline] (pbm) -- (8.9,2.0);
+  \draw[pline] (10.7,3.0) -- (10.7,2.0);
+
+  % The labels, each on its own bracket and lead line.
+  \node[plabel,anchor=east] (lev7) at (2.3,5.3) {EV7s};
+  \node[plabel,anchor=east] (lcmm) at (2.3,4.0) {CMM};
+  \node[plabel,anchor=east,align=right] (lmbm) at (2.3,2.9)
+    {MBM AND PMU\\SERVER, DHCP\\SERVER};
+  \node[plabel,anchor=west,align=left] (lslot) at (7.6,5.1)
+    {EMPTY CPU\\SLOTS};
+  \node[plabel,anchor=west] (lpbm) at (9.6,4.4) {PBM};
+  \node[plabel,anchor=west] (lpmu) at (12.6,3.8) {PMU};
+  % A bracket faces the label it belongs to.
+  \foreach \n/\h in {lev7/0.55, lcmm/0.55, lmbm/1.5}
+    \draw[pline] ($(\n.east)+(0.05,\h/2)$) -- ($(\n.east)+(0.2,\h/2)$)
+              -- ($(\n.east)+(0.2,-\h/2)$) -- ($(\n.east)+(0.05,-\h/2)$);
+  \foreach \n/\h in {lslot/1.0, lpbm/0.55, lpmu/0.55}
+    \draw[pline] ($(\n.west)+(-0.05,\h/2)$) -- ($(\n.west)+(-0.2,\h/2)$)
+              -- ($(\n.west)+(-0.2,-\h/2)$) -- ($(\n.west)+(-0.05,-\h/2)$);
+  \draw[pdash] ($(lev7.east)+(0.2,0)$) -- (ev7a);
+  \draw[pdash] ($(lcmm.east)+(0.2,0)$) -- (cmm);
+  \draw[pdash] ($(lmbm.east)+(0.2,0)$) -- (mbm);
+  \draw[pdash] ($(lslot.west)+(-0.2,0)$) -- (slotT);
+  \draw[pdash] ($(lpbm.west)+(-0.2,0)$) -- (pbm);
+  \draw[pdash] ($(lpmu.west)+(-0.2,0)$) -- (11.6,3.4);
+
+  \node[draw,line width=0.9pt,plabel,inner sep=3pt] at (8,1.2)
+    {MARVEL SYSTEM CONFIGURATION USED IN THIS EXAMPLE};
+  \node[plabel] at (8,0.3) {FIG. 26};
+\end{tikzpicture}
+\\[8pt]
+% ------------------------------------------------------------------ FIG. 27
+\begin{flowsheet}
+  {|C{1.5cm}|C{2.7cm}|C{1.1cm}|C{1.2cm}|C{1.2cm}|C{1.1cm}|L{6.6cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{MBM\\PMU SERVER\\DHCP SERVER} &
+   \lane{3}{CMM} & \lane{4}{EV70} & \lane{5}{EV71} & \lane{6}{PBM}}
+  {}
+  {SHOW CONFIG FLOW DIAGRAM (PART 1)}
+
+  \frow{THE PMUs PC CONNECTS TO THE LAN AND REQUESTS AN IP ADDRESS}
+  \frow{THE MBM IS RUNNING A DHCP SERVER AND PROVIDE IT A LEASE ON A DHCP
+    ADDRESS.}
+  \frow{THE PMU APPLICATION WHEN INITIALIZING ISSUES THE GET SYSTEM TOPOLOGY
+    COMMAND STARTING AT 0. THE COMMAND IS ISSUED TO THE PMU SERVER WHICH IS A
+    PREDETERMINED ADDRESS}
+  \frow{ENTITY 0, THE DATA FOR THE MBM IS RETURNED.}
+  \frow{PMU SENDS A GET MBM CONFIGURATION TO THE MBM AND PICKS UP
+    INFORMATION, LIKE THE RIMM POPULATION}
+  \frow{THE PMU SERVER TASK, FORWARDS THE COMMAND TO THE MBM SM PROTOCOL
+    SERVICING TASK. IT RETURNS INFORMATION ON THE CPUs THAT IS HAS GATHERED
+    PREVIOUSLY.}
+  \frow{THE PMU ISSUES THE GET SYSTEM TOPOLOGY FOR ENTITY 1}
+  \frow{ENTITY 1, THE CMM, IS RETURNED.}
+\end{flowsheet}
+\\[2pt]
+% The sheet prints FIG. 27 to the right of the grid's own caption.
+\makebox[16.2cm][r]{\pfont\small FIG. 27}
+\\
+% The arrows go in a row of their own: they are drawn over the
+% finished grid, and must stay in the same box as it.
+\begin{fsarrows}
+  \fsarrow{1}{1}{2}{2}
+  \fsarrow{2}{2}{3}{1}
+  \fsarrow{3}{1}{4}{2}
+  \fsarrow{4}{2}{5}{1}
+  \fsarrow{5}{1}{6}{2}
+  \fsarrow{6}{2}{7}{1}
+  \fsarrow{7}{1}{8}{2}
+  % Off the bottom of the grid, towards part 2.
+  \fscoord{usp@out}{8}{2}
+  \draw[parrow] (usp@out) -- ++(-0.9cm,-1.1cm);
+\end{fsarrows}
+\end{tabular}

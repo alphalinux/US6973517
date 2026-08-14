@@ -1,0 +1,19 @@
+% Sheet 72 (FIG. 62B), page 73 of the scan.
+%
+% The return half of the virtual terminal flow: a character travels back from
+% the primary EV7 to the telnet session on the PMU, so every arrow points
+% left. Companion to FIG. 62A on the sheet before.
+\begin{flowsheet}
+  {|C{1.6cm}|C{1.7cm}|C{1.9cm}|C{1.4cm}|C{1.4cm}|C{1.3cm}|L{9.6cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} &
+   \lane{3}{TELNET\\SVR FOR\\PRI EV7} & \lane{4}{MBMs} &
+   \lane{5}{CMMs} & \lane{6}{EV7s}}
+  {}
+  {VIRTUAL TERMINAL FLOW DIAGRAM}
+
+  \frow[6->5]{PRIMARY EV7 RESPONDS WITH CHARACTERS BACK TO CMM}
+  \frow[5->4]{CMM ENVELOPS CHARACTER IN PUT\_CHAR PROTOCOL PACKET AND GIVES
+    TO MBM.}
+  \frow[4->3]{MBM VIRTUAL CONSOLE TASK PASSES CHARACTER TO TELNET SERVER.}
+  \frow[3->1]{TELNET SERVER PASSES CHARACTER TO TELNET SESSION ON PMU.}
+\end{flowsheet}

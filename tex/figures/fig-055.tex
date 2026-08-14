@@ -1,0 +1,50 @@
+% Sheet 55 (FIG. 46C), page 56 of the scan.
+%
+% Adding an EV7 to a running partition, part 3. Row 5 reads "EV#4 AND EV#5",
+% without the 7, as printed.
+\def\addevlanes{%
+  \lane{1}{OS VIA\\SRM} & \lane{2}{PMU\\SERVER} &
+  \lane{3}{PART.\\COORD\\HP\#2} & \lane{4}{MBMs\\PBMs} &
+  \lane{5}{CMMs\\IN\\HP\#2} & \lane{6}{EV7s\\IN\\HP\#2}}
+\begin{flowsheet}
+  {|C{1.4cm}|C{1.6cm}|C{1.7cm}|C{1.5cm}|C{1.5cm}|C{1.4cm}|L{9.8cm}|}
+  {\addevlanes}
+  {}
+  {ADD EV7 FLOW DIAGRAM (PART 3)}
+
+  \frow{THE PART. COORD. CALCULATES THE ROUTABILITY OF THE PROPOSED NEW
+    CONFIGURATION. IF THERE IS A ROUTING ERROR THE COMMAND FINISHES WITH
+    ERROR. WHEN ROUTING IS SUCCESSFUL, A SET PARTITION STATE TO
+    CONFIG-ROUTE-IN-PROGRESS.}
+  \frow{ALL MBMs RECEIVE THE SET PARTITION STATE VIA THE TRAIN MECHANISM AND
+    SET THEIR DATA BASES TO INDICATE THAT HP\#2 IS THE
+    CONFIG-ROUTE-IN-PROGRESS STATE.}
+  \frow{WHEN THE TRAIN COMPLETES, THE PART. COORD. COMMANDS EACH EV7 IN HARD
+    PARTITION \#2, INDIVIDUALLY, TO QUIESCE.}
+  \frow{QUIESCE IS RECEIVED AT THE CMMs IN THE PARTITION AND THEY TAKE
+    ACTIONS TO QUIESCE THE EV7. EV\#4 AND EV\#5 ARE IN XSROM AND DO NOT HAVE
+    TO BE QUIESCED.}
+  \frow{CONFIG RBOX/CBOX IS SENT TO ALL EV7s IN THE PARTITION, WHICH INCLUDES
+    EV\#4 AND EV\#5 WHICH ARE IN XSROM.}
+  \frow{CONFIG RBOX/CBOX IS RECEIVED AT THE CMMs AND THEY DIRECT THE EV7 TO
+    CONFIG THE RBOX AND THE CBOX.}
+  \frow{SET PARTITION STATE TO CONTINUE-PARTITION-IN-PROGRESS. THIS IS
+    DISTRIBUTED VIA THE TRAIN MECHANISM.}
+  \frow{ALL MBMs/PBMs TRACK THE STATE OF THE PARTITION IN THEIR REPLICATED
+    DATA BASE.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{3}{2}{4}
+  \fsarrow{2}{4}{3}{3}
+  \fsarrow{3}{3}{4}{5}
+  \fsarrow{4}{5}{5}{3}
+  \fsarrow{5}{3}{6}{5}
+  \fsarrow{6}{5}{7}{3}
+  \fsarrow{7}{3}{8}{4}
+  % In both rows that reach the EV7s, the CMMs pass the command on.
+  \foreach \row in {4,6}{%
+    \fscoord{usp@cmm}{\row}{5}
+    \fscoord{usp@ev7}{\row}{6}
+    \draw[parrow] ($(usp@cmm)+(0,0.15cm)$) -- ($(usp@ev7)+(0,0.15cm)$);
+    \draw[parrow] ($(usp@ev7)+(0,-0.20cm)$) -- ($(usp@cmm)+(0,-0.20cm)$);}
+\end{fsarrows}

@@ -1,0 +1,33 @@
+% Sheet 82 (FIG. 72), page 83 of the scan.
+%
+% Error reporting. Two rows fan out to two lanes at once. Row 3 ends "TO ALL
+% THE A PMUs", as printed.
+\begin{flowsheet}
+  {|C{1.6cm}|C{1.6cm}|C{1.2cm}|C{1.2cm}|C{1.2cm}|L{10.5cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{MBM} &
+   \lane{4}{CMM} & \lane{5}{EV7}}
+  {}
+  {ERROR REPORTING FLOW DIAGRAM}
+
+  \frow{ERROR REPORTING TO MBM WITH PMU ALERT, MBM OCP}
+  \frow{MBM PLACE ERROR ENTRY TO OCP, LOGS ERROR TO NVRAM, RESPONDS
+    POSITIVELY TO ORIGINATING CMM AND SENDS ERROR REPORTING TO PRIMARY EV7 OF
+    AFFECTED PARTITION, AND ALSO TO THE PMU SERVER.}
+  \frow{THE CMM ACKNOWLEDGES RECEIPT OF THE ERROR TO THE MBM CMM SENDS
+    SYSEVENT TO INTERRUPT OS AND SENDS THE ERROR REPORT MESSAGE. THE PMU
+    SERVER SENDS AN ERROR ALERT TO ALL THE A PMUs.}
+  \frow{THE OS SEES AN INTERRUPT, RETRIEVES THE SYSEVENT, AND ACKNOWLEDGES
+    THE INTERRUPT. THE MBM RECEIVES THE ERROR REPORT RESPONSE FROM THE CMM.}
+  \frow{THE PMU RECEIVES THE ERROR ALERT.\newline
+    THE CMM RECEIVES THE RESPONSE FROM THE SYSEVENT.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{4}{2}{3}
+  \fsarrow{2}{3}{3}{2}
+  \fsarrow{2}{3}{3}{4}
+  \fsarrow{3}{4}{4}{3}
+  \fsarrow{3}{4}{4}{5}
+  \fsarrow{4}{5}{5}{4}
+  % The error alert travels all the way down to the PMU.
+  \fsarrow{3}{2}{5}{1}
+\end{fsarrows}

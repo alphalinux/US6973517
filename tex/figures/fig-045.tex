@@ -1,0 +1,40 @@
+% Sheet 45 (FIG. 41), page 46 of the scan.
+%
+% Part 2 of creating a new partition. The bracket beside the first four rows
+% marks the ones that repeat, once per piece of memory.
+\begin{flowsheet}
+  {|C{1.5cm}|C{1.9cm}|C{2.1cm}|L{7.2cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{ALL\\MBMs/PBMs}}
+  {}
+  {CREATING A NEW PARTITION FLOW DIAGRAM (PART 2 OF 2)}
+
+  \frow{THE USER ASSOCIATES MEMORY WITH THE HARD PARTITION \& SUB PARTITION}
+  \frow{ASSIGN MEMORY TO SUB PARTITION STORED IN VOLATILE DATABASE}
+  \frow{THE DATA IS DISTRIBUTED TO ALL MBMs AND PBMs ON THE TRAIN WITH A FULL
+    TRAIN TRANSMISSION.}
+  \frow{THE PMU SERVER REPLIES SUCCESSFULLY AFTER ALL THE MBMs/PBMs HAVE THE
+    UPDATE.}
+  \frow{THE USER INDICATES THAT HE/SHE IS DONE SETTING UP THE PARTITION.}
+  \frow{SAVE PARTITION ASSIGNMENT}
+  \frow{THE DATA IS DISTRIBUTED TO ALL MBMs AND PBMs ON THE TRAIN WITH A FULL
+    TRAIN TRANSMISSION.}
+  \frow{THE PMU SERVER REPLIES SUCCESSFULLY AFTER ALL THE MBMs/PBMs HAVE THE
+    UPDATE.}
+  \frow{DONE. THE USER CAN NOW START THE PARTITION.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{2}{1}{3}{2}
+  \fsarrow{3}{2}{4}{3}
+  \fsarrow{4}{3}{5}{2}
+  \fsarrow{5}{2}{6}{1}
+  \fsarrow{6}{1}{7}{2}
+  \fsarrow{7}{2}{8}{3}
+  \fsarrow{8}{3}{9}{2}
+  % The REPEAT bracket, beside the first four rows.
+  \fspoint{usp@r1}{1}{d}
+  \fspoint{usp@r4}{4}{d}
+  \draw[pline] ($(usp@r1)+(7.25cm,0.30cm)$) rectangle
+               ($(usp@r4)+(7.95cm,-1.05cm)$);
+  \node[font=\pfont\footnotesize,rotate=90]
+    at ($(usp@r1)!0.5!(usp@r4)+(7.60cm,-0.35cm)$) {REPEAT};
+\end{fsarrows}

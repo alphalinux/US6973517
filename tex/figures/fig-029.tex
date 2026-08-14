@@ -1,0 +1,36 @@
+% Sheet 29 (FIG. 28), page 30 of the scan.
+%
+% Part 2 of the show configuration flow. The traffic alternates between the
+% PMU and the PMU server, so every arrow crosses a row boundary; the last one
+% runs off the bottom of the grid, into part 3 on the next sheet.
+\begin{flowsheet}
+  {|C{1.5cm}|C{2.7cm}|C{1.1cm}|C{1.2cm}|C{1.2cm}|C{1.1cm}|L{7.0cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{MBM\\PMU SERVER\\DHCP SERVER} &
+   \lane{3}{CMM} & \lane{4}{EV70} & \lane{5}{EV71} & \lane{6}{PBM}}
+  {}
+  {SHOW CONFIGURATION FLOW DIAGRAM (PART 2)}
+
+  \frow{THE PMU ISSUES THE GET SYSTEM TOPOLOGY FOR ENTITY 2}
+  \frow{ENTITY 2, THE DATA FOR THE EV7-0 IS RETURNED.}
+  \frow{THE PMU ISSUES THE GET SYSTEM TOPOLOGY FOR ENTITY 3}
+  \frow{ENTITY 3, THE DATA FOR THE EV7-1 IS RETURNED.}
+  \frow{THE PMU ISSUES THE GET SYSTEM TOPOLOGY FOR ENTITY 4}
+  \frow{ENTITY 4, THE DATA FOR THE PBM IS RETURNED.}
+  \frow{THE PMU ISSUES A GET MBM IP CABLING TO THE PMU SERVER}
+  \frow{IP CABLING DATA IS RETURNED}
+
+\end{flowsheet}
+% The arrows all cross a row boundary, so they are drawn over the finished
+% grid rather than from inside a row.
+\begin{fsarrows}
+    \fsarrow{1}{1}{2}{2}
+    \fsarrow{2}{2}{3}{1}
+    \fsarrow{3}{1}{4}{2}
+    \fsarrow{4}{2}{5}{1}
+    \fsarrow{5}{1}{6}{2}
+    \fsarrow{6}{2}{7}{1}
+    \fsarrow{7}{1}{8}{2}
+    % Off the bottom of the grid, towards part 3.
+    \fscoord{usp@last}{8}{2}
+    \draw[parrow] (usp@last) -- ++(-0.9cm,-1.1cm);
+\end{fsarrows}

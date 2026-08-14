@@ -1,0 +1,23 @@
+% Sheet 6 (FIG. 6), page 7 of the scan.
+%
+% Four stacked 8P drawers inside one cabinet outline, with the cable pairs
+% that run from each drawer up to the one above it.
+\begin{tikzpicture}[patent,x=1cm,y=1cm]
+  % The cabinet: heavy outline, four equal bays.
+  \draw[line width=1.6pt] (0,0) rectangle (7,10);
+  \foreach \y in {2.5,5,7.5} \draw[line width=0.9pt] (0,\y) -- (7,\y);
+
+  % Each bay is labeled, and carries the lower end of the cables that reach
+  % up into the bay above it.
+  \foreach \y in {8.75,6.25,3.75,1.25}
+    \node[ptext] at (3.5,\y) {8P DRAWER\quad 600};
+
+  % The cable pairs. Each runs from a dot low in one bay to a dot high in the
+  % bay above, crossing the bay boundary.
+  \foreach \y in {2.5,5,7.5} {
+    \draw[pline] (0.9,\y-0.55) -- (3.2,\y+0.45);
+    \draw[pline] (3.4,\y-0.55) -- (5.7,\y+0.45);
+    \foreach \p in {(0.9,\y-0.55),(3.2,\y+0.45),(3.4,\y-0.55),(5.7,\y+0.45)}
+      \fill \p circle (0.075);
+  }
+\end{tikzpicture}

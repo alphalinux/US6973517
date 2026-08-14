@@ -1,0 +1,50 @@
+% Sheet 51 (FIG. 45A), page 52 of the scan.
+%
+% Partition start, running, part 1. The circled P beside the EV7s in the
+% sixth row marks the primary EV7. Row 7 reads "EACH OF THE OTHER OTHER
+% EV7s", as printed.
+\begin{flowsheet}
+  {|C{1.5cm}|C{1.6cm}|C{1.6cm}|C{1.4cm}|C{1.4cm}|C{1.2cm}|L{10.5cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{PART.\\COORD} &
+   \lane{4}{MBMs} & \lane{5}{CMMs} & \lane{6}{EV7s}}
+  {CONTINUE PARTITION AND PARTITION RUNNING}
+  {PARTITION START FLOW DIAGRAM (RUNNING) (PART 1)}
+
+  \frow{THE P.C. SETS THE STATE OF THE PARTITION TO
+    CONTINUE-PARTITION-IN-PROGRESS WITH THE SET PARTITION STATE.}
+  \frow{THE COMMAND GOES TO ALL MBMs IN THE ENTIRE SYSTEM, NOT JUST THE ONES
+    IN THIS PARTITION. THE MBMs RECORD THE STATE. SEE ``MBM START PARTITION
+    STATE DIAGRAM''}
+  \frow{THE NON-PRIMARY EV7s ARE GIVEN AN EV7 START TEST THAT SETS THEM
+    WAITING FOR A FLAG TO JUMP INTO THE RUNNING IMAGE.}
+  \frow{THIS COMMAND IS FORWARDED BY THE CMM AND EV7s ARE NOW READY AND
+    WAITING}
+  \frow{THE PARTITION IS NOW COMPLETELY CONFIGURED. ALL EV7s ARE RUNNING
+    XSROM. THE P.C. NOW DIRECTS THE PRIMARY EV7 TO START THE SRM CONSOLE VIA
+    THE LOAD IMAGE.}
+  \frow{THE CMM INTERCEPTS THIS COMMAND AND PERFORMS THE NECESSARY OPERATIONS
+    TO GET THE PRIMARY EV7 LOADED AND RUNNING.}
+  \frow{THE PRIMARY EV7, WRITES A FLAG IN EACH OF THE OTHER OTHER EV7s,
+    INDICATING THAT THEY SHOULD JUMP INTO RUNNING IMAGE.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fscoord{usp@in}{1}{3}
+  \draw[parrow] ($(usp@in)+(1.1cm,1.6cm)$) -- (usp@in);
+  \fsarrow{1}{3}{2}{4}
+  \fsarrow{2}{4}{3}{3}
+  \fsarrow{3}{3}{4}{5}
+  \fsarrow{4}{5}{5}{3}
+  \fsarrow{5}{3}{6}{5}
+  \foreach \row in {4,6}{%
+    \fscoord{usp@cmm}{\row}{5}
+    \fscoord{usp@ev7}{\row}{6}
+    \draw[parrow] ($(usp@cmm)+(0,0.35cm)$) -- ($(usp@ev7)+(0,0.35cm)$);
+    \draw[parrow] (usp@ev7) -- (usp@cmm);}
+  % The primary EV7.
+  \fscoord{usp@p}{6}{6}
+  \node[draw,circle,inner sep=1pt,line width=0.5pt,font=\pfont\tiny]
+    at ($(usp@p)+(0.55cm,-0.05cm)$) {P};
+  % Off the bottom of the grid, towards part 2.
+  \fscoord{usp@out}{6}{5}
+  \draw[parrow] (usp@out) -- ++(-2.6cm,-2.2cm);
+\end{fsarrows}

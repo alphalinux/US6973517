@@ -1,0 +1,33 @@
+% Sheet 56 (FIG. 46D), page 57 of the scan.
+%
+% Adding an EV7 to a running partition, part 4. This sheet labels the CMM
+% lane "CCMs IN HP#2", as printed.
+\def\addevlanes{%
+  \lane{1}{OS VIA\\SRM} & \lane{2}{PMU\\SERVER} &
+  \lane{3}{PART.\\COORD\\HP\#2} & \lane{4}{MBMs\\PBMs} &
+  \lane{5}{CCMs\\IN\\HP\#2} & \lane{6}{EV7s\\IN\\HP\#2}}
+\begin{flowsheet}
+  {|C{1.4cm}|C{1.6cm}|C{1.7cm}|C{1.5cm}|C{1.5cm}|C{1.4cm}|L{9.8cm}|}
+  {\addevlanes}
+  {}
+  {ADD EV7 FLOW DIAGRAM (PART 4)}
+
+  \frow{THE PMU SERVER RESPONDS WITH THE CABLE CONNECTIVITY DATA BASE.}
+  \frow{ALL MBMs/PBMs TRACK THE STATE OF THE PARTITION IN THEIR REPLICATED
+    DATA BASE.}
+  \frow{SET PARTITION STATE TO PARTITION RUNNING IS ISSUED ON THE TRAIN.}
+  \frow{ALL MBMs/PBMs TRACK THE STATE OF THE PARTITION IN THEIR REPLICATED
+    DATA BASE.}
+  \frow{THE PART. COORD. NOTIFIES THE PMU SERVER THAT THE ADD EV7 TO
+    PARTITION IS DONE.}
+  \frow{THE PMU SERVER RESPONDS TO THE ORIGINAL ADD EV7 TO PARTITION .}
+  \frow{\makebox[\linewidth][c]{THE END}}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{3}{2}{4}
+  \fsarrow{2}{4}{3}{3}
+  \fsarrow{3}{3}{4}{4}
+  \fsarrow{4}{4}{5}{3}
+  \fsarrow{5}{3}{6}{2}
+  \fsarrow{6}{2}{7}{1}
+\end{fsarrows}

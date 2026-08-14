@@ -18,7 +18,8 @@ text-based PDF.
 | --- | --- |
 | Description, claims, abstract | USPTO electronic full text, via Google Patents (`raw/`), converted by `tools/gp2tex.py` |
 | Front page | Page 1 of the scan; patent numbers, dates and the citation list cross-checked against the Google Patents structured data |
-| 75 diagram sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`) |
+| 49 diagram sheets | potrace vectorizations of the 400 dpi bitonal scans (`tools/trace_figs.py`) |
+| 26 redrawn sheets | drawn again in TikZ from the scans (`tex/figures/`), so the lettering is text |
 | 49 table sheets | transcribed by hand from the scans (`tex/tables/`) |
 | Certificate of Correction | Page 156 of the scan |
 
@@ -30,12 +31,29 @@ applied inline to the body text and the claims, and the certificate itself is
 reproduced at the end of the document.
 
 Where a drawing sheet carries an obvious typo of its own (`PutChart`,
-`CLI_PASSWOWRD`, `107` where `IO7` is meant, `Error! Reference source not
-found.` left in by the word processor), the transcription keeps it as printed
-and flags it in a comment at the top of the table file, so it is not mistaken
-for a transcription error later.
+`CLI_PASSWOWRD`, `107` where `IO7` is meant, `SM LA` for `SM LAN`, `Error!
+Reference source not found.` left in by the word processor), the transcription
+keeps it as printed and flags it in a comment at the top of the table or figure
+file, so it is not mistaken for a transcription error later.
 `TYPOS.md` lists all of them in one place, in case any are ever worth
 correcting.
+
+## Redrawn sheets
+
+A traced sheet is vector, but it is traced ink: the lettering is a mass of
+outlines, not text. A sheet that is only boxes, arrows and lettering is better
+drawn again, so `"kind": "tikz"` sheets in `tex/sheets.json` are TikZ pictures
+in `tex/figures/fig-NNN.tex` instead, sharing the drawing vocabulary in
+`uspatentfig.sty` (`pbox`, `parrow`, the `flowsheet` swimlane grid, the
+workstation glyph). They are laid out like the printed sheet (same boxes, same
+arrows, same wording and reference numerals) but set in the document's font, and their text comes out of the PDF as text.
+
+So far: the block diagrams FIGS. 3, 6, 15 and 26, and every swimlane flow
+sheet: FIGS. 27, 28, 29A, 29B, 40, 41, 42A, 42B, 43A, 43B, 44, 45A, 45B,
+46A, 46B, 46C, 46D, 62A, 62B, 63, 67, 69 and 72. What is left traced is the
+clipart, the tree topology sketches and the hardware drawings, where the ink
+is the point. Reverting a sheet to a trace is a one-word edit in
+`tex/sheets.json` followed by `make figures`.
 
 ## Layout
 
@@ -55,7 +73,8 @@ not to this document.
 - `tools/check_text.py`: word-diffs the built PDF against the source text
 
 `tex/sheets.json` is the hand-made map of the 124 drawing sheets: figure label,
-diagram or table, and the rotation needed to bring the sheet upright.
+how the sheet is set (traced diagram, transcribed table, or redrawn in TikZ),
+and the rotation needed to bring the sheet upright.
 
 Needs texlive, poppler-utils, potrace, ImageMagick, and Python with Pillow and
 numpy. `latexmk` is not required.

@@ -1,0 +1,53 @@
+% Sheet 30 (FIG. 29A), page 31 of the scan.
+%
+% Part 3 of the show configuration flow. The loop drawn down the left hand
+% side takes the flow back to the third row; the last arrow leaves the grid
+% for part 4 on the next sheet. "EEROM" is the patent's usual spelling of
+% EEPROM, not a slip on this sheet.
+\begin{flowsheet}
+  {|C{1.5cm}|C{2.7cm}|C{1.1cm}|C{1.2cm}|C{1.2cm}|C{1.1cm}|L{7.0cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{MBM\\PMU SERVER\\DHCP SERVER} &
+   \lane{3}{CMM} & \lane{4}{EV70} & \lane{5}{EV71} & \lane{6}{PBM}}
+  {}
+  {SHOW CONFIGURATION FLOW DIAGRAM (PART 3)}
+
+  \frow{GET PARTITION DATABASE}
+  \frow{PMU SERVER DELIVERS THE DATABASE}
+  \frow{THE PMU USES THE INFORMATION FROM THE REQUEST COMPLETE LAN TOPOLOGY,
+    AND ISSUES COMMANDS WITH IP ADDRESSES. IT ISSUES GET VOLTAGE READINGS TO
+    THE MBM}
+  \frow{THE PMU SERVER PASSES THE COMMAND TO THE DESTINATION THE MBM. THE MBM
+    RESPONDS WITH VOLTAGE READINGS.}
+  \frow{THE PMU USES THE INFORMATION FROM THE REQUEST COMPLETE LAN TOPOLOGY,
+    AND ISSUES COMMANDS WITH IP ADDRESSES. IT ISSUES GET VOLTAGE READINGS TO
+    THE PBM}
+  \frow{THE PMU SERVER PASSES THE COMMAND TO THE DESTINATION THE PBM. THE PBM
+    RESPONDS WITH VOLTAGE READINGS.}
+  \frow{THE PMU USES THE INFORMATION FROM THE REQUEST COMPLETE LAN TOPOLOGY,
+    AND ISSUES COMMANDS WITH IP ADDRESSES. IT ISSUES GET VOLTAGE READINGS TO
+    THE CMM}
+  \frow{THE PMU SERVER PASSES THE COMMAND TO THE DESTINATION THE CMM. THE CMM
+    RESPONDS WITH VOLTAGE READINGS.}
+  \frow{STEPS ARE REPEATED FOR GET FAN RPM SPEED, GET TEMPERATURE READING,
+    GET POWER SUPPLY, GET EEROM DATA}
+  \frow{THE PMU SERVER QUERIES THE PBM FOR INFORMATION ON THE IO DRAWERS WITH
+    THE GET PBM CONFIGURATION COMMAND}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{1}{2}{2}
+  \fsarrow{2}{2}{3}{1}
+  \fsarrow{3}{1}{4}{2}
+  \fsarrow{4}{2}{5}{1}
+  \fsarrow{5}{1}{6}{6}
+  \fsarrow{6}{6}{7}{1}
+  \fsarrow{7}{1}{8}{3}
+  \fsarrow{8}{3}{9}{1}
+  % Down the left hand side, back to the third row.
+  \fscoord{usp@lo}{9}{1}
+  \fscoord{usp@hi}{3}{1}
+  \draw[parrow] ($(usp@lo)+(-1.0cm,0.1cm)$) -- ($(usp@lo)+(-2.0cm,0.1cm)$)
+             -- ($(usp@hi)+(-2.0cm,0.3cm)$) -- ($(usp@hi)+(-1.0cm,0.3cm)$);
+  % Off the bottom of the grid, towards part 4.
+  \fscoord{usp@out}{10}{1}
+  \draw[parrow] (usp@out) -- ++(5.0cm,-0.45cm);
+\end{fsarrows}

@@ -10,8 +10,9 @@
 TEX      = pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build
 PDF      = us6973517.pdf
 GENERATED = tex/abstract.tex tex/spec.tex tex/claims.tex tex/drawings.tex
-SOURCES  = us6973517.tex uspatent.sty tex/frontmatter.tex tex/certificate.tex \
-           $(GENERATED) $(wildcard tex/tables/*.tex)
+SOURCES  = us6973517.tex uspatent.sty uspatentfig.sty tex/frontmatter.tex \
+           tex/certificate.tex $(GENERATED) \
+           $(wildcard tex/tables/*.tex) $(wildcard tex/figures/*.tex)
 
 .PHONY: all text figures drawings check clean
 

@@ -102,5 +102,10 @@
   \sloppy}
 \renewcommand{\arraystretch}{1.2}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Sheets that are redrawn in TikZ rather than traced from the scan. This is
+% last so that the drawing macros can build on \figlabels above.
+\RequirePackage{uspatentfig}
 
 \endinput

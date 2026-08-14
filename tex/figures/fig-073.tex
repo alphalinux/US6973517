@@ -1,0 +1,29 @@
+% Sheet 73 (FIG. 63), page 74 of the scan.
+%
+% Setting the base time. Kept as printed: "PMU SERVER GIVES TO THE CURRENT
+% BASE TIME IN ? FORMAT.", where the format was never filled in, and "PMU
+% GIVE NEW TIME" in the fifth row.
+\begin{flowsheet}
+  {|C{1.6cm}|C{1.7cm}|C{1.7cm}|C{1.3cm}|L{8.4cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{MBMs} &
+   \lane{4}{PBMs}}
+  {SET BASE TIME}
+  {SET BASE TIME FLOW DIAGRAM}
+
+  \frow{THE PMU IS PLUGGED INTO AN AVAILABLE PORT ON THE SM LAN, GETS AN IP
+    ADDRESS.}
+  \frow[1->2]{THE PMU SENDS A GET BASE TIME REQUEST TO PMU SERVER}
+  \frow[2->1]{PMU SERVER GIVES TO THE CURRENT BASE TIME IN ? FORMAT.}
+  \frow{\makebox[\linewidth][c]{USER TYPES IN NEW TIME AT PMU.}}
+  \frow[1->2]{PMU GIVE NEW TIME TO PMU SERVER IN SET BASE TIME PACKET.}
+  \frowlanes[2->3]{\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} &
+    \lane{3}{GROUP\\LEADER\\MBM} & \lane{4}{PBMs}}%
+   {PMU SERVER GIVES NEW BASE TIME TO GROUP LEADER'S TIME SERVER.}
+  \frow{NEW BASE TIME FRAME IS PROPAGATED AMONG MBMs AND PBM THROUGH THE BASE
+    TIME SYNCHRONIZED TASK.}
+\end{flowsheet}
+\begin{fsarrows}
+  % The group leader's time server feeds both the MBMs and the PBMs.
+  \fsarrow{6}{3}{7}{3}
+  \fsarrow{6}{3}{7}{4}
+\end{fsarrows}

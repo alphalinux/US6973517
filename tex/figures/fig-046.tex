@@ -1,0 +1,40 @@
+% Sheet 46 (FIG. 42A), page 47 of the scan.
+%
+% Partition start, reset state, part 1. The first row names the group leader
+% and a single MBM where the rest name the partition coordinator and all of
+% them, so it sets its own lanes. The last arrow leaves for part 2.
+\begin{flowsheet}
+  {|C{1.5cm}|C{1.6cm}|C{1.6cm}|C{1.4cm}|C{1.4cm}|C{1.2cm}|C{9.4cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{PART\\COORD} &
+   \lane{4}{MBMs} & \lane{5}{CMMs} & \lane{6}{EV7s}}
+  {RESET STATE}
+  {PARTITION START FLOW DIAGRAM (RESET STATE) (PART 1)}
+
+  \frowlanes{\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} &
+    \lane{3}{GROUP\\LEADER} & \lane{4}{MBM} & \lane{5}{CMMs} &
+    \lane{6}{EV7s}}%
+   {AFTER A GROUP FORMATION, THE LEADER RECONCILES THE PARTITION DATABASE AND
+    STARTS UP A PARTITION COORDINATOR FOR EACH PARTITION. THE PC IS STARTED
+    ON THE LOWEST MBM ID IN THE PARTITION.}
+  \frow{THE PC GATHERS INFORMATION ABOUT THE CURRENT STATE OF THE PARTITION.
+    EACH MBM IN THE PARTITION IS QUERIED FOR STATE OF THE CMMs WITH THE GET
+    MBM CONFIGURATION REQUEST.}
+  \frow{EACH CMM IN THE PARTITION IS QUERIED WITH THE GET CMM STATE COMMAND.}
+  \frow{EACH CMM RETURNS THE STATUS OF THE EV7s IT CONTROLS.}
+  \frow{THE MBM ASSEMBLES THE DATA FROM ALL THE CMMs INTO THE REPLY TO THE
+    GET MBM CONFIGURATION.}
+  \frow{EACH PBM IN THE PARTITION IS QUERIED FOR STATE OF THE CMMs WITH THE
+    GET PBM CONFIGURATION REQUEST.}
+  \frow{THE PBMs REPLY WITH THE IO7 CONFIGURATION.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{3}{2}{3}
+  \fsarrow{2}{3}{3}{4}
+  \fsarrow{3}{4}{4}{5}
+  \fsarrow{4}{5}{5}{4}
+  \fsarrow{5}{4}{6}{3}
+  \fsarrow{6}{3}{7}{4}
+  % Off the bottom of the grid, towards part 2.
+  \fscoord{usp@out}{7}{4}
+  \draw[parrow] (usp@out) -- ++(-0.6cm,-0.8cm);
+\end{fsarrows}

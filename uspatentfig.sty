@@ -1,0 +1,214 @@
+% uspatentfig.sty: drawing vocabulary for the sheets that are redrawn in
+% TikZ instead of being traced from the scan.
+%
+% A traced sheet (potrace, see tools/trace_figs.py) is vector but it is traced
+% ink: the lettering is a mass of outlines, so it is not text. A sheet whose
+% content is boxes, arrows and lettering is better redrawn, and this package
+% holds the conventions those drawings share, so that a redrawn sheet is a
+% short file and every redrawn sheet looks the same.
+%
+% The target is the printed sheet's layout, not its hand lettering: same boxes,
+% same arrows, same wording and reference numerals, set in the document's font.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uspatentfig}[2026/08/14 native TikZ patent drawings]
+
+\RequirePackage{tikz}
+\RequirePackage{adjustbox}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,tikzmark,shapes.arrows}
+
+% ------------------------------------------------------------------ styles
+% The sheets are lettered in a plain upright sans, in capitals. The capitals
+% are written out in the source rather than produced by \MakeUppercase, so the
+% PDF's text layer carries exactly what the sheet says.
+\newcommand{\pfont}{\sffamily}
+
+\tikzset{
+  % Every redrawn sheet opts into this once, on the tikzpicture.
+  patent/.style={line width=0.7pt,font=\pfont\small},
+  ptext/.style={font=\pfont\small,align=center,inner sep=2pt},
+  ptitle/.style={ptext},          % a caption printed inside the sheet
+  psmall/.style={font=\pfont\footnotesize,align=center,inner sep=2pt},
+  pbox/.style={draw,line width=0.9pt,rectangle,align=center,inner sep=4pt,
+               font=\pfont\small},
+  % The printed drawings give many boxes a heavy right and bottom edge. It is
+  % a drawn edge, not a gray drop shadow.
+  pshadow/.style={append after command={\pgfextra{%
+      \draw[line width=1.7pt,line cap=butt]
+        ($(\tikzlastnode.south west)+(2.4pt,-1.6pt)$) --
+        ($(\tikzlastnode.south east)+(2.4pt,-1.6pt)$) --
+        ($(\tikzlastnode.north east)+(2.4pt,-1.6pt)$);}}},
+  pboxs/.style={pbox,pshadow},
+  pline/.style={draw,line width=0.7pt},
+  parrow/.style={pline,-{Triangle[length=4.5pt,width=3.6pt]}},
+  pbiarrow/.style={pline,
+    {Triangle[length=4.5pt,width=3.6pt]}-{Triangle[length=4.5pt,width=3.6pt]}},
+  % A hollow block arrow, drawn open on the sheets that show a file transfer.
+  pblockarrow/.style={draw,line width=0.6pt,double arrow,
+    double arrow head extend=2.5pt,double arrow head indent=1pt,
+    inner sep=1pt,font=\pfont\tiny,align=center,fill=white},
+  % Reference numerals hang off a thin lead line.
+  pleader/.style={draw,line width=0.5pt},
+  pref/.style={font=\pfont\small,inner sep=1pt},
+}
+
+% ------------------------------------------------------------- the sheet
+% \begin{tikzdrawing}{labels}{number}{caption} ... \end{tikzdrawing}
+% The TikZ counterpart of \drawing (uspatent.sty): same figure page, same
+% caption, the same \figlabels, so that a redrawn sheet and a traced sheet are
+% indistinguishable to \figref and to the reader. The body is scaled to the
+% page the way \includegraphics scales a traced sheet.
+\newenvironment{tikzdrawing}[3]{%
+  \def\usp@figlabels{#1}%
+  \def\usp@fignum{#2}%
+  \def\usp@figcap{#3}%
+  \begin{figure}[p]%
+  \centering
+  % A redrawn sheet is often much shorter than a traced one, and two of them
+  % would otherwise share a float page. One sheet to a page, as printed.
+  \begin{minipage}[c][0.82\textheight][c]{\linewidth}%
+  \centering
+  \begin{adjustbox}{width=\linewidth,totalheight=0.74\textheight,keepaspectratio}%
+}{%
+  \end{adjustbox}%
+  % Expand the caption before \caption sees it: the pieces live in macros that
+  % the next drawing redefines, and the .aux file must hold the text itself.
+  % It goes inside the box, so that it stays under the drawing rather than at
+  % the foot of the page.
+  \protected@edef\usp@caption{\noexpand\textbf{FIG.~\usp@fignum}%
+    \ifx\usp@figcap\@empty\else\noexpand\\\usp@figcap\fi}%
+  \expandafter\caption\expandafter{\usp@caption}%
+  \end{minipage}%
+  \expandafter\figlabels\expandafter{\usp@figlabels}%
+  \end{figure}}
+
+% ------------------------------------------------------------- flow sheets
+% Many sheets are the same swimlane flow diagram: a ruled grid whose every row
+% repeats one fixed set of lane labels, carries one description, and may carry
+% one arrow from one lane to another.
+%
+%   \begin{flowsheet}{|C{1.4cm}|...|L{9cm}|}{\lane{1}{...} & ... }{top}{bottom}
+%     \frow{THE PMU PLATFORM IS PLUGGED INTO ...}
+%     \frow[1->2]{THE PMU SENDS A GET TELNET ...}
+%   \end{flowsheet}
+%
+% #1 column spec: the lanes, then the description column
+% #2 the lane cells, repeated verbatim in every row
+% #3 the title printed above the grid   #4 the title printed below it
+\newcounter{usp@fsheet}
+\newcounter{usp@frow}
+\newlength{\uspflowarrowdrop}
+\setlength{\uspflowarrowdrop}{14pt}
+
+\newenvironment{flowsheet}[4]{%
+  \stepcounter{usp@fsheet}%
+  \setcounter{usp@frow}{0}%
+  \def\usp@flowlanes{#2}%
+  \def\usp@flowbottom{#4}%
+  \pfont\footnotesize
+  \begin{tabular}{@{}c@{}}
+  \ptitleline{#3}\\[5pt]
+  \begin{tabular}{#1}
+  \hline
+}{%
+  \end{tabular}\\[6pt]
+  \ptitleline{\usp@flowbottom}
+  \end{tabular}}
+
+\newcommand{\ptitleline}[1]{{\pfont\small #1}}
+
+% Each lane cell is marked at both ends, so that a row's arrow can be drawn
+% between lane centers with no hand-placed coordinates. The marks are zero
+% width and do not disturb the cell.
+\newcommand{\usp@mark}[1]{\makebox[0pt][l]{\tikzmark{usp@\theusp@fsheet @\theusp@frow @#1}}}
+
+% \lane{n}{text}: lane n of the repeated lane row. Lanes number from 1.
+% The text is set in a tabular of its own so that \\ breaks a line inside the
+% cell; the column types end \\ at the row (\arraybackslash), as they must.
+\newcommand{\lane}[2]{%
+  \usp@mark{#1s}\begin{tabular}[t]{@{}c@{}}#2\end{tabular}\usp@mark{#1e}}
+
+% \frow[from->to,...]{description} sets one row: the repeated lanes, the
+% description, and any number of arrows from lane `from' to lane `to', drawn
+% under the lane lettering as they are on the sheet.
+\newcommand{\frow}[2][]{%
+  \stepcounter{usp@frow}%
+  \usp@flowlanes & \usp@mark{d}#2\usp@rowarrows{#1}\\
+  \hline}
+
+% \frowlanes[arrows]{lane cells}{description}: a row whose lanes differ from
+% the rest, which a few sheets have (FIG. 69 names a TFTP server in two rows).
+\newcommand{\frowlanes}[3][]{%
+  \stepcounter{usp@frow}%
+  #2 & \usp@mark{d}#3\usp@rowarrows{#1}\\
+  \hline}
+
+\newcommand{\usp@rowarrows}[1]{%
+  \def\usp@tmp{#1}%
+  \ifx\usp@tmp\@empty\else
+    \begin{tikzpicture}[remember picture,overlay,patent]
+      \edef\usp@r{\theusp@frow}%
+      \@for\usp@spec:=#1\do{%
+        \expandafter\usp@rowarrow@\usp@spec\relax}%
+    \end{tikzpicture}%
+  \fi}
+
+\def\usp@rowarrow@#1->#2\relax{\usp@arrow{\usp@r}{#1}{\usp@r}{#2}}
+
+% \fsarrow{row}{lane}{row}{lane}: an arrow between any two lane cells, for
+% the sheets whose arrows run from one row to another. Use it inside an
+% \fsarrows group, after the rows.
+\newenvironment{fsarrows}{%
+  \begin{tikzpicture}[remember picture,overlay,patent]}{%
+  \end{tikzpicture}}
+\newcommand{\fsarrow}[4]{\usp@arrow{#1}{#2}{#3}{#4}}
+
+% \fspoint{name}{row}{mark} names a cell's own mark: `d' is where the
+% description column starts, `1s' where lane 1 does, and so on. The brackets
+% and loops a few sheets draw beside the grid are placed from these.
+\newcommand{\fspoint}[3]{\coordinate (#1) at (pic cs:usp@\theusp@fsheet @#2@#3);}
+
+% \fscoord{name}{row}{lane}: name the point an arrow would start from, for
+% the few runs on these sheets that are not a plain lane-to-lane arrow.
+\newcommand{\fscoord}[3]{%
+  \coordinate (usp@c) at
+    ($(pic cs:usp@\theusp@fsheet @#2@#3s)!0.5!(pic cs:usp@\theusp@fsheet @#2@#3e)$);
+  \coordinate (usp@cbase) at (pic cs:usp@\theusp@fsheet @#2@1s);
+  \coordinate (#1) at ($(usp@c|-usp@cbase)-(0,\uspflowarrowdrop)$);}
+
+% A lane's center is the midpoint of its two marks; the arrow sits on that
+% row's first baseline, which lane 1's mark gives, dropped clear of the lane
+% lettering. Both ends are drawn in one path, so an arrow that runs between
+% rows comes out as the sheet's diagonal.
+\newcommand{\usp@arrow}[4]{%
+  \coordinate (usp@a) at
+    ($(pic cs:usp@\theusp@fsheet @#1@#2s)!0.5!(pic cs:usp@\theusp@fsheet @#1@#2e)$);
+  \coordinate (usp@b) at
+    ($(pic cs:usp@\theusp@fsheet @#3@#4s)!0.5!(pic cs:usp@\theusp@fsheet @#3@#4e)$);
+  \coordinate (usp@abase) at (pic cs:usp@\theusp@fsheet @#1@1s);
+  \coordinate (usp@bbase) at (pic cs:usp@\theusp@fsheet @#3@1s);
+  \draw[parrow] ($(usp@a|-usp@abase)-(0,\uspflowarrowdrop)$)
+             -- ($(usp@b|-usp@bbase)-(0,\uspflowarrowdrop)$);}
+
+% ------------------------------------------------------------------ icons
+% The workstation glyph that appears in every row of every flow sheet, drawn
+% once into a box and stamped out from there rather than redrawn per cell.
+\newsavebox{\usp@pmuicon}
+\savebox{\usp@pmuicon}{%
+  % 0.85mm to the unit: the glyph then fits the narrowest lane any of the
+  % sheets gives it, which is 1.5cm.
+  \begin{tikzpicture}[x=0.85mm,y=0.85mm,line width=0.5pt,
+                      baseline=(current bounding box.south)]
+    \draw (0,0) rectangle (11.5,8.5);
+    \draw (1.2,1.4) rectangle (8.0,7.2);
+    \foreach \y in {2.4,4.0,5.6} \fill (9.8,\y) circle (0.4);
+    \draw (0,0) -- (-2.2,-2.4) -- (13.7,-2.4) -- (11.5,0);
+  \end{tikzpicture}}
+% \pmuglyph: the bare glyph, for the sheets that label it some other way.
+\newcommand{\pmuglyph}{\usebox{\usp@pmuicon}}
+% \pmuicon[label]: the glyph with its label underneath, as printed.
+\newcommand{\pmuicon}[1][PMU]{%
+  \begin{tabular}{@{}l@{}}%
+    \usebox{\usp@pmuicon}\\[-2pt]{\pfont\tiny #1}%
+  \end{tabular}}
+
+\endinput

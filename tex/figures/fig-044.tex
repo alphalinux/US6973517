@@ -1,0 +1,42 @@
+% Sheet 44 (FIG. 40), page 45 of the scan.
+%
+% Part 1 of creating a new partition. Row 2 ends "ONE OR MANY EVs.", as
+% printed. The bracket down the right hand side marks the four rows that
+% repeat, once per IO7.
+\begin{flowsheet}
+  {|C{1.5cm}|C{1.9cm}|C{2.1cm}|L{7.2cm}|}
+  {\lane{1}{\pmuicon} & \lane{2}{PMU\\SERVER} & \lane{3}{ALL\\MBMs/PBMs}}
+  {}
+  {CREATING A NEW PARTITION FLOW DIAGRAM (PART 1 OF 2)}
+
+  \frow{THE PMU GATHERS INFORMATION ABOUT THE SYSTEM CONFIGURATION.}
+  \frow{THE USER ASSOCIATES A HARD PARTITION \& SUB PARTITION WITH ONE OR
+    MANY EVs.}
+  \frow{MOVE EV7 TO PARTITION STORED IN VOLATILE DATABASE}
+  \frow{THE DATA IS DISTRIBUTED TO ALL MBMs AND PBMs ON THE TRAIN WITH A FULL
+    TRAIN TRANSMISSION.}
+  \frow{THE PMU SERVER REPLIES SUCCESSFULLY AFTER ALL THE MBMs/PBMs HAVE THE
+    UPDATE.}
+  \frow{THE USER ASSOCIATES EACH IO7 TO A HARD PARTITION \& SUB PARTITION}
+  \frow{ASSIGN IO7 TO SUB PARTITION STORED IN VOLATILE DATABASE}
+  \frow{THE DATA IS DISTRIBUTED TO ALL MBMs AND PBMs ON THE TRAIN WITH A FULL
+    TRAIN TRANSMISSION.}
+  \frow{THE PMU SERVER REPLIES SUCCESSFULLY AFTER ALL THE MBMs/PBMs HAVE THE
+    UPDATE.}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{2}{1}{3}{2}
+  \fsarrow{3}{2}{4}{3}
+  \fsarrow{4}{3}{5}{2}
+  \fsarrow{5}{2}{6}{1}
+  \fsarrow{6}{1}{7}{2}
+  \fsarrow{7}{2}{8}{3}
+  \fsarrow{8}{3}{9}{2}
+  % The REPEAT bracket, beside the last four rows.
+  \fspoint{usp@r6}{6}{d}
+  \fspoint{usp@r9}{9}{d}
+  \draw[pline] ($(usp@r6)+(7.25cm,0.30cm)$) rectangle
+               ($(usp@r9)+(7.95cm,-1.05cm)$);
+  \node[font=\pfont\footnotesize,rotate=90]
+    at ($(usp@r6)!0.5!(usp@r9)+(7.60cm,-0.35cm)$) {REPEAT};
+\end{fsarrows}

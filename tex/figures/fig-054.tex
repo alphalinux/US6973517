@@ -1,0 +1,41 @@
+% Sheet 54 (FIG. 46B), page 55 of the scan.
+%
+% Adding an EV7 to a running partition, part 2. The EV7s lane names EV7#4 and
+% EV7#5 in the two rows that reset them. Kept as printed: row 4's "(COMMAND
+% ISSENT TO THE CMM)" and row 5's "THE CMM FACILIATES THE SROM LOAD".
+\def\addevlanes#1{%
+  \lane{1}{OS VIA\\SRM} & \lane{2}{PMU\\SERVER} &
+  \lane{3}{PART.\\COORD\\HP\#2} & \lane{4}{MBMs\\PBMs} &
+  \lane{5}{CMMs\\IN\\HP\#2} & \lane{6}{#1}}
+\begin{flowsheet}
+  {|C{1.4cm}|C{1.6cm}|C{1.7cm}|C{1.5cm}|C{1.5cm}|C{1.4cm}|L{9.8cm}|}
+  {\addevlanes{EV7s\\IN\\HP\#2}}
+  {}
+  {ADD EV7 FLOW DIAGRAM (PART 2)}
+
+  \frow{THE PMU SERVER RESPONDS WITH THE CABLE CONNECTIVITY DATA BASE.}
+  \frow{THE PART. COORD VALIDATES THE CABLE CONNECTIVITY. IF OKAY ADD EV7 TO
+    RUNNING PARTITION IS DISTRIBUTED TO ALL MBMs/PBMs ON THE LAN VIA THE
+    TRAIN MECHANISM.}
+  \frow{ALL MBMs/PBMs MODIFY THEIR REPLICATED DATA BASE TO TRACK THIS CHANGE
+    TO THE FREE POOL AND TO PARTITION\#2}
+  \frowlanes{\addevlanes{EV7\#4\\EV7\#5}}%
+   {PULSE EV7 RESET IS DIRECTED AT EV7\#4 AND EV7\#5 (COMMAND ISSENT TO THE
+    CMM)}
+  \frowlanes{\addevlanes{EV7\#4\\EV7\#5}}%
+   {EV7\#4 AND EV7\#5 ARE RESET. THE CMM FACILIATES THE SROM LOAD. THE XSROM
+    IS STARTED WITH THE LOAD IMAGE.}
+  \frow{\makebox[\linewidth][c]{CONTINUES ON NEXT FIGURE}}
+\end{flowsheet}
+\begin{fsarrows}
+  \fsarrow{1}{2}{2}{3}
+  \fsarrow{2}{3}{3}{4}
+  \fsarrow{3}{4}{4}{3}
+  \fsarrow{4}{3}{5}{5}
+  \fsarrow{5}{5}{6}{3}
+  % The CMM resets the two EV7s.
+  \fscoord{usp@cmm}{5}{5}
+  \fscoord{usp@ev7}{5}{6}
+  \draw[parrow] ($(usp@cmm)+(0,0.35cm)$) -- ($(usp@ev7)+(0,0.35cm)$);
+  \draw[parrow] (usp@ev7) -- (usp@cmm);
+\end{fsarrows}

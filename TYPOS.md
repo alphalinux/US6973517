@@ -1,9 +1,9 @@
 # Typos on the drawing sheets
 
 Every one of these is printed on the drawing sheet itself, and every one is
-reproduced as printed in `tex/tables/`, with a note in the comment at the top
-of the file. None of them is a transcription error, and none is an OCR
-artifact: the OCR text layer is not used as a source anywhere.
+reproduced as printed in `tex/tables/` and `tex/figures/`, with a note in the
+comment at the top of the file. None of them is a transcription error, and none
+is an OCR artifact: the OCR text layer is not used as a source anywhere.
 
 They are collected here so that the decision to correct any of them is a
 deliberate one. Correcting a sheet would make this document depart from the
@@ -34,6 +34,16 @@ electronic full text and are reproduced as published.
 | 83A | 95 | `MAT VOLATILE DATABASE` | THAT VOLATILE DATABASE | `tex/tables/tab-095.tex` |
 | 83B | 96 | `ATTRIBUTE FTELDS(RAM)` | FIELDS | `tex/tables/tab-096.tex` |
 | 83B | 96 | `IT'S OWN` | ITS OWN | `tex/tables/tab-096.tex` |
+| 40 | 44 | `ONE OR MANY EVs.` | EV7s | `tex/figures/fig-044.tex` |
+| 43A | 48 | `THR PARTITION COORDINATOR` | THE | `tex/figures/fig-048.tex` |
+| 44 | 50 | `CONFIGURE-ROUTER-IN-PRGRESS` | IN-PROGRESS | `tex/figures/fig-050.tex` |
+| 46A | 53 | `GET MOM ID CABLING, GET PA IO CABLING` | GET MBM IP CABLING, GET PBM IO CABLING | `tex/figures/fig-053.tex` |
+| 46B | 54 | `(COMMAND ISSENT TO THE CMM)` | IS SENT | `tex/figures/fig-054.tex` |
+| 46B | 54 | `THE CMM FACILIATES THE SROM LOAD` | FACILITATES | `tex/figures/fig-054.tex` |
+| 46C | 55 | `EV#4 AND EV#5` | EV7#4 AND EV7#5 | `tex/figures/fig-055.tex` |
+| 46D | 56 | lane labeled `CCMs IN HP#2` | CMMs | `tex/figures/fig-056.tex` |
+| 62A | 71 | `ON THE SM LA` | SM LAN | `tex/figures/fig-071.tex` |
+| 69 | 79 | `THE PMU SERVE'S UPGRADE FIRMWARE REQUEST` | SERVER'S | `tex/figures/fig-079.tex` |
 
 ## Wrong characters for IO7, I2C and hex
 
@@ -50,11 +60,26 @@ so these are the sheet's own, not a reading of ours.
 | 100 | 114 | `ASSIGN 107 TO SUB PARTITION` | IO7 | `tex/tables/tab-114.tex` |
 | 65 | 75 | `O.5 MB` | 0.5 MB | `tex/tables/tab-075.tex` |
 | 65 | 75 | `mbmfm` with a stray prime | mbmfw | `tex/tables/tab-075.tex` |
+| 29B | 31 | `INFORMATION EACH IO7 RISER` | INFORMATION ON EACH | `tex/figures/fig-031.tex` |
 
 ## Doubled and dropped words
 
 | FIG. | Sheet | Printed | File |
 | --- | --- | --- | --- |
+| 27 | 28 | `THE PMUs PC CONNECTS` (for PMU's) | `tex/figures/fig-028.tex` |
+| 27 | 28 | `THE CPUs THAT IS HAS GATHERED` (for that it has) | `tex/figures/fig-028.tex` |
+| 42B | 47 | `THE STATE OF PARTITION THE TO RESET-IN-PROGRESS` | `tex/figures/fig-047.tex` |
+| 42B | 47 | `ACCESSIBLE BY THE THE EV7` | `tex/figures/fig-047.tex` |
+| 43A | 48 | `THE STATE OF PARTITION THE TO DIAGNOSTIC-IN-PROGRESS` | `tex/figures/fig-048.tex` |
+| 43A | 48 | `WITH THE SET PARTITION SET` (for SET PARTITION STATE) | `tex/figures/fig-048.tex` |
+| 45A | 51 | `EACH OF THE OTHER OTHER EV7s` | `tex/figures/fig-051.tex` |
+| 45B | 52 | `THE MBMs RECORD THE THE STATE` | `tex/figures/fig-052.tex` |
+| 62A | 71 | `THE ADDRESS OF THE TELNET SERVER FOR THE TELNET SERVER FOR THE PRIMARY EV7` | `tex/figures/fig-071.tex` |
+| 63 | 73 | `PMU SERVER GIVES TO THE CURRENT BASE TIME` (for GIVES) | `tex/figures/fig-073.tex` |
+| 63 | 73 | `PMU GIVE NEW TIME TO PMU SERVER` (for GIVES) | `tex/figures/fig-073.tex` |
+| 69 | 79 | `T HE MBM STARTS A TFTP CLIENT` | `tex/figures/fig-079.tex` |
+| 69 | 79 | `THE CMM REQUESTS THE THE FILES` | `tex/figures/fig-079.tex` |
+| 72 | 82 | `AN ERROR ALERT TO ALL THE A PMUs` | `tex/figures/fig-082.tex` |
 | 14 | 14 | `CSB_WRIT E`, spaced that way | `tex/tables/tab-014.tex` |
 
 ## Left in by the word processor
@@ -62,6 +87,7 @@ so these are the sheet's own, not a reading of ours.
 | FIG. | Sheet | Printed | File |
 | --- | --- | --- | --- |
 | 25 | 27 | `Error! Reference source not found.`, `Error! Bookmark not defined.` | `tex/tables/tab-027.tex` |
+| 63 | 73 | `THE CURRENT BASE TIME IN ? FORMAT.`, the format never filled in | `tex/figures/fig-073.tex` |
 | 18 | 18 | superscript 1 markers with no footnote text anywhere on the sheet | `tex/tables/tab-018.tex` |
 | 22 | 23 | superscript 1 and 2 markers with no footnote text | `tex/tables/tab-023.tex` |
 | 79B | 89 | `EACH DEVICE.1`, a footnote marker run into the text | `tex/tables/tab-089.tex` |
@@ -82,9 +108,14 @@ They are transcribed exactly as they appear.
 
 ## Not a typo, but worth knowing
 
+- FIG. 29A (sheet 30) says `GET EEROM DATA`. That is the patent's own usual
+  spelling: EEROM appears 12 times in the specification against 5 of EEPROM,
+  so it is house style, not a slip on this sheet.
 - FIG. 81 (sheet 93): the caption printed under the table on the sheet is
   `MODEMS KNOBS FOR CONNECTION TO CCI PORT`, which does not describe the
   table's contents.
+- FIG. 44 (sheet 50): the second row ends without a closing full stop where
+  every other row has one.
 - The specification miscites FIGS. 62A and 62B as "FIGS. 62 and B". The
   drawing carries an extra `62` label so the reference still resolves; see the
   `alias` field in `tex/sheets.json`.

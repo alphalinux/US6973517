@@ -6,6 +6,12 @@ system") with an OCR text layer that cannot be trusted: it reads `0501h` as
 `050th` and `0505h` as `Q50oh`. This tree rebuilds the patent as a real
 text-based PDF.
 
+The patent describes the partitioning and system management design of the
+HP AlphaServer GS1280, ES80 and ES47 ("Marvel"), and its drawings include the
+opcode tables of the SM protocol (FIGS. 97 to 110). The reverse engineering
+notes that cite it are in
+[marvel-docs](https://github.com/alphalinux/marvel-docs).
+
     make            build us6973517.pdf
     make text       regenerate tex/{abstract,spec,claims}.tex from raw/
     make figures    trace every diagram sheet into figures/
